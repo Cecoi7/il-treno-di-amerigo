@@ -15,7 +15,7 @@ const f=document.getElementById('g');const t0=performance.now();
 const R={tag:TAG,data:new Date().toISOString(),ua:navigator.userAgent,schermo:[1280,720],punti:[]};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const post=(n,b)=>fetch(SRV+n,{method:'POST',body:b}).catch(()=>{});
-f.src='/Il-Treno-di-Amerigo/index.html?'+Date.now();
+f.src=(opt.base?'/'+opt.base:'')+'/Il-Treno-di-Amerigo/index.html?'+Date.now();
 f.onload=async()=>{
   const W=f.contentWindow;R.caricamento_onload_ms=Math.round(performance.now()-t0);
   // primo fotogramma disegnato dal gioco
