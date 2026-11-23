@@ -524,7 +524,9 @@ function liberaScena(root,extra){const keepM=new Set(),keepT=new Set();
   const via=m=>{if(!m||keepM.has(m))return;for(const k of TEXP){const x=m[k];if(x&&!keepT.has(x))x.dispose();}m.dispose();};
   root.traverse(o=>{if(o.geometry&&o.geometry!==SHGEO)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(via);else via(o.material);}if(o.isInstancedMesh&&o.dispose)o.dispose();});
   for(const f of extra||[])if(f&&f.material)via(f.material);}
-function clearWorld(){scene.remove(world);liberaScena(world,FX.map(f=>f.s||f.sp||f.o||f));world=new THREE.Group();scene.add(world);obstacles=[];occluders=[];actors=[];items=[];interacts=[];hooks=[];FX.length=0;P=null;ramps=[];guideFn=null;TZ=[];TERRAIN='stone';WINQ=[];NOWIN=[];CURBQ=[];ICEQ=[];CITYSTYLE='napoli';MERGEQ=true;stopAmb();}
+function clearWorld(){scene.remove(world);liberaScena(world,FX.map(f=>f.s||f.sp||f.o||f));
+  /* le forme per le collisioni della camera escono dal mondo quando si fondono le cose ferme: si liberano qui */
+  for(const o of occluders)if(o&&o.geometry&&o.geometry!==SHGEO&&!o.parent)o.geometry.dispose();world=new THREE.Group();scene.add(world);obstacles=[];occluders=[];actors=[];items=[];interacts=[];hooks=[];FX.length=0;P=null;ramps=[];guideFn=null;TZ=[];TERRAIN='stone';WINQ=[];NOWIN=[];CURBQ=[];ICEQ=[];CITYSTYLE='napoli';MERGEQ=true;stopAmb();}
 // materiali PBR: ruvidezza e metallo (o.rough, o.metal); di base pietra, intonaco e legno opachi
 function mat(map,o){o=o||{};const M=o.basic?THREE.MeshBasicMaterial:THREE.MeshStandardMaterial;const p={};if(map&&map.isTexture)p.map=map;else p.color=new THREE.Color(map||'#888');if(o.alpha){p.transparent=true;p.alphaTest=.5;}if(o.double)p.side=THREE.DoubleSide;if(o.fog===false)p.fog=false;
   if(!o.basic){p.roughness=o.rough!==undefined?o.rough:.9;p.metalness=o.metal||0;p.envMapIntensity=o.env!==undefined?o.env:.25;const bm=o.bump||bumpFor(p.map);if(bm){p.bumpMap=bm;p.bumpScale=o.bumpScale||(p.map&&p.map.image.__bs)||.02;}}return new M(p);}

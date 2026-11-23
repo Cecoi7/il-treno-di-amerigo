@@ -1,0 +1,896 @@
+13s - fps 0.9
+14s - MENU true
+26s guerra CHAPTER
+26s guerra CARD Le sirene
+31s guerra fps 9.3
+31s guerra MEM 79.6 MB geo 451 tex 102
+36s guerra OBJ Segui mammà fino al RICOVERO, in piazza
+40s guerra fps 46.4
+47s guerra MUSIC notte
+48s guerra OBJ Siediti vicino a mammà
+48s guerra INT Siediti vicino a mammà
+49s guerra MUSIC ninna
+50s guerra fps 32.6
+51s guerra MUSIC null
+52s guerra CARD Napoli sotto le bombe
+53s napoli CHAPTER
+53s napoli MUSIC napoli
+53s napoli CARD Il vicolo e il mare
+60s napoli fps 28.9
+60s napoli MEM 89.2 MB geo 847 tex 138
+70s napoli fps 37.9
+73s napoli OBJ Raccogli le pezze da vendere (0/5)
+74s napoli OBJ Raccogli le pezze da vendere (1/5)
+80s napoli fps 28.4
+80s napoli OBJ Raccogli le pezze da vendere (2/5)
+81s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (0/3)
+81s napoli INT Guarda le scarpe: Zi' Nicola
+83s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (1/3)
+83s napoli INT Guarda le scarpe: La signora
+85s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (2/3)
+85s napoli INT Guarda le scarpe: Il soldato
+87s napoli OBJ Raggiungi Tommasino sugli scogli
+87s napoli INT Parla con Tommasino
+90s napoli fps 35
+90s napoli MEM 90.6 MB geo 1319 tex 143
+91s napoli OBJ Vai alla sezione del Partito, in piazza, e parla con Maddalena
+91s napoli INT Parla con Maddalena
+95s napoli OBJ Torna da mamma Antonietta, nel vicolo
+95s napoli INT Parla con mammà
+98s napoli OBJ Vai al tavolo del Comitato, nella piazzetta della fontana: fatti dare il cartellino
+98s napoli INT Parla con la compagna del Comitato
+100s napoli fps 44.8
+110s napoli fps 51.5
+111s napoli OBJ Raggiungi la stazione in fondo al vicolo
+117s napoli OBJ Saluta mammà
+117s napoli INT Saluta mammà
+118s napoli MUSIC ninna
+120s napoli fps 52.6
+120s napoli MEM 65.4 MB geo 541 tex 88
+121s napoli OBJ Sali sul treno con gli altri bambini
+121s napoli INT Sali sul treno
+130s napoli fps 60
+132s napoli CARD I treni della felicità
+132s treno CHAPTER
+132s treno MUSIC treno
+132s treno CARD Il treno
+140s treno fps 52.9
+142s treno OBJ Fai coraggio ai bambini spaventati (0/3)
+142s treno INT Parla con Mariuccia
+144s treno OBJ Fai coraggio ai bambini spaventati (1/3)
+144s treno INT Parla con Carluccio
+145s treno OBJ Fai coraggio ai bambini spaventati (2/3)
+145s treno INT Parla con Tommasino
+148s treno OBJ Gioca alle parole con Mariuccia
+148s treno INT Parla con Mariuccia
+150s treno fps 57.9
+150s treno MEM 103.9 MB geo 509 tex 92
+151s treno OBJ Affacciati al finestrino aperto, in fondo
+151s treno INT Affacciati al finestrino
+161s treno MUSIC notte
+161s treno fps 54.5
+161s treno OBJ Torna al tuo posto e prova a dormire
+161s treno INT Siediti e dormi
+169s treno CARD Neve, nebbia e cartellini
+170s modena CHAPTER
+170s modena CARD La nebbia e il pane
+170s modena fps 40.6
+180s modena fps 58
+180s modena MEM 66.8 MB geo 689 tex 181
+181s modena MUSIC modena
+187s modena OBJ Parla con la donna dalla sciarpa rossa
+187s modena INT Parla con Derna
+190s modena fps 54.8
+190s modena OBJ Segui la strada fino alla cascina col fienile rosso
+191s modena OBJ Saluta Rosa
+191s modena INT Saluta Rosa
+194s modena OBJ Gioca con Rivo dietro il pollaio
+194s modena INT Parla con Rivo
+196s modena OBJ Acchiappa le galline nel recinto (0/5)
+196s modena OBJ Acchiappa le galline nel recinto (1/5)
+196s modena OBJ Acchiappa le galline nel recinto (2/5)
+196s modena OBJ Acchiappa le galline nel recinto (3/5)
+197s modena OBJ Acchiappa le galline nel recinto (4/5)
+197s modena OBJ Vai a scuola: la maestra ti aspetta
+197s modena INT Parla con Rivo
+198s modena INT Parla con la maestra
+200s modena fps 59.4
+202s modena OBJ Vai da Alcide nel fienile
+202s modena INT Parla con Alcide
+207s modena OBJ Torna a casa di Derna
+207s modena INT Parla con Derna
+207s modena MUSIC ninna
+210s modena fps 55.8
+210s modena MEM 69.4 MB geo 1113 tex 204
+210s modena MUSIC modena
+217s modena CARD Chi ospitava i bambini
+221s natale CHAPTER
+221s natale MUSIC natale
+221s natale CARD Il Natale al Nord
+221s natale fps 41.8
+230s natale fps 42.5
+230s natale OBJ Compra le caldarroste per Derna
+230s natale INT Parla con Derna
+231s natale INT Parla con il caldarrostaio
+233s natale OBJ Sfida Rivo a palle di neve
+233s natale INT Parla con Rivo
+237s natale OBJ Vai alla Casa del Popolo: Rosa ti aspetta
+237s natale INT Parla con Rosa
+240s natale fps 59.9
+240s natale MEM 56.7 MB geo 386 tex 103
+242s natale OBJ Porta le caldarroste a Derna, sotto i portici
+242s natale INT Parla con Derna
+247s natale MUSIC ninna
+248s natale OBJ Siediti a tavola con Derna
+248s natale INT Siediti a tavola con Derna
+250s natale fps 50.4
+252s natale OBJ Vai a dormire
+252s natale INT Vai a dormire
+254s natale MUSIC modena
+260s natale fps 57.7
+262s natale CARD Le Case del Popolo
+263s finale CHAPTER
+263s finale MUSIC finale
+270s finale fps 54.4
+270s finale MEM 41.7 MB geo 90 tex 94
+280s finale fps 56.8
+290s finale fps 57.7
+299s finale MUSIC null
+300s finale fps 60
+300s finale MEM 55.6 MB geo 348 tex 105
+308s finale MUSIC ninna
+308s finale CREDITS
+308s - CHAPTER
+308s - MUSIC null
+308s - FINE: tornato al titolo
+308s - GIRO 1
+310s - fps 57.2
+313s guerra CHAPTER
+313s guerra CARD Le sirene
+319s guerra OBJ Segui mammà fino al RICOVERO, in piazza
+320s guerra fps 54.7
+326s guerra MUSIC notte
+327s guerra OBJ Siediti vicino a mammà
+327s guerra INT Siediti vicino a mammà
+328s guerra MUSIC ninna
+330s guerra fps 59.1
+330s guerra MEM 53.6 MB geo 105 tex 96
+331s guerra MUSIC null
+331s guerra CARD Napoli sotto le bombe
+332s napoli CHAPTER
+332s napoli MUSIC napoli
+332s napoli CARD Il vicolo e il mare
+340s napoli fps 45.6
+350s napoli fps 51.3
+353s napoli OBJ Raccogli le pezze da vendere (0/5)
+353s napoli OBJ Raccogli le pezze da vendere (1/5)
+359s napoli OBJ Raccogli le pezze da vendere (2/5)
+360s napoli fps 53.2
+360s napoli MEM 91.5 MB geo 1322 tex 174
+360s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (0/3)
+360s napoli INT Guarda le scarpe: Zi' Nicola
+362s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (1/3)
+362s napoli INT Guarda le scarpe: La signora
+364s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (2/3)
+364s napoli INT Guarda le scarpe: Il soldato
+366s napoli OBJ Raggiungi Tommasino sugli scogli
+366s napoli INT Parla con Tommasino
+370s napoli fps 44
+370s napoli OBJ Vai alla sezione del Partito, in piazza, e parla con Maddalena
+370s napoli INT Parla con Maddalena
+374s napoli OBJ Torna da mamma Antonietta, nel vicolo
+374s napoli INT Parla con mammà
+377s napoli OBJ Vai al tavolo del Comitato, nella piazzetta della fontana: fatti dare il cartellino
+377s napoli INT Parla con la compagna del Comitato
+380s napoli fps 47.9
+389s napoli OBJ Raggiungi la stazione in fondo al vicolo
+390s napoli fps 50.1
+390s napoli MEM 108.5 MB geo 1355 tex 174
+396s napoli OBJ Saluta mammà
+396s napoli INT Saluta mammà
+396s napoli MUSIC ninna
+399s napoli OBJ Sali sul treno con gli altri bambini
+399s napoli INT Sali sul treno
+400s napoli fps 56.5
+410s napoli fps 60.1
+410s napoli CARD I treni della felicità
+410s treno CHAPTER
+410s treno MUSIC treno
+410s treno CARD Il treno
+420s treno fps 56
+420s treno MEM 53.8 MB geo 431 tex 105
+420s treno OBJ Fai coraggio ai bambini spaventati (0/3)
+420s treno INT Parla con Mariuccia
+422s treno OBJ Fai coraggio ai bambini spaventati (1/3)
+422s treno INT Parla con Carluccio
+424s treno OBJ Fai coraggio ai bambini spaventati (2/3)
+424s treno INT Parla con Tommasino
+426s treno OBJ Gioca alle parole con Mariuccia
+426s treno INT Parla con Mariuccia
+429s treno OBJ Affacciati al finestrino aperto, in fondo
+429s treno INT Affacciati al finestrino
+430s treno fps 57.6
+437s treno MUSIC notte
+438s treno OBJ Torna al tuo posto e prova a dormire
+438s treno INT Siediti e dormi
+440s treno fps 51.5
+444s treno CARD Neve, nebbia e cartellini
+444s modena CHAPTER
+444s modena CARD La nebbia e il pane
+450s modena fps 56.2
+450s modena MEM 47.8 MB geo 616 tex 183
+456s modena MUSIC modena
+460s modena fps 59.8
+461s modena OBJ Parla con la donna dalla sciarpa rossa
+461s modena INT Parla con Derna
+465s modena OBJ Segui la strada fino alla cascina col fienile rosso
+466s modena OBJ Saluta Rosa
+466s modena INT Saluta Rosa
+468s modena OBJ Gioca con Rivo dietro il pollaio
+468s modena INT Parla con Rivo
+470s modena fps 55.6
+470s modena OBJ Acchiappa le galline nel recinto (0/5)
+470s modena OBJ Acchiappa le galline nel recinto (1/5)
+471s modena OBJ Acchiappa le galline nel recinto (2/5)
+471s modena OBJ Vai a scuola: la maestra ti aspetta
+471s modena INT Parla con Rivo
+472s modena INT Parla con la maestra
+476s modena OBJ Vai da Alcide nel fienile
+476s modena INT Parla con Alcide
+480s modena fps 59.9
+480s modena MEM 65.0 MB geo 1079 tex 206
+481s modena OBJ Torna a casa di Derna
+481s modena INT Parla con Derna
+481s modena MUSIC ninna
+484s modena MUSIC modena
+490s modena fps 50.5
+491s modena CARD Chi ospitava i bambini
+492s natale CHAPTER
+492s natale MUSIC natale
+492s natale CARD Il Natale al Nord
+500s natale fps 55.6
+501s natale OBJ Compra le caldarroste per Derna
+501s natale INT Parla con Derna
+502s natale INT Parla con il caldarrostaio
+504s natale OBJ Sfida Rivo a palle di neve
+504s natale INT Parla con Rivo
+508s natale OBJ Vai alla Casa del Popolo: Rosa ti aspetta
+508s natale INT Parla con Rosa
+510s natale fps 60
+510s natale MEM 64.2 MB geo 408 tex 104
+513s natale OBJ Porta le caldarroste a Derna, sotto i portici
+513s natale INT Parla con Derna
+517s natale MUSIC ninna
+518s natale OBJ Siediti a tavola con Derna
+518s natale INT Siediti a tavola con Derna
+520s natale fps 59.4
+522s natale OBJ Vai a dormire
+522s natale INT Vai a dormire
+525s natale MUSIC modena
+530s natale fps 57.5
+532s natale CARD Le Case del Popolo
+533s finale CHAPTER
+533s finale MUSIC finale
+540s finale fps 53.4
+540s finale MEM 98.7 MB geo 112 tex 95
+550s finale fps 58.4
+560s finale fps 56.7
+569s finale MUSIC null
+570s finale fps 60
+570s finale MEM 77.0 MB geo 370 tex 105
+578s finale MUSIC ninna
+578s finale CREDITS
+578s - CHAPTER
+578s - MUSIC null
+578s - FINE: tornato al titolo
+578s - GIRO 2
+580s - fps 59.6
+583s guerra CHAPTER
+583s guerra CARD Le sirene
+589s guerra OBJ Segui mammà fino al RICOVERO, in piazza
+590s guerra fps 55.8
+596s guerra MUSIC notte
+597s guerra OBJ Siediti vicino a mammà
+597s guerra INT Siediti vicino a mammà
+598s guerra MUSIC ninna
+600s guerra fps 59.1
+600s guerra MEM 114.1 MB geo 126 tex 96
+601s guerra MUSIC null
+601s guerra CARD Napoli sotto le bombe
+602s napoli CHAPTER
+602s napoli MUSIC napoli
+602s napoli CARD Il vicolo e il mare
+610s napoli fps 43.2
+620s napoli fps 49.2
+623s napoli OBJ Raccogli le pezze da vendere (0/5)
+623s napoli OBJ Raccogli le pezze da vendere (1/5)
+629s napoli OBJ Raccogli le pezze da vendere (2/5)
+630s napoli fps 52.3
+630s napoli MEM 95.7 MB geo 1344 tex 174
+630s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (0/3)
+630s napoli INT Guarda le scarpe: Zi' Nicola
+632s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (1/3)
+632s napoli INT Guarda le scarpe: La signora
+634s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (2/3)
+634s napoli INT Guarda le scarpe: Il soldato
+636s napoli OBJ Raggiungi Tommasino sugli scogli
+636s napoli INT Parla con Tommasino
+640s napoli fps 42.7
+640s napoli OBJ Vai alla sezione del Partito, in piazza, e parla con Maddalena
+640s napoli INT Parla con Maddalena
+644s napoli OBJ Torna da mamma Antonietta, nel vicolo
+644s napoli INT Parla con mammà
+647s napoli OBJ Vai al tavolo del Comitato, nella piazzetta della fontana: fatti dare il cartellino
+647s napoli INT Parla con la compagna del Comitato
+650s napoli fps 46.2
+660s napoli fps 48.8
+660s napoli MEM 82.9 MB geo 1376 tex 176
+660s napoli OBJ Raggiungi la stazione in fondo al vicolo
+666s napoli OBJ Saluta mammà
+666s napoli INT Saluta mammà
+666s napoli MUSIC ninna
+669s napoli OBJ Sali sul treno con gli altri bambini
+669s napoli INT Sali sul treno
+670s napoli fps 53.4
+680s napoli fps 56.4
+680s napoli CARD I treni della felicità
+681s treno CHAPTER
+681s treno MUSIC treno
+681s treno CARD Il treno
+690s treno fps 53.3
+690s treno MEM 128.1 MB geo 452 tex 108
+690s treno OBJ Fai coraggio ai bambini spaventati (0/3)
+690s treno INT Parla con Mariuccia
+692s treno OBJ Fai coraggio ai bambini spaventati (1/3)
+692s treno INT Parla con Carluccio
+694s treno OBJ Fai coraggio ai bambini spaventati (2/3)
+694s treno INT Parla con Tommasino
+696s treno OBJ Gioca alle parole con Mariuccia
+696s treno INT Parla con Mariuccia
+699s treno OBJ Affacciati al finestrino aperto, in fondo
+699s treno INT Affacciati al finestrino
+700s treno fps 54.7
+707s treno MUSIC notte
+708s treno OBJ Torna al tuo posto e prova a dormire
+708s treno INT Siediti e dormi
+710s treno fps 55.7
+714s treno CARD Neve, nebbia e cartellini
+715s modena CHAPTER
+715s modena CARD La nebbia e il pane
+720s modena fps 52.6
+720s modena MEM 67.4 MB geo 638 tex 184
+726s modena MUSIC modena
+730s modena fps 56.4
+732s modena OBJ Parla con la donna dalla sciarpa rossa
+732s modena INT Parla con Derna
+735s modena OBJ Segui la strada fino alla cascina col fienile rosso
+736s modena OBJ Saluta Rosa
+736s modena INT Saluta Rosa
+738s modena OBJ Gioca con Rivo dietro il pollaio
+738s modena INT Parla con Rivo
+740s modena fps 51.5
+740s modena OBJ Acchiappa le galline nel recinto (0/5)
+741s modena OBJ Acchiappa le galline nel recinto (1/5)
+741s modena OBJ Acchiappa le galline nel recinto (2/5)
+741s modena OBJ Acchiappa le galline nel recinto (3/5)
+741s modena OBJ Acchiappa le galline nel recinto (4/5)
+742s modena OBJ Vai a scuola: la maestra ti aspetta
+742s modena INT Parla con Rivo
+743s modena INT Parla con la maestra
+747s modena OBJ Vai da Alcide nel fienile
+747s modena INT Parla con Alcide
+750s modena fps 60.1
+750s modena MEM 80.4 MB geo 1099 tex 209
+751s modena OBJ Torna a casa di Derna
+751s modena INT Parla con Derna
+752s modena MUSIC ninna
+755s modena MUSIC modena
+760s modena fps 53.9
+762s modena CARD Chi ospitava i bambini
+762s natale CHAPTER
+762s natale MUSIC natale
+762s natale CARD Il Natale al Nord
+770s natale fps 55.4
+771s natale OBJ Compra le caldarroste per Derna
+771s natale INT Parla con Derna
+773s natale INT Parla con il caldarrostaio
+774s natale OBJ Sfida Rivo a palle di neve
+774s natale INT Parla con Rivo
+779s natale OBJ Vai alla Casa del Popolo: Rosa ti aspetta
+779s natale INT Parla con Rosa
+780s natale fps 59.3
+780s natale MEM 96.6 MB geo 429 tex 107
+784s natale OBJ Porta le caldarroste a Derna, sotto i portici
+784s natale INT Parla con Derna
+787s natale MUSIC ninna
+789s natale OBJ Siediti a tavola con Derna
+789s natale INT Siediti a tavola con Derna
+790s natale fps 59.4
+793s natale OBJ Vai a dormire
+793s natale INT Vai a dormire
+795s natale MUSIC modena
+800s natale fps 57.7
+803s natale CARD Le Case del Popolo
+804s finale CHAPTER
+804s finale MUSIC finale
+810s finale fps 54.7
+810s finale MEM 90.8 MB geo 129 tex 99
+820s finale fps 59
+830s finale fps 55.6
+840s finale fps 60
+840s finale MEM 51.0 MB geo 391 tex 109
+840s finale MUSIC null
+849s finale MUSIC ninna
+849s finale CREDITS
+849s - CHAPTER
+849s - MUSIC null
+849s - FINE: tornato al titolo
+849s - GIRO 3
+850s - fps 59.6
+854s guerra CHAPTER
+854s guerra CARD Le sirene
+860s guerra fps 55.5
+860s guerra OBJ Segui mammà fino al RICOVERO, in piazza
+867s guerra MUSIC notte
+868s guerra OBJ Siediti vicino a mammà
+868s guerra INT Siediti vicino a mammà
+869s guerra MUSIC ninna
+870s guerra fps 58.9
+870s guerra MEM 81.2 MB geo 151 tex 100
+872s guerra MUSIC null
+872s guerra CARD Napoli sotto le bombe
+873s napoli CHAPTER
+873s napoli MUSIC napoli
+873s napoli CARD Il vicolo e il mare
+880s napoli fps 45.4
+890s napoli fps 53.1
+894s napoli OBJ Raccogli le pezze da vendere (0/5)
+894s napoli OBJ Raccogli le pezze da vendere (1/5)
+900s napoli fps 52.3
+900s napoli MEM 77.2 MB geo 1337 tex 177
+900s napoli OBJ Raccogli le pezze da vendere (2/5)
+901s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (0/3)
+901s napoli INT Guarda le scarpe: Zi' Nicola
+903s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (1/3)
+903s napoli INT Guarda le scarpe: La signora
+905s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (2/3)
+905s napoli INT Guarda le scarpe: Il soldato
+907s napoli OBJ Raggiungi Tommasino sugli scogli
+907s napoli INT Parla con Tommasino
+910s napoli fps 46.4
+911s napoli OBJ Vai alla sezione del Partito, in piazza, e parla con Maddalena
+911s napoli INT Parla con Maddalena
+915s napoli OBJ Torna da mamma Antonietta, nel vicolo
+915s napoli INT Parla con mammà
+918s napoli OBJ Vai al tavolo del Comitato, nella piazzetta della fontana: fatti dare il cartellino
+918s napoli INT Parla con la compagna del Comitato
+920s napoli fps 48.7
+930s napoli fps 50.8
+930s napoli MEM 96.3 MB geo 1400 tex 177
+930s napoli OBJ Raggiungi la stazione in fondo al vicolo
+937s napoli OBJ Saluta mammà
+937s napoli INT Saluta mammà
+937s napoli MUSIC ninna
+940s napoli fps 55.5
+940s napoli OBJ Sali sul treno con gli altri bambini
+940s napoli INT Sali sul treno
+950s napoli fps 60
+951s napoli CARD I treni della felicità
+951s treno CHAPTER
+951s treno MUSIC treno
+951s treno CARD Il treno
+960s treno fps 56.3
+960s treno MEM 45.0 MB geo 473 tex 110
+961s treno OBJ Fai coraggio ai bambini spaventati (0/3)
+961s treno INT Parla con Mariuccia
+963s treno OBJ Fai coraggio ai bambini spaventati (1/3)
+963s treno INT Parla con Carluccio
+965s treno OBJ Fai coraggio ai bambini spaventati (2/3)
+965s treno INT Parla con Tommasino
+967s treno OBJ Gioca alle parole con Mariuccia
+967s treno INT Parla con Mariuccia
+970s treno fps 58.4
+970s treno OBJ Affacciati al finestrino aperto, in fondo
+970s treno INT Affacciati al finestrino
+978s treno MUSIC notte
+979s treno OBJ Torna al tuo posto e prova a dormire
+979s treno INT Siediti e dormi
+980s treno fps 58.8
+985s treno CARD Neve, nebbia e cartellini
+985s modena CHAPTER
+985s modena CARD La nebbia e il pane
+990s modena fps 56.2
+990s modena MEM 57.6 MB geo 651 tex 184
+997s modena MUSIC modena
+1000s modena fps 59.8
+1002s modena OBJ Parla con la donna dalla sciarpa rossa
+1002s modena INT Parla con Derna
+1006s modena OBJ Segui la strada fino alla cascina col fienile rosso
+1007s modena OBJ Saluta Rosa
+1007s modena INT Saluta Rosa
+1009s modena OBJ Gioca con Rivo dietro il pollaio
+1009s modena INT Parla con Rivo
+1010s modena fps 55.4
+1011s modena OBJ Acchiappa le galline nel recinto (0/5)
+1011s modena OBJ Acchiappa le galline nel recinto (1/5)
+1012s modena OBJ Acchiappa le galline nel recinto (2/5)
+1012s modena OBJ Acchiappa le galline nel recinto (3/5)
+1012s modena OBJ Acchiappa le galline nel recinto (4/5)
+1012s modena OBJ Vai a scuola: la maestra ti aspetta
+1012s modena INT Parla con Rivo
+1014s modena INT Parla con la maestra
+1017s modena OBJ Vai da Alcide nel fienile
+1017s modena INT Parla con Alcide
+1020s modena fps 59.9
+1020s modena MEM 81.0 MB geo 1114 tex 211
+1022s modena OBJ Torna a casa di Derna
+1022s modena INT Parla con Derna
+1022s modena MUSIC ninna
+1026s modena MUSIC modena
+1030s modena fps 54.7
+1033s modena CARD Chi ospitava i bambini
+1033s natale CHAPTER
+1033s natale MUSIC natale
+1033s natale CARD Il Natale al Nord
+1040s natale fps 55.1
+1042s natale OBJ Compra le caldarroste per Derna
+1042s natale INT Parla con Derna
+1044s natale INT Parla con il caldarrostaio
+1045s natale OBJ Sfida Rivo a palle di neve
+1045s natale INT Parla con Rivo
+1050s natale fps 59.7
+1050s natale MEM 66.6 MB geo 446 tex 109
+1050s natale OBJ Vai alla Casa del Popolo: Rosa ti aspetta
+1050s natale INT Parla con Rosa
+1055s natale OBJ Porta le caldarroste a Derna, sotto i portici
+1055s natale INT Parla con Derna
+1058s natale MUSIC ninna
+1060s natale fps 59.3
+1060s natale OBJ Siediti a tavola con Derna
+1060s natale INT Siediti a tavola con Derna
+1064s natale OBJ Vai a dormire
+1064s natale INT Vai a dormire
+1066s natale MUSIC modena
+1070s natale fps 57.6
+1074s natale CARD Le Case del Popolo
+1075s finale CHAPTER
+1075s finale MUSIC finale
+1080s finale fps 55.2
+1080s finale MEM 81.4 MB geo 491 tex 146
+1090s finale fps 58.5
+1100s finale fps 55.3
+1110s finale fps 60.1
+1110s finale MEM 62.7 MB geo 413 tex 110
+1111s finale MUSIC null
+1120s finale fps 59.9
+1120s finale MUSIC ninna
+1120s finale CREDITS
+1120s - CHAPTER
+1120s - MUSIC null
+1120s - FINE: tornato al titolo
+1120s - GIRO 4
+1125s guerra CHAPTER
+1125s guerra CARD Le sirene
+1130s guerra fps 55.6
+1131s guerra OBJ Segui mammà fino al RICOVERO, in piazza
+1138s guerra MUSIC notte
+1139s guerra OBJ Siediti vicino a mammà
+1139s guerra INT Siediti vicino a mammà
+1140s guerra fps 59
+1140s guerra MEM 85.5 MB geo 174 tex 101
+1140s guerra MUSIC ninna
+1143s guerra MUSIC null
+1143s guerra CARD Napoli sotto le bombe
+1144s napoli CHAPTER
+1144s napoli MUSIC napoli
+1144s napoli CARD Il vicolo e il mare
+1150s napoli fps 46.7
+1160s napoli fps 51.2
+1164s napoli OBJ Raccogli le pezze da vendere (0/5)
+1165s napoli OBJ Raccogli le pezze da vendere (1/5)
+1170s napoli fps 50.7
+1170s napoli MEM 118.1 MB geo 1389 tex 178
+1171s napoli OBJ Raccogli le pezze da vendere (2/5)
+1172s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (0/3)
+1172s napoli INT Guarda le scarpe: Zi' Nicola
+1174s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (1/3)
+1174s napoli INT Guarda le scarpe: La signora
+1176s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (2/3)
+1176s napoli INT Guarda le scarpe: Il soldato
+1178s napoli OBJ Raggiungi Tommasino sugli scogli
+1178s napoli INT Parla con Tommasino
+1180s napoli fps 47.9
+1182s napoli OBJ Vai alla sezione del Partito, in piazza, e parla con Maddalena
+1182s napoli INT Parla con Maddalena
+1186s napoli OBJ Torna da mamma Antonietta, nel vicolo
+1186s napoli INT Parla con mammà
+1189s napoli OBJ Vai al tavolo del Comitato, nella piazzetta della fontana: fatti dare il cartellino
+1189s napoli INT Parla con la compagna del Comitato
+1190s napoli fps 49.6
+1200s napoli fps 48.7
+1200s napoli MEM 137.5 MB geo 1421 tex 178
+1201s napoli OBJ Raggiungi la stazione in fondo al vicolo
+1208s napoli OBJ Saluta mammà
+1208s napoli INT Saluta mammà
+1208s napoli MUSIC ninna
+1210s napoli fps 54.9
+1211s napoli OBJ Sali sul treno con gli altri bambini
+1211s napoli INT Sali sul treno
+1220s napoli fps 59.9
+1222s napoli CARD I treni della felicità
+1222s treno CHAPTER
+1222s treno MUSIC treno
+1222s treno CARD Il treno
+1230s treno fps 55.9
+1230s treno MEM 56.8 MB geo 494 tex 110
+1232s treno OBJ Fai coraggio ai bambini spaventati (0/3)
+1232s treno INT Parla con Mariuccia
+1234s treno OBJ Fai coraggio ai bambini spaventati (1/3)
+1234s treno INT Parla con Carluccio
+1236s treno OBJ Fai coraggio ai bambini spaventati (2/3)
+1236s treno INT Parla con Tommasino
+1238s treno OBJ Gioca alle parole con Mariuccia
+1238s treno INT Parla con Mariuccia
+1240s treno fps 58.3
+1241s treno OBJ Affacciati al finestrino aperto, in fondo
+1241s treno INT Affacciati al finestrino
+1249s treno MUSIC notte
+1250s treno fps 58.2
+1250s treno OBJ Torna al tuo posto e prova a dormire
+1250s treno INT Siediti e dormi
+1256s treno CARD Neve, nebbia e cartellini
+1257s modena CHAPTER
+1257s modena CARD La nebbia e il pane
+1260s modena fps 53.6
+1260s modena MEM 67.1 MB geo 677 tex 184
+1268s modena MUSIC modena
+1270s modena fps 59.7
+1274s modena OBJ Parla con la donna dalla sciarpa rossa
+1274s modena INT Parla con Derna
+1277s modena OBJ Segui la strada fino alla cascina col fienile rosso
+1278s modena OBJ Saluta Rosa
+1278s modena INT Saluta Rosa
+1280s modena fps 52.4
+1280s modena OBJ Gioca con Rivo dietro il pollaio
+1280s modena INT Parla con Rivo
+1282s modena OBJ Acchiappa le galline nel recinto (0/5)
+1283s modena OBJ Acchiappa le galline nel recinto (1/5)
+1283s modena OBJ Acchiappa le galline nel recinto (2/5)
+1283s modena OBJ Acchiappa le galline nel recinto (3/5)
+1283s modena OBJ Acchiappa le galline nel recinto (4/5)
+1284s modena OBJ Vai a scuola: la maestra ti aspetta
+1284s modena INT Parla con Rivo
+1285s modena INT Parla con la maestra
+1289s modena OBJ Vai da Alcide nel fienile
+1289s modena INT Parla con Alcide
+1290s modena fps 59.9
+1290s modena MEM 93.8 MB geo 1154 tex 211
+1293s modena OBJ Torna a casa di Derna
+1293s modena INT Parla con Derna
+1294s modena MUSIC ninna
+1297s modena MUSIC modena
+1300s modena fps 53.1
+1304s modena CARD Chi ospitava i bambini
+1305s natale CHAPTER
+1305s natale MUSIC natale
+1305s natale CARD Il Natale al Nord
+1310s natale fps 53.2
+1314s natale OBJ Compra le caldarroste per Derna
+1314s natale INT Parla con Derna
+1315s natale INT Parla con il caldarrostaio
+1317s natale OBJ Sfida Rivo a palle di neve
+1317s natale INT Parla con Rivo
+1320s natale fps 59.9
+1320s natale MEM 48.7 MB geo 472 tex 109
+1321s natale OBJ Vai alla Casa del Popolo: Rosa ti aspetta
+1321s natale INT Parla con Rosa
+1326s natale OBJ Porta le caldarroste a Derna, sotto i portici
+1326s natale INT Parla con Derna
+1329s natale MUSIC ninna
+1330s natale fps 59.3
+1331s natale OBJ Siediti a tavola con Derna
+1331s natale INT Siediti a tavola con Derna
+1335s natale OBJ Vai a dormire
+1335s natale INT Vai a dormire
+1337s natale MUSIC modena
+1340s natale fps 57.7
+1345s natale CARD Le Case del Popolo
+1346s finale CHAPTER
+1346s finale MUSIC finale
+1350s finale fps 55.3
+1350s finale MEM 72.2 MB geo 515 tex 147
+1360s finale fps 58.6
+1370s finale fps 55.6
+1380s finale fps 60
+1380s finale MEM 80.1 MB geo 439 tex 111
+1382s finale MUSIC null
+1390s finale fps 52.6
+1391s finale MUSIC ninna
+1391s finale CREDITS
+1391s - CHAPTER
+1391s - MUSIC null
+1391s - FINE: tornato al titolo
+1391s - GIRO 5
+1396s guerra CHAPTER
+1396s guerra CARD Le sirene
+1400s guerra fps 54.7
+1402s guerra OBJ Segui mammà fino al RICOVERO, in piazza
+1409s guerra MUSIC notte
+1410s guerra fps 58.9
+1410s guerra MEM 56.3 MB geo 196 tex 102
+1411s guerra OBJ Siediti vicino a mammà
+1411s guerra INT Siediti vicino a mammà
+1412s guerra MUSIC ninna
+1414s guerra MUSIC null
+1415s guerra CARD Napoli sotto le bombe
+1416s napoli CHAPTER
+1416s napoli MUSIC napoli
+1416s napoli CARD Il vicolo e il mare
+1420s napoli fps 48.2
+1430s napoli fps 52.7
+1436s napoli OBJ Raccogli le pezze da vendere (0/5)
+1436s napoli OBJ Raccogli le pezze da vendere (1/5)
+1440s napoli fps 51.2
+1440s napoli MEM 100.1 MB geo 1386 tex 179
+1443s napoli OBJ Raccogli le pezze da vendere (2/5)
+1443s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (0/3)
+1443s napoli INT Guarda le scarpe: Zi' Nicola
+1446s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (1/3)
+1446s napoli INT Guarda le scarpe: La signora
+1447s napoli OBJ Gioco delle scarpe: guarda le scarpe di 3 persone (2/3)
+1447s napoli INT Guarda le scarpe: Il soldato
+1449s napoli OBJ Raggiungi Tommasino sugli scogli
+1449s napoli INT Parla con Tommasino
+1450s napoli fps 43.7
+1454s napoli OBJ Vai alla sezione del Partito, in piazza, e parla con Maddalena
+1454s napoli INT Parla con Maddalena
+1458s napoli OBJ Torna da mamma Antonietta, nel vicolo
+1458s napoli INT Parla con mammà
+1460s napoli fps 42
+1461s napoli OBJ Vai al tavolo del Comitato, nella piazzetta della fontana: fatti dare il cartellino
+1461s napoli INT Parla con la compagna del Comitato
+1470s napoli fps 45.7
+1470s napoli MEM 136.9 MB geo 1429 tex 179
+1473s napoli OBJ Raggiungi la stazione in fondo al vicolo
+1479s napoli OBJ Saluta mammà
+1479s napoli INT Saluta mammà
+1480s napoli fps 51.2
+1480s napoli MUSIC ninna
+1483s napoli OBJ Sali sul treno con gli altri bambini
+1483s napoli INT Sali sul treno
+1490s napoli fps 60
+1494s napoli CARD I treni della felicità
+1494s treno CHAPTER
+1494s treno MUSIC treno
+1494s treno CARD Il treno
+1500s treno fps 55
+1500s treno MEM 153.3 MB geo 515 tex 111
+1504s treno OBJ Fai coraggio ai bambini spaventati (0/3)
+1504s treno INT Parla con Mariuccia
+1506s treno OBJ Fai coraggio ai bambini spaventati (1/3)
+1506s treno INT Parla con Carluccio
+1507s treno OBJ Fai coraggio ai bambini spaventati (2/3)
+1507s treno INT Parla con Tommasino
+1510s treno fps 58.7
+1510s treno OBJ Gioca alle parole con Mariuccia
+1510s treno INT Parla con Mariuccia
+1513s treno OBJ Affacciati al finestrino aperto, in fondo
+1513s treno INT Affacciati al finestrino
+1520s treno fps 56.6
+1521s treno MUSIC notte
+1521s treno OBJ Torna al tuo posto e prova a dormire
+1521s treno INT Siediti e dormi
+1528s treno CARD Neve, nebbia e cartellini
+1528s modena CHAPTER
+1528s modena CARD La nebbia e il pane
+1530s modena fps 54.1
+1530s modena MEM 75.2 MB geo 695 tex 185
+1539s modena MUSIC modena
+1540s modena fps 59.6
+1545s modena OBJ Parla con la donna dalla sciarpa rossa
+1545s modena INT Parla con Derna
+1549s modena OBJ Segui la strada fino alla cascina col fienile rosso
+1549s modena OBJ Saluta Rosa
+1549s modena INT Saluta Rosa
+1550s modena fps 52.7
+1552s modena OBJ Gioca con Rivo dietro il pollaio
+1552s modena INT Parla con Rivo
+1554s modena OBJ Acchiappa le galline nel recinto (0/5)
+1554s modena OBJ Acchiappa le galline nel recinto (2/5)
+1554s modena OBJ Acchiappa le galline nel recinto (3/5)
+1555s modena OBJ Acchiappa le galline nel recinto (4/5)
+1555s modena OBJ Vai a scuola: la maestra ti aspetta
+1555s modena INT Parla con Rivo
+1556s modena INT Parla con la maestra
+1560s modena fps 60
+1560s modena MEM 59.3 MB geo 1163 tex 212
+1560s modena OBJ Vai da Alcide nel fienile
+1560s modena INT Parla con Alcide
+1565s modena OBJ Torna a casa di Derna
+1565s modena INT Parla con Derna
+1565s modena MUSIC ninna
+1568s modena MUSIC modena
+1570s modena fps 52.4
+1575s modena CARD Chi ospitava i bambini
+1576s natale CHAPTER
+1576s natale MUSIC natale
+1576s natale CARD Il Natale al Nord
+1580s natale fps 51.4
+1585s natale OBJ Compra le caldarroste per Derna
+1585s natale INT Parla con Derna
+1586s natale INT Parla con il caldarrostaio
+1588s natale OBJ Sfida Rivo a palle di neve
+1588s natale INT Parla con Rivo
+1590s natale fps 59.9
+1590s natale MEM 78.3 MB geo 495 tex 110
+1592s natale OBJ Vai alla Casa del Popolo: Rosa ti aspetta
+1592s natale INT Parla con Rosa
+1597s natale OBJ Porta le caldarroste a Derna, sotto i portici
+1597s natale INT Parla con Derna
+1600s natale fps 60
+1601s natale MUSIC ninna
+1602s natale OBJ Siediti a tavola con Derna
+1602s natale INT Siediti a tavola con Derna
+1606s natale OBJ Vai a dormire
+1606s natale INT Vai a dormire
+1609s natale MUSIC modena
+1610s natale fps 57.1
+1616s natale CARD Le Case del Popolo
+1617s finale CHAPTER
+1617s finale MUSIC finale
+1620s finale fps 54.2
+1620s finale MEM 129.9 MB geo 541 tex 148
+1630s finale fps 57.7
+1640s finale fps 57.2
+1650s finale fps 17.6
+1650s finale MEM 75.4 MB geo 462 tex 112
+1654s finale MUSIC null
+1660s finale fps 0
+1662s finale MUSIC ninna
+1663s finale CREDITS
+1663s - CHAPTER
+1663s - MUSIC null
+1663s - FINE: tornato al titolo
+1663s - GIRO 6
+1667s guerra CHAPTER
+1667s guerra CARD Le sirene
+1670s guerra fps 0
+1675s guerra attesa (cine=true locked=0 interacting=false)
+1680s guerra fps 0
+1680s guerra MEM 42.3 MB geo 155 tex 99
+1690s guerra fps 0
+1700s guerra fps 0
+1710s guerra fps 0
+1710s guerra MEM 42.7 MB geo 155 tex 99
+1720s guerra fps 0
+1730s guerra fps 0
+1735s guerra attesa (cine=true locked=0 interacting=false)
+1740s guerra fps 0
+1740s guerra MEM 43.1 MB geo 155 tex 99
+1750s guerra fps 0
+1760s guerra fps 0
+1770s guerra fps 0
+1770s guerra MEM 43.3 MB geo 155 tex 99
+1780s guerra fps 0
+1790s guerra fps 0
+1795s guerra attesa (cine=true locked=0 interacting=false)
+1800s guerra fps 0
+1800s guerra MEM 43.7 MB geo 155 tex 99
+1810s guerra fps 0
+1820s guerra fps 0
+1830s guerra fps 0
+1830s guerra MEM 43.9 MB geo 155 tex 99
+1840s guerra fps 0
+1850s guerra fps 0
+1855s guerra attesa (cine=true locked=0 interacting=false)
+1860s guerra fps 0
+1860s guerra MEM 44.3 MB geo 155 tex 99
+1870s guerra fps 0
+1880s guerra fps 0
+1890s guerra fps 0
+1890s guerra MEM 44.6 MB geo 155 tex 99
+1900s guerra fps 0
+1910s guerra fps 0
+1915s guerra attesa (cine=true locked=0 interacting=false)
+1920s guerra fps 0
+1920s guerra MEM 45.0 MB geo 155 tex 99

@@ -57,6 +57,7 @@ docs/                         AUDIT, DESIGN, ARCHITETTURA, ROADMAP, CREDITI, COM
 - **Partita completa automatica:** avviare `python strumenti/shotsrv.py`, poi aprire `http://127.0.0.1:8765/strumenti/prova.html`. Il diario va in `strumenti/shots/diario.txt`.
 - **Prestazioni:** con `shotsrv.py` avviato, aprire `http://127.0.0.1:8765/strumenti/misura.html#napoli,treno,modena,q=medio,tag=nome`. I risultati vanno in `strumenti/shots/misure-nome.json`.
   - Usare Edge in una finestra vera: il pannello nascosto dell'app va a 1–2 fps.
+  - Per una finestra di prova fuori dallo schermo servono `--disable-features=CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling`. Senza, Windows la considera coperta appena si apre un'altra finestra ed Edge smette di disegnare (0 fps), anche se il gioco non ha nessun problema.
 - **Build:**
   - Exe: `python strumenti/costruisci_exe.py` scrive `consegna/Il Treno di Amerigo.exe`.
   - Demo: `python strumenti/costruisci_demo.py`.
