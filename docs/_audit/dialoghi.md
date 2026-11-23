@@ -1,0 +1,619 @@
+Totale stringhe estratte da 09-capitoli.js: **578**. Estrazione automatica (script, non a mano) di ogni letterale stringa dentro say / N / choose / fact / card / toast / etichette talk-spot e dei blocchi dati (obiettivi HUD, scarpe, bambini del treno, poveri, poesie, titoli di coda). Gli apici escapati sono mostrati senza backslash; il resto e identico al sorgente. Per `say(Nome, testo, def)` il nome e quello a sinistra del testo; per le scelte il giocatore e sempre Amerigo. Nota: `N(testo, alt)` ha un secondo argomento `alt` (versione al passato "film") che NON viene mai mostrato perche `MODE` e costante `libro` (01-motore.js:15); e comunque estratto qui con tipo NARRAZIONE (alt) quando si trova nello stesso N(). Le schede (`card`) hanno anche `notes.film` mai mostrata.
+
+### chGuerra - Ricordo: le sirene (Napoli 1943) (09-capitoli.js:4-51)
+
+Stringhe di testo mostrate: 32 (OBIETTIVO 4, SCHEDA 4, NARRAZIONE 6, NARRAZIONE-ALT(film, mai mostrata: MODE=libro) 2, DIALOGO 5, TOAST 4, ETICHETTA-INTERAZIONE 3, SCELTA-OPZIONE 2, LO SAPEVI? 2). Prima riga di testo: L7; ultima: L50.
+
+- L7 · OBIETTIVO · «Ricordo · Napoli, 1943»
+- L7 · OBIETTIVO · «Segui mammà fino al RICOVERO, in piazza»
+- L8 · SCHEDA · «UN RICORDO»
+- L8 · SCHEDA · «Le sirene»
+- L8 · SCHEDA · «Napoli · 1943»
+- L8 · SCHEDA · «<p>Prima del treno c'è stata la guerra. Amerigo era piccolissimo, ma certe notti non si dimenticano.</p>»
+- L13 · NARRAZIONE · «Avevo quattro anni. Mi ricordo il suono delle sirene: un lamento lungo, che saliva e scendeva sopra i tetti.»
+- L13 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Avevo quattro anni. Ricordo ancora le sirene: un lamento lungo, che saliva e scendeva sopra i tetti.»
+- L14 · DIALOGO · Mamma Antonietta · «Amerì! Scetate! Al ricovero, curre! Stammi dietro e non ti fermare!»
+- L15 · TOAST · «Segui mammà ed evita i cerchi rossi!»
+- L25 · TOAST · «Attento!»
+- L25 · TOAST · «Rialzati, Amerì!»
+- L25 · TOAST · «Mammà ti aspetta!»
+- L30 · OBIETTIVO · «Ricordo · Il ricovero»
+- L30 · OBIETTIVO · «Siediti vicino a mammà»
+- L36 · NARRAZIONE · «Nel ricovero c'era odore di terra bagnata e di candele. Ogni tanto il soffitto tremava, e la polvere scendeva sulle nostre teste.»
+- L36 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Nel ricovero c'era odore di terra bagnata e di candele. Ogni tanto il soffitto tremava.»
+- L37 · ETICHETTA-INTERAZIONE · «Parla con la vicina»
+- L37 · DIALOGO · Una vicina · «Zitto, zitto, criatura mia… passa, passa. Mo' passa.»
+- L38 · ETICHETTA-INTERAZIONE · «Parla con Zi' Nicola»
+- L38 · DIALOGO · Zi' Nicola · «Questa guerra ce la siamo trovata in casa, guagliò. Ma finisce. Tutto finisce, pure le cose brutte.»
+- L39 · ETICHETTA-INTERAZIONE · «Siediti vicino a mammà»
+- L40 · DIALOGO · Amerigo · «Mammà… ho paura.»
+- L41 · SCELTA-OPZIONE · Amerigo · «Stringi la mano di mammà»
+- L41 · SCELTA-OPZIONE · Amerigo · «Conta le candele per non pensarci»
+- L42 · NARRAZIONE · «Una, due, tre candele. Poi ricominciavo. Mammà mi guardava contare.»
+- L44 · NARRAZIONE · «Mia madre non cantava mai. Quella notte cantò, piano piano, solo per me.»
+- L45 · DIALOGO · Mamma Antonietta · «Duorme, Amerì. Passa tutto.»
+- L46 · NARRAZIONE · «Mi addormentai con la testa sulle sue ginocchia. È l'unica volta che ricordo le sue mani ferme.»
+- L49 · NARRAZIONE · «Quando uscimmo, metà del vicolo non c'era più. Ma noi c'eravamo.»
+- L50 · LO SAPEVI? · «Napoli sotto le bombe»
+- L50 · LO SAPEVI? · «Napoli fu una delle città italiane più colpite dai bombardamenti della Seconda guerra mondiale. Nel settembre 1943 la popolazione insorse contro l'occupazione tedesca: sono le «Quattro giornate di Napoli».»
+
+### napoliExtra - Napoli cap.1, scene facoltative e mini-dialoghi (09-capitoli.js:54-150)
+
+Stringhe di testo mostrate: 97 (TOAST 7, ETICHETTA-INTERAZIONE 10, DIALOGO 34, NARRAZIONE 15, SCELTA-OPZIONE 20, NARRAZIONE-ALT(film, mai mostrata: MODE=libro) 2, POVERO 9). Prima riga di testo: L55; ultima: L149.
+
+- L55 · TOAST · «Scoperta»
+- L55 · TOAST · « · »
+- L55 · TOAST · «/8»
+- L62 · ETICHETTA-INTERAZIONE · «Parla con la compagna del Comitato»
+- L63 · DIALOGO · La compagna del Comitato · «Vuoi partire pure tu, guagliò? Prima ci vuole la firma di tua madre.»
+- L64 · DIALOGO · La compagna del Comitato · «Il cartellino tienilo al collo e non lo levare fino a che non arrivi. Mo' corri alla stazione!»
+- L66 · NARRAZIONE · «Davanti al tavolo c'è la fila: mamme col fazzoletto in testa, bambini scalzi. Qualcuno piange, qualcuno ride, qualcuno si fa il segno della croce.»
+- L67 · DIALOGO · La compagna del Comitato · «Nome e cognome?»
+- L68 · SCELTA-OPZIONE · Amerigo · «Amerigo Speranza.»
+- L68 · SCELTA-OPZIONE · Amerigo · «Speranza Amerigo, figlio di Antonietta.»
+- L69 · DIALOGO · La compagna del Comitato · «Quanti anni tieni?»
+- L70 · SCELTA-OPZIONE · Amerigo · «Sette.»
+- L70 · SCELTA-OPZIONE · Amerigo · «Sette… quasi otto!»
+- L71 · DIALOGO · La compagna del Comitato · «Quasi otto, eh? Allora sei un ometto.»
+- L71 · DIALOGO · La compagna del Comitato · «Sette anni. Bene.»
+- L72 · DIALOGO · La compagna del Comitato · «La firma di tua madre c'è. Mo' fatti guardare un momento dal dottore.»
+- L74 · DIALOGO · Il dottore · «Vieni qua. Apri la bocca e di' trentatré.»
+- L75 · SCELTA-OPZIONE · Amerigo · «Trentatré!»
+- L75 · SCELTA-OPZIONE · Amerigo · «Trentatré… ma pecché?»
+- L76 · DIALOGO · Il dottore · «Sano come un pesce. Un poco secco, ma al Nord ti rimettono in sesto. Pidocchi? Niente. Bravo.»
+- L78 · DIALOGO · La compagna del Comitato · «Questo è il tuo cartellino, col numero. Te lo appendi al collo e non lo levi fino a che non arrivi.»
+- L79 · TOAST · «Hai ricevuto il cartellino col numero»
+- L80 · NARRAZIONE · «Sul cartellino c'è un numero scritto con la penna. È la prima cosa al mondo che è solo mia.»
+- L84 · ETICHETTA-INTERAZIONE · «Parla con lo strillone»
+- L84 · DIALOGO · Lo strillone · «Edizione straordinaria! Partono i treni dei bambini per il Nord! Due lire il giornale!»
+- L85 · SCELTA-OPZIONE · Amerigo · «Che c'è scritto, di preciso?»
+- L85 · SCELTA-OPZIONE · Amerigo · «Io non lo so leggere bene…»
+- L86 · DIALOGO · Lo strillone · «C'è scritto che al Nord le famiglie degli operai e dei contadini aspettano i bambini di Napoli. A Modena, a Bologna, a Reggio.»
+- L86 · DIALOGO · Lo strillone · «Manco io! Ma lo strillo lo stesso: chi lo compra se lo legge.»
+- L86 · DIALOGO · Lo strillone · «strillone»
+- L86 · DIALOGO · Lo strillone · «Lo strillone»
+- L89 · ETICHETTA-INTERAZIONE · «Parla con la comare»
+- L89 · DIALOGO · La comare · «Guagliò, statte accorto. Quelli del treno i bambini li portano in Russia, e non li vedi più.»
+- L90 · SCELTA-OPZIONE · Amerigo · «E chi ve l'ha detto?»
+- L90 · SCELTA-OPZIONE · Amerigo · «Maddalena dice che sono chiacchiere.»
+- L91 · DIALOGO · La comare · «Lo dicono tutti! Al mercato le notizie arrivano prima dei giornali.»
+- L91 · DIALOGO · La comare · «Maddalena, Maddalena… quella ha studiato. Ma io la guerra l'ho vista.»
+- L92 · NARRAZIONE · «Tutti parlano dei treni. Chi ha paura, chi ci spera. Io ho solo voglia di vedere com'è fatto il Nord.»
+- L92 · NARRAZIONE · «comare»
+- L92 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Le voci del mercato»
+- L97 · ETICHETTA-INTERAZIONE · «Parla con il fotografo»
+- L97 · DIALOGO · Il fotografo · «Una fotografia per la mamma, prima che parti? Per te è gratis, guagliò: oggi va così.»
+- L98 · SCELTA-OPZIONE · Amerigo · «Va bene! Mi pettino un poco.»
+- L98 · SCELTA-OPZIONE · Amerigo · «Ma io non so stare fermo…»
+- L98 · DIALOGO · Il fotografo · «Fermo… fermo… non respirare…»
+- L100 · NARRAZIONE · «Clic. Una fotografia da lasciare a mammà, così la mia faccia non se la scorda.»
+- L103 · ETICHETTA-INTERAZIONE · «Parla con il borsaro nero»
+- L103 · DIALOGO · Il borsaro nero · «Sigarette americane, cioccolata, scatolette! Roba buona, guagliò, arrivata dal porto.»
+- L104 · SCELTA-OPZIONE · Amerigo · «Quanto costa la cioccolata?»
+- L104 · SCELTA-OPZIONE · Amerigo · «Mammà dice che è roba rubata.»
+- L105 · DIALOGO · Il borsaro nero · «Più di quanto tieni in tasca. Torna quando ti sei fatto ricco.»
+- L105 · DIALOGO · Il borsaro nero · «Rubata? È commercio! A Napoli, dopo la guerra, o ti arrangi o non mangi.»
+- L109 · ETICHETTA-INTERAZIONE · «Parla con la donna della mensa»
+- L109 · DIALOGO · La donna della mensa · «Una scodella di minestra al giorno, per chi non ha niente. Oggi fagioli e un pezzo di pane.»
+- L110 · SCELTA-OPZIONE · Amerigo · «Ne posso avere un poco?»
+- L110 · SCELTA-OPZIONE · Amerigo · «No, grazie… ho già mangiato.»
+- L111 · NARRAZIONE · «Non è vero. Ma la fila è lunga, e ci sono bambini più piccoli di me.»
+- L112 · DIALOGO · La donna della mensa · «Tie'. Mangia piano, che ti fa bene.»
+- L112 · DIALOGO · La donna della mensa · «Bugiardo. Tie', piglia almeno il pane.»
+- L115 · ETICHETTA-INTERAZIONE · «Parla con il muratore»
+- L115 · DIALOGO · Il muratore · «Pietra su pietra, guagliò. Le bombe Napoli l'hanno buttata giù, e noi la rimettiamo in piedi con le mani.»
+- L116 · SCELTA-OPZIONE · Amerigo · «Posso aiutarvi?»
+- L116 · SCELTA-OPZIONE · Amerigo · «Quando avete finito?»
+- L116 · DIALOGO · Il muratore · «Tu pensa a crescere. Quando torni, troverai le case nuove.»
+- L119 · ETICHETTA-INTERAZIONE · «Guarda la chiesa bombardata»
+- L119 · NARRAZIONE · «La chiesa del largo non ha più il tetto. Dentro ci piove, e le rondini entrano dal rosone vuoto. Però la domenica la gente viene lo stesso.»
+- L122 · ETICHETTA-INTERAZIONE · «Parla con Zia Pacchiana»
+- L123 · DIALOGO · Zia Pacchiana · «Amerì, ma tu non dovevi cercà le pezze? Mammà tua s'arrabbia, e quando s'arrabbia lei tremano pure i muri.»
+- L124 · DIALOGO · Zia Pacchiana · «Allora è vero, parti col treno. Mammà tua me l'ha detto stamattina, mentre stendeva i panni.»
+- L125 · SCELTA-OPZIONE · Amerigo · «Lei non è contenta?»
+- L125 · SCELTA-OPZIONE · Amerigo · «Mammà non dice mai niente.»
+- L126 · DIALOGO · Zia Pacchiana · «Contenta? Ha gli occhi rossi da tre giorni, e dice che è il fumo della cucina. Ma quale cucina, che il fuoco non lo accende da una settimana.»
+- L126 · DIALOGO · Zia Pacchiana · «Mammà tua parla poco perché se parla piange. È fatta così. Ma ti vuole bene più di quanto sa dire.»
+- L127 · DIALOGO · Zia Pacchiana · «Senti a me: lassù mangia tutto quello che ti danno, di' sempre grazie, e non ti scordare di chi sei figlio.»
+- L128 · NARRAZIONE · «Zia Pacchiana mi mette in tasca un uovo sodo, ancora tiepido. Per il viaggio, dice. E poi si gira dall'altra parte.»
+- L128 · NARRAZIONE · «pacchiana»
+- L128 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Zia Pacchiana»
+- L130 · POVERO · «Na monetina, guagliò… pe' carità.»
+- L130 · POVERO · «Non tengo niente manco io, nonno.»
+- L130 · POVERO · «E allora tie', piglia 'sta benedizione. È gratis.»
+- L130 · POVERO · «Tenevo la casa a Porta Capuana. Mo' tengo 'stu muro.»
+- L130 · POVERO · «Mi dispiace.»
+- L130 · POVERO · «Non ti dispiacere, guagliò. Tu pensa a crescere.»
+- L130 · POVERO · «Mio marito sta ancora in prigionia, in Russia. Aspetto le lettere.»
+- L130 · POVERO · «Arriveranno.»
+- L130 · POVERO · «Dio t'ascolti, figlio mio.»
+- L133 · ETICHETTA-INTERAZIONE · «Parla con il povero»
+- L140 · NARRAZIONE · «Il mercato. Sui banchi c'è poco e niente: castagne, qualche cipolla, scarpe vecchie, roba americana che non si sa da dove viene.»
+- L141 · NARRAZIONE · «Poi arriva una folata di vento dal mare e strappa tutti i panni stesi sopra il mercato. Le pezze volano dappertutto.»
+- L142 · DIALOGO · Una lavandaia (dal balcone) · «Guagliò! Acchiappale prima che toccano terra, che sennò si sporcano e non le vende più nessuno!»
+- L145 · TOAST · « pezze prese al volo»
+- L145 · TOAST · « · +»
+- L145 · TOAST · « da vendere»
+- L146 · NARRAZIONE · «Le ho prese quasi tutte. La lavandaia mi tira un bacio dal balcone e me ne lascia qualcuna per mammà.»
+- L146 · NARRAZIONE · «Qualcuna l'ho presa, qualcuna è finita nelle pozzanghere. La lavandaia me ne lascia un paio per mammà.»
+- L146 · NARRAZIONE · «Il vento è stato più veloce di me. Però la lavandaia ride, e una pezza me la regala lo stesso.»
+- L149 · NARRAZIONE · «Il largo delle macerie. Qui una bomba ha preso la chiesa e mezza strada. Adesso ci giochiamo a pallone, e la mensa del popolo dà da mangiare a chi non ha niente.»
+
+### chNapoli - Capitolo 1: Il vicolo e il mare + il binario (09-capitoli.js:151-272)
+
+Stringhe di testo mostrate: 121 (OBIETTIVO 12, SCHEDA 4, NARRAZIONE 14, NARRAZIONE-ALT(film, mai mostrata: MODE=libro) 8, DIALOGO 37, TOAST 6, SCARPE 15, ETICHETTA-INTERAZIONE 8, SCELTA-PROMPT 1, SCELTA-OPZIONE 14, LO SAPEVI? 2). Prima riga di testo: L155; ultima: L271.
+
+- L155 · OBIETTIVO · «Capitolo 1 · Napoli, 1946»
+- L156 · OBIETTIVO · «Raccogli le pezze da vendere (»
+- L157 · OBIETTIVO · «Gioco delle scarpe: guarda le scarpe di 3 persone (»
+- L158 · OBIETTIVO · «Raggiungi Tommasino sugli scogli»
+- L159 · OBIETTIVO · «Vai alla sezione del Partito, in piazza, e parla con Maddalena»
+- L160 · OBIETTIVO · «Torna da mamma Antonietta, nel vicolo»
+- L161 · OBIETTIVO · «Vai al tavolo del Comitato, nella piazzetta della fontana: fatti dare il cartellino»
+- L162 · OBIETTIVO · «Raggiungi la stazione in fondo al vicolo»
+- L163 · OBIETTIVO · «Facoltativo: scopri la Napoli del dopoguerra (»
+- L164 · SCHEDA · «CAPITOLO 1»
+- L164 · SCHEDA · «Il vicolo e il mare»
+- L164 · SCHEDA · «Napoli · autunno 1946»
+- L164 · SCHEDA · «<p>La guerra è finita, ma a Napoli manca ancora tutto: il lavoro, il pane, le scarpe. Il mare, invece, c'è sempre.</p>»
+- L176 · NARRAZIONE · «Napoli, autunno 1946. La guerra è finita da un anno, ma la città porta ancora addosso le bombe.»
+- L177 · NARRAZIONE · «Case sventrate, muri puntellati, macerie. Eppure nei vicoli si lava, si vende, si canta.»
+- L179 · NARRAZIONE · «Mi chiamo Amerigo Speranza, ho sette anni e conosco tutte le scarpe del vicolo.»
+- L179 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Mi chiamavo Amerigo Speranza, avevo sette anni, e conoscevo tutte le scarpe del vicolo.»
+- L180 · NARRAZIONE · «Mio padre è andato in America a fare fortuna. Così dice mammà. Io non me lo ricordo, ma ogni tanto mi immagino le sue scarpe: nuove, lucide, da un punto.»
+- L181 · NARRAZIONE · «Il mio gioco è semplice: scarpe buone, un punto. Scarpe rotte, zero. Io, con le mie, non ho mai fatto un punto.»
+- L181 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Il mio gioco era semplice: scarpe buone, un punto. Scarpe rotte, zero. Io, con le mie, non facevo mai punti.»
+- L182 · DIALOGO · Voce di mamma (dal vicolo) · «Amerì! Muoviti, va' a cercare pezze. Se non vendiamo le pezze, stasera non si mangia.»
+- L184 · TOAST · «Muoviti con il joystick»
+- L184 · TOAST · «Muoviti con WASD o le frecce»
+- L186 · TOAST · «Pezza trovata »
+- L186 · TOAST · «/5»
+- L187 · TOAST · «Le pezze sono sparse a ovest del vicolo: la strada del porto, il mercato, il largo»
+- L190 · SCARPE · «Zi' Nicola»
+- L190 · SCARPE · «Zi' Nicola aggiusta le scarpe di tutto il vicolo.»
+- L190 · SCARPE · ««Il ciabattino con le scarpe rotte, guagliò. È la regola del mestiere.»»
+- L191 · SCARPE · «La signora»
+- L191 · SCARPE · «La signora del secondo piano esce per la messa.»
+- L191 · SCARPE · ««Che guardi, scugnizzo? Queste vengono da Roma.»»
+- L192 · SCARPE · «Il soldato»
+- L192 · SCARPE · «Un soldato americano guarda il mare con le mani in tasca.»
+- L192 · SCARPE · ««Hey, kid! Chewing gum?» Non so cosa vuol dire, ma sorrido lo stesso.»
+- L193 · SCARPE · «Don Gennaro»
+- L193 · SCARPE · «Don Gennaro cammina di fretta, con la tonaca che svolazza.»
+- L193 · SCARPE · ««Benedetto figliolo, che hai da fissare?»»
+- L194 · SCARPE · «Il pescivendolo»
+- L194 · SCARPE · «Il pescivendolo grida «Alici fresche!» con i piedi nell'acqua del secchio.»
+- L194 · SCARPE · ««Le scarpe? E chi le ha mai avute, guagliò!»»
+- L196 · ETICHETTA-INTERAZIONE · «Guarda le scarpe: »
+- L199 · SCELTA-PROMPT · Amerigo · «Che scarpe sono?»
+- L199 · SCELTA-OPZIONE · Amerigo · «Scarpe buone: un punto!»
+- L199 · SCELTA-OPZIONE · Amerigo · «Scarpe rotte, o niente scarpe: zero.»
+- L200 · TOAST · «Hai indovinato!»
+- L200 · NARRAZIONE · «Guardo meglio… no, mi sbagliavo. »
+- L200 · NARRAZIONE · «Sono scarpe buonissime.»
+- L200 · NARRAZIONE · «Altro che scarpe buone.»
+- L202 · ETICHETTA-INTERAZIONE · «Parla con l'acquafrescaio»
+- L202 · DIALOGO · L'acquafrescaio · «Acqua e limone, fresca fresca! Mezza lira il bicchiere!»
+- L202 · SCELTA-OPZIONE · Amerigo · «Non ho soldi, signò.»
+- L202 · SCELTA-OPZIONE · Amerigo · «Posso guardare i limoni?»
+- L202 · DIALOGO · L'acquafrescaio · «Tie', bevi. Per i guagliuni oggi è gratis. Ma non lo dire a nessuno!»
+- L203 · ETICHETTA-INTERAZIONE · «Parla con Tommasino»
+- L204 · DIALOGO · Tommasino · «Amerì, prima finisci con le pezze e con le scarpe. Poi ti sfido ai rimbalzi!»
+- L205 · DIALOGO · Tommasino · «Vai da Maddalena, in piazza! Se ci vai tu, ci vengo pure io.»
+- L206 · DIALOGO · Tommasino · «Amerì! Hai sentito? Maddalena della sezione dice che portano i bambini al Nord. Col treno!»
+- L207 · SCELTA-OPZIONE · Amerigo · «E che ci andiamo a fare al Nord?»
+- L207 · SCELTA-OPZIONE · Amerigo · «Al Nord? E chi ci conosce lassù?»
+- L208 · DIALOGO · Tommasino · «Per mangiare! Dicono che lassù ti danno il latte, il pane bianco e pure le scarpe.»
+- L209 · DIALOGO · Tommasino · «Però la vicina del terzo piano dice che i comunisti ai bambini tagliano le mani. E poi li mandano in Russia.»
+- L210 · SCELTA-OPZIONE · Amerigo · «E tu ci credi?»
+- L210 · SCELTA-OPZIONE · Amerigo · «Io senza mani non ci vado!»
+- L211 · DIALOGO · Tommasino · «Io? Mah… Maddalena è comunista e le mani ce l'ha tutte e due.»
+- L211 · DIALOGO · Tommasino · «Ahahah! Manco io. Però le scarpe nuove…»
+- L212 · DIALOGO · Tommasino · «Mo' però facciamo a chi fa più rimbalzi coi sassi. Io ne ho fatti cinque!»
+- L215 · DIALOGO · Tommasino · «Mannaggia! »
+- L215 · DIALOGO · Tommasino · « rimbalzi! Va bene, hai vinto tu.»
+- L215 · DIALOGO · Tommasino · «Ahah, ho vinto io! Ma sei forte, eh.»
+- L216 · DIALOGO · Tommasino · «Vai a sentire da Maddalena, in piazza. Se ci vai tu, ci vengo pure io.»
+- L217 · ETICHETTA-INTERAZIONE · «Parla con Maddalena»
+- L218 · DIALOGO · Maddalena · «Ciao Amerigo. Hai visto che bella giornata? Salutami tua madre.»
+- L219 · DIALOGO · Maddalena · «Vai da tua madre. Serve il suo permesso.»
+- L220 · DIALOGO · Maddalena · «Amerigo Speranza! Ti stavo aspettando. Tua madre ti ha detto del treno?»
+- L221 · SCELTA-OPZIONE · Amerigo · «Mi ha detto solo di cercare pezze.»
+- L221 · SCELTA-OPZIONE · Amerigo · «È vero che tagliate le mani ai bambini?»
+- L222 · DIALOGO · Maddalena · «Le mani? Guarda le mie: tutte e due al loro posto. Sono chiacchiere di chi ha paura.»
+- L223 · DIALOGO · Maddalena · «Ci sono famiglie al Nord, in Emilia, che vi ospitano per l'inverno. Vi danno da mangiare, vi mandano a scuola.»
+- L224 · DIALOGO · Maddalena · «Non è carità, Amerigo. È solidarietà: oggi aiutano loro, domani aiuterai tu qualcun altro.»
+- L225 · DIALOGO · Amerigo · «E… le scarpe? Mi danno pure le scarpe?»
+- L226 · DIALOGO · Maddalena · «Pure le scarpe. Nuove, e della tua misura.»
+- L227 · NARRAZIONE · «Scarpe nuove. Della mia misura. Tutti i punti del mondo.»
+- L227 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Scarpe nuove, della mia misura. Mi sembravano tutti i punti del mondo.»
+- L228 · DIALOGO · Maddalena · «Però serve il permesso di tua madre. Vai da lei.»
+- L229 · ETICHETTA-INTERAZIONE · «Parla con mammà»
+- L230 · DIALOGO · Mamma Antonietta · «Le pezze, Amerì. Le pezze non vengono da sole.»
+- L230 · DIALOGO · Mamma Antonietta · «Bravo. Mo' lasciami lavorare.»
+- L231 · DIALOGO · Mamma Antonietta · «Che aspetti? Il treno non aspetta a te.»
+- L232 · DIALOGO · Amerigo · «Mammà, Maddalena dice che col treno vado al Nord e mi danno le scarpe nuove.»
+- L233 · DIALOGO · Mamma Antonietta · «Lo so. Me l'ha detto.»
+- L234 · SCELTA-OPZIONE · Amerigo · «Mammà, io ci voglio andare.»
+- L234 · SCELTA-OPZIONE · Amerigo · «Se non vuoi, io resto qua con te.»
+- L235 · DIALOGO · Mamma Antonietta · «E vai. Qua l'inverno è lungo e la pentola è vuota.»
+- L235 · DIALOGO · Mamma Antonietta · «Restare a fare che? A morire di freddo? Tu parti.»
+- L236 · NARRAZIONE · «Mia madre non mi abbraccia. Ha sempre le mani occupate: a lavare, a cucire, a contare i soldi che non ci sono.»
+- L236 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Mia madre non mi abbracciò. Aveva sempre le mani occupate: a lavare, a cucire, a contare i soldi che non c'erano.»
+- L237 · DIALOGO · Mamma Antonietta · «Io ho già firmato. Mo' vai al tavolo del Comitato, nella piazzetta della fontana: ti danno il cartellino col numero.»
+- L246 · OBIETTIVO · «Capitolo 1 · Il binario»
+- L246 · OBIETTIVO · «Saluta mammà»
+- L246 · OBIETTIVO · «Sali sul treno con gli altri bambini»
+- L251 · NARRAZIONE · «La stazione è piena di gente: mamme che piangono, bambini col cartellino al collo, il treno che sbuffa come un drago.»
+- L251 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «La stazione era piena: mamme che piangevano, bambini col cartellino al collo, il treno che sbuffava come un drago.»
+- L253 · ETICHETTA-INTERAZIONE · «Parla con Maddalena»
+- L253 · DIALOGO · Maddalena · «Su, Amerigo, sali! Il tuo posto è nel quarto vagone.»
+- L253 · DIALOGO · Maddalena · «Saluta tua madre, Amerigo. Poi sali.»
+- L254 · ETICHETTA-INTERAZIONE · «Saluta mammà»
+- L254 · DIALOGO · Mamma Antonietta · «Vai, Amerì.»
+- L257 · DIALOGO · Mamma Antonietta · «Tieni. Un pezzo di pane, pe' 'o viaggio.»
+- L258 · SCELTA-OPZIONE · Amerigo · «Abbraccia mammà»
+- L258 · SCELTA-OPZIONE · Amerigo · «Salutala con la mano»
+- L260 · NARRAZIONE · «La abbraccio. Lei resta ferma, rigida come un palo. Poi, per un secondo, mi tocca i capelli.»
+- L260 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «La abbracciai. Lei restò ferma, rigida come un palo. Poi, per un secondo, mi toccò i capelli.»
+- L261 · NARRAZIONE · «Le faccio ciao con la mano. Lei annuisce, come si fa con i grandi.»
+- L261 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Le feci ciao con la mano. Lei annuì, come si fa con i grandi.»
+- L263 · DIALOGO · Mamma Antonietta · «Fatti onore, Amerì.»
+- L264 · ETICHETTA-INTERAZIONE · «Sali sul treno»
+- L269 · NARRAZIONE · «Dal finestrino la vedo diventare piccola. Non si muove. Non saluta. Ma resta lì finché il treno non sparisce.»
+- L269 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Dal finestrino la vidi diventare piccola. Non si muoveva. Non salutava. Ma restò lì finché il treno non sparì.»
+- L271 · LO SAPEVI? · «I treni della felicità»
+- L271 · LO SAPEVI? · «Tra il 1945 e il 1952 circa 70.000 bambini del Sud e delle zone più colpite dalla guerra furono ospitati da famiglie del Centro-Nord. L'iniziativa fu organizzata dal Partito Comunista Italiano e dall'Unione Donne Italiane (UDI).»
+
+### chTreno - Capitolo 2: Il treno (09-capitoli.js:274-344)
+
+Stringhe di testo mostrate: 71 (SCHEDA 4, NARRAZIONE 14, NARRAZIONE-ALT(film, mai mostrata: MODE=libro) 7, OBIETTIVO 5, BAMBINI-TRENO 23, ETICHETTA-INTERAZIONE 4, DIALOGO 6, SCELTA-PROMPT 2, TOAST 2, SCELTA-OPZIONE 2, LO SAPEVI? 2). Prima riga di testo: L276; ultima: L343.
+
+- L276 · SCHEDA · «CAPITOLO 2»
+- L276 · SCHEDA · «Il treno»
+- L276 · SCHEDA · «Da Napoli verso il Nord · inverno 1946»
+- L276 · SCHEDA · «<p>Un treno pieno di bambini, ognuno con un cartellino al collo e un nome da ricordare.</p>»
+- L282 · NARRAZIONE · «Fuori dal finestrino l'Italia scorre veloce: campi addormentati, case sparse, la nebbia che si mangia gli alberi uno alla volta.»
+- L282 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Fuori l'Italia scorreva veloce: campi addormentati, case sparse, la nebbia che si mangiava gli alberi uno alla volta.»
+- L283 · NARRAZIONE · «Da lontano, il nostro treno doveva sembrare una fila di lanterne accese in mezzo al niente.»
+- L287 · OBIETTIVO · «Capitolo 2 · Il treno»
+- L287 · OBIETTIVO · «Fai coraggio ai bambini spaventati (»
+- L287 · OBIETTIVO · «Gioca alle parole con Mariuccia»
+- L287 · OBIETTIVO · «Affacciati al finestrino aperto, in fondo»
+- L287 · OBIETTIVO · «Torna al tuo posto e prova a dormire»
+- L289 · BAMBINI-TRENO · «Mariuccia»
+- L289 · BAMBINI-TRENO · «Amerì… dicono che al Nord fa così freddo che ti cadono le dita dei piedi.»
+- L289 · BAMBINI-TRENO · «Ci danno i cappotti e le scarpe. L'ha detto Maddalena.»
+- L289 · BAMBINI-TRENO · «E allora? Le dita ricrescono.»
+- L289 · BAMBINI-TRENO · «Tienile in bocca, così stanno calde.»
+- L289 · BAMBINI-TRENO · «Davvero? Allora il cappotto me lo tengo pure per dormire.»
+- L289 · BAMBINI-TRENO · «Le dita NON ricrescono, Amerigo!»
+- L289 · BAMBINI-TRENO · «Che schifo! Le dita dei piedi in bocca?»
+- L290 · BAMBINI-TRENO · «Carluccio»
+- L290 · BAMBINI-TRENO · «È vero che i comunisti hanno le corna?»
+- L290 · BAMBINI-TRENO · «Maddalena è comunista. Gliele hai viste, le corna?»
+- L290 · BAMBINI-TRENO · «Solo quelli di Milano.»
+- L290 · BAMBINI-TRENO · «Sì, ma piccole piccole.»
+- L290 · BAMBINI-TRENO · «No… aveva solo un fazzoletto rosso.»
+- L290 · BAMBINI-TRENO · «E noi dove andiamo? A Milano?!»
+- L290 · BAMBINI-TRENO · «Mammaaa!»
+- L291 · BAMBINI-TRENO · «Tommasino»
+- L291 · BAMBINI-TRENO · «E se poi non ci fanno tornare più? Se mammà si scorda di me?»
+- L291 · BAMBINI-TRENO · «Torniamo a primavera, con le scarpe nuove. Promesso.»
+- L291 · BAMBINI-TRENO · «Meglio, così mangiamo per sempre.»
+- L291 · BAMBINI-TRENO · «Le mamme non si scordano. Mai.»
+- L291 · BAMBINI-TRENO · «…Hai ragione. Però tienimi il posto vicino al finestrino.»
+- L291 · BAMBINI-TRENO · «E mammà mia? Chi le porta le pezze?»
+- L295 · ETICHETTA-INTERAZIONE · «Parla con »
+- L297 · DIALOGO · Mariuccia · «Amerì, giochiamo alle parole? Mia zia dice che al Nord parlano strano: dicono «babbo» invece di papà!»
+- L299 · DIALOGO · Mariuccia · «Mamma mia, che memoria! Sembri un maestro.»
+- L299 · DIALOGO · Mariuccia · «Brava, anzi bravo! Mo' sappiamo parlare come quelli del Nord.»
+- L301 · SCELTA-PROMPT · Amerigo · «Cosa gli dici?»
+- L302 · TOAST · «Coraggio! »
+- L302 · TOAST · «/3»
+- L303 · NARRAZIONE · «Il sole scende basso e rosso: entra dai finestrini e accende le facce di tutti.»
+- L303 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Il sole scendeva basso e rosso: entrava dai finestrini e accendeva le facce di tutti.»
+- L304 · NARRAZIONE · «Forse c'è una risposta migliore.»
+- L317 · ETICHETTA-INTERAZIONE · «Parla con la signora del Comitato»
+- L317 · DIALOGO · Signora del Comitato · «Coraggio, ragazzi. Domattina saremo arrivati. Aiutami tu con i più piccoli, Amerigo.»
+- L317 · DIALOGO · Signora del Comitato · «Bravo. Sei un ometto.»
+- L319 · NARRAZIONE · «Nessuno di noi era mai salito su un treno. Fischia, sbuffa, e le case di Napoli scappano via dal finestrino.»
+- L319 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Nessuno di noi era mai salito su un treno. Fischiava, sbuffava, e le case di Napoli scappavano via dal finestrino.»
+- L320 · NARRAZIONE · «Qualcuno piange. Qualcuno fa finta di no.»
+- L320 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Qualcuno piangeva. Qualcuno faceva finta di no.»
+- L321 · ETICHETTA-INTERAZIONE · «Affacciati al finestrino»
+- L324 · NARRAZIONE · «Il treno si ferma in una stazione. Sul binario ci sono mamme e fratelli venuti a salutare.»
+- L325 · NARRAZIONE · «Ci hanno appena dato i cappotti. E qualcuno, all'improvviso, li lancia giù dal finestrino ai suoi: tanto al Nord ce ne daranno un altro.»
+- L326 · SCELTA-PROMPT · Amerigo · «E tu?»
+- L326 · SCELTA-OPZIONE · Amerigo · «Lancio anche io il cappotto, per i bambini del vicolo.»
+- L326 · SCELTA-OPZIONE · Amerigo · «Lo tengo stretto: è il primo cappotto della mia vita.»
+- L328 · NARRAZIONE · «Il cappotto vola giù. Una signora lo prende al volo e se lo stringe al petto. Qui dentro fa freddo, ma mi sento leggero.»
+- L329 · NARRAZIONE · «Me lo stringo addosso. Sa di nuovo, di negozio. Penso a mammà, che un cappotto così non l'ha mai avuto.»
+- L330 · NARRAZIONE · «In tasca trovo l'uovo sodo di Zia Pacchiana, ancora intero. Lo divido con Tommasino: metà per uno, come al vicolo.»
+- L330 · DIALOGO · Tommasino · «Sa di casa, Amerì.»
+- L334 · NARRAZIONE · «Fuori si fa buio. Si accendono le lampade, e nei vetri adesso vediamo le nostre facce.»
+- L334 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Fuori si fece buio. Si accesero le lampade, e nei vetri vedevamo le nostre facce.»
+- L335 · ETICHETTA-INTERAZIONE · «Siediti e dormi»
+- L339 · NARRAZIONE · «Appoggio la fronte al vetro. I pali del telegrafo scappano via veloci; le colline invece camminano piano, come se non volessero lasciarci andare.»
+- L339 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Appoggiai la fronte al vetro. I pali del telegrafo scappavano via veloci; le colline invece camminavano piano, come se non volessero lasciarci andare.»
+- L342 · NARRAZIONE · «Mi sveglio che è mattina. Fuori dal finestrino è tutto bianco. È la neve: non l'avevo mai vista.»
+- L342 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Mi svegliai che era mattina. Fuori era tutto bianco. Era la neve: non l'avevo mai vista.»
+- L343 · LO SAPEVI? · «Neve, nebbia e cartellini»
+- L343 · LO SAPEVI? · «Molti bambini del Sud non avevano mai visto la neve né un treno. All'arrivo ricevevano vestiti e cure, e venivano affidati alle famiglie che si erano offerte di ospitarli.»
+
+### modenaExtra - Modena cap.3, citta facoltativa (09-capitoli.js:347-392)
+
+Stringhe di testo mostrate: 44 (TOAST 3, ETICHETTA-INTERAZIONE 6, DIALOGO 21, NARRAZIONE 6, SCELTA-OPZIONE 8). Prima riga di testo: L348; ultima: L391.
+
+- L348 · TOAST · «Scoperta»
+- L348 · TOAST · « · »
+- L348 · TOAST · «/5»
+- L354 · ETICHETTA-INTERAZIONE · «Parla con il fornaio»
+- L354 · DIALOGO · Il fornaio · «Sei uno dei bambini di Napoli, eh? Tieni, assaggia: è appena uscito dal forno.»
+- L355 · NARRAZIONE · «Una pagnotta bianca, calda, che fuma. A Napoli il pane bianco lo vedevo solo dietro i vetri.»
+- L356 · SCELTA-OPZIONE · Amerigo · «Grazie! Ne posso portare un pezzo a casa?»
+- L356 · SCELTA-OPZIONE · Amerigo · «Ma qua il pane lo date così, a chiunque?»
+- L357 · DIALOGO · Il fornaio · «Portalo a Derna, e dille che il fornaio la saluta.»
+- L357 · DIALOGO · Il fornaio · «A chi ha fame, sì. Qua ci siamo dati la mano durante la guerra, e ce la diamo ancora.»
+- L360 · ETICHETTA-INTERAZIONE · «Parla con l'edicolante»
+- L360 · DIALOGO · L'edicolante · «Il giornale di oggi! C'è scritto pure dei treni che sono arrivati da Napoli. Siete voi, quelli lì.»
+- L361 · SCELTA-OPZIONE · Amerigo · «E che dice di noi?»
+- L361 · SCELTA-OPZIONE · Amerigo · «Pure io sto sul giornale?»
+- L361 · DIALOGO · L'edicolante · «Che la città vi ha accolto come figli. E che dovete mangiare tanto, perché siete secchi come chiodi!»
+- L361 · DIALOGO · L'edicolante · «edicola»
+- L361 · DIALOGO · L'edicolante · «Il giornale»
+- L364 · ETICHETTA-INTERAZIONE · «Parla con il vigile»
+- L364 · DIALOGO · Il vigile · «Attento alle biciclette, piccolo! Qui a Modena le biciclette sono più delle persone.»
+- L365 · NARRAZIONE · «È vero: passano da tutte le parti, con le ruote che fanno tic-tic sui sassi. A Napoli una bicicletta era un tesoro.»
+- L368 · ETICHETTA-INTERAZIONE · «Parla con i bambini»
+- L368 · DIALOGO · Un bambino · «Tu vieni da Napoli? È vero che da voi c'è il vulcano che fuma?»
+- L369 · SCELTA-OPZIONE · Amerigo · «Sì, il Vesuvio. Ma non fa niente, dorme.»
+- L369 · SCELTA-OPZIONE · Amerigo · «E da voi c'è la neve che cade dal cielo!»
+- L370 · DIALOGO · Un bambino · «Uh! Poi ce lo racconti meglio. Mo' aiutaci a fare il naso al pupazzo.»
+- L370 · DIALOGO · Un bambino · «E che, da voi non cade? Allora tieni, fai la prima palla!»
+- L370 · DIALOGO · Un bambino · «bambini»
+- L370 · DIALOGO · Un bambino · «I bambini di Modena»
+- L375 · ETICHETTA-INTERAZIONE · «Parla con i ragazzi»
+- L376 · DIALOGO · Un ragazzo · «Un'altra discesa? Il tuo record è »
+- L376 · DIALOGO · Un ragazzo · « bandierine. Fai meglio!»
+- L376 · DIALOGO · Un ragazzo · «Oh, napoletano! Lo sai andare in slittino? Dietro la cascina c'è la collina: giù dritti fino al fosso, tra le bandierine.»
+- L377 · SCELTA-OPZIONE · Amerigo · «Dammi lo slittino. Vi faccio vedere io.»
+- L377 · SCELTA-OPZIONE · Amerigo · «Non adesso.»
+- L381 · DIALOGO · Un ragazzo · «Ahah, hai abbracciato tutti gli alberi della collina! Però sei arrivato giù intero.»
+- L381 · DIALOGO · Un ragazzo · « bandierine su »
+- L381 · DIALOGO · Un ragazzo · «! Ma da dove sei uscito, dalle Alpi?»
+- L381 · DIALOGO · Un ragazzo · «Non male per uno che la neve l'ha vista ieri! »
+- L381 · DIALOGO · Un ragazzo · « bandierine su »
+- L382 · NARRAZIONE · «Giù per la collina il freddo mi entra negli occhi e mi fa piangere. Ma rido così forte che non me ne accorgo.»
+- L384 · ETICHETTA-INTERAZIONE · «Guarda il municipio»
+- L384 · NARRAZIONE · «Il municipio ha la torre con l'orologio, e la gente si ferma a guardare l'ora. Qui le cose funzionano: le luci, le botteghe, perfino l'orologio, che segna l'ora giusta.»
+- L388 · NARRAZIONE · «Oltre il paese c'è la città. Strade larghe, portici lunghissimi, botteghe con le vetrine piene. Nessuno qui ha le scarpe rotte.»
+- L391 · NARRAZIONE · «La piazza. Il mercato ha i banchi pieni: formaggio, salame, mele, castagne. Mi viene da contare tutto, come facevo con le scarpe.»
+
+### chModena - Capitolo 3: La nebbia e il pane (09-capitoli.js:393-508)
+
+Stringhe di testo mostrate: 94 (OBIETTIVO 10, SCHEDA 4, NARRAZIONE 10, NARRAZIONE-ALT(film, mai mostrata: MODE=libro) 10, ETICHETTA-INTERAZIONE 5, DIALOGO 39, SCELTA-OPZIONE 9, TOAST 4, SCELTA-PROMPT 1, LO SAPEVI? 2). Prima riga di testo: L396; ultima: L507.
+
+- L396 · OBIETTIVO · «Capitolo 3 · Modena, inverno 1946»
+- L397 · OBIETTIVO · «Parla con la donna dalla sciarpa rossa»
+- L398 · OBIETTIVO · «Segui la strada fino alla cascina col fienile rosso»
+- L399 · OBIETTIVO · «Saluta Rosa»
+- L400 · OBIETTIVO · «Gioca con Rivo dietro il pollaio»
+- L401 · OBIETTIVO · «Acchiappa le galline nel recinto (»
+- L402 · OBIETTIVO · «Vai a scuola: la maestra ti aspetta»
+- L403 · OBIETTIVO · «Vai da Alcide nel fienile»
+- L404 · OBIETTIVO · «Torna a casa di Derna»
+- L405 · OBIETTIVO · «Facoltativo: scopri la città, oltre il paese (»
+- L406 · SCHEDA · «CAPITOLO 3»
+- L406 · SCHEDA · «La nebbia e il pane»
+- L406 · SCHEDA · «Modena · inverno 1946»
+- L406 · SCHEDA · «<p>Al Nord fa freddo, c'è la nebbia e nessuno parla napoletano. Ma in cucina c'è sempre qualcosa sul fuoco.</p>»
+- L412 · NARRAZIONE · «Alla stazione c'è un sacco di gente. Le famiglie chiamano i nomi dalla lista, e i bambini spariscono uno alla volta.»
+- L412 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Alla stazione c'era un sacco di gente. Chiamavano i nomi dalla lista, e i bambini sparivano uno alla volta.»
+- L416 · NARRAZIONE · «Il mio nome non lo chiama nessuno. Poi una donna con la sciarpa rossa mi guarda.»
+- L416 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Il mio nome non lo chiamava nessuno. Poi una donna con la sciarpa rossa mi guardò.»
+- L427 · ETICHETTA-INTERAZIONE · «Parla con Derna»
+- L430 · DIALOGO · Derna · «Tu sei Amerigo? Io sono Derna.»
+- L431 · DIALOGO · Derna · «Ti dico la verità: non ho mai avuto bambini e non so bene come si fa. Però si impara, no?»
+- L432 · SCELTA-OPZIONE · Amerigo · «Pure io non so come si fa a stare al Nord.»
+- L432 · SCELTA-OPZIONE · Amerigo · «Sei comunista? Hai le corna?»
+- L433 · DIALOGO · Derna · «Allora impariamo insieme.»
+- L433 · DIALOGO · Derna · «Le corna no. La testa dura, quella sì.»
+- L434 · DIALOGO · Derna · «Intanto queste sono per te. E anche il cappotto.»
+- L435 · TOAST · «Scarpe nuove! Tutti i punti del mondo»
+- L436 · NARRAZIONE · «Un paio di scarpe nuove. Nere, con i lacci. Della mia misura. Le guardo così tanto che inciampo.»
+- L436 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Un paio di scarpe nuove, nere, con i lacci. Della mia misura. Le guardavo così tanto che inciampavo.»
+- L437 · DIALOGO · Derna · «Adesso ti porto da Rosa e Alcide, in campagna. Vai pure avanti tu: segui la strada, la cascina è quella col fienile rosso.»
+- L442 · DIALOGO · Derna · «Eccoti, musicista. È arrivata una lettera da Napoli. La firma è di tua madre, ma la grafia è di qualcun altro.»
+- L444 · DIALOGO · Derna · ««Caro Amerigo, fai il bravo e ubbidisci. Qui stiamo bene. Mangia. Tua madre.»»
+- L446 · NARRAZIONE · «Nella lettera non c'è scritto che le manco. Forse le lettere scritte da un altro non lo sanno dire.»
+- L446 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Nella lettera non c'era scritto che le mancavo. Forse le lettere scritte da un altro non lo sanno dire.»
+- L448 · DIALOGO · Derna · «Vuoi rispondere? Tu detti, io scrivo.»
+- L449 · SCELTA-PROMPT · Amerigo · «Cosa scrivi a mammà?»
+- L449 · SCELTA-OPZIONE · Amerigo · ««Mammà, ho le scarpe nuove e un violino.»»
+- L449 · SCELTA-OPZIONE · Amerigo · ««Mammà, qui si mangia. Ma la sera penso a te.»»
+- L449 · SCELTA-OPZIONE · Amerigo · ««Mammà, posso restare un altro poco?»»
+- L450 · DIALOGO · Derna · «Glielo scrivo così, parola per parola.»
+- L451 · DIALOGO · Derna · «Domani si va a scuola, musicista.»
+- L451 · DIALOGO · Derna · «Vai, vai alla cascina. Io arrivo dopo.»
+- L452 · ETICHETTA-INTERAZIONE · «Saluta Rosa»
+- L453 · DIALOGO · Rosa · «Hai fame? Dimmelo, che qua la fame non la facciamo patire a nessuno.»
+- L454 · DIALOGO · Rosa · «Ed ecco il napoletano! Madonna, quanto sei magro. Vieni, vieni a mangiare.»
+- L455 · SCELTA-OPZIONE · Amerigo · «Cos'è questa cosa rosa con i puntini bianchi?»
+- L455 · SCELTA-OPZIONE · Amerigo · «Grazie, signora. Ma è tutto per me?»
+- L456 · DIALOGO · Rosa · «È mortadella, cocco! Mangia, che ce n'è.»
+- L456 · DIALOGO · Rosa · «Tutto per te. E quando finisce, ce n'è dell'altro.»
+- L457 · NARRAZIONE · «Mangio fino a farmi venire il mal di pancia. È il mal di pancia più bello della mia vita.»
+- L457 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Mangiai fino a farmi venire il mal di pancia. Il mal di pancia più bello della mia vita.»
+- L458 · DIALOGO · Rosa · «Adesso va' a giocare con Rivo, che ti aspetta dietro il pollaio.»
+- L459 · ETICHETTA-INTERAZIONE · «Parla con Rivo»
+- L460 · DIALOGO · Rivo · «Sei tu il napoletano? Io sono Rivo.»
+- L461 · SCELTA-OPZIONE · Amerigo · «Io sono Amerigo. E tu sei quello delle galline?»
+- L461 · SCELTA-OPZIONE · Amerigo · «Napoletano sarai tu.»
+- L462 · DIALOGO · Rivo · «Le galline sono del babbo. Prima di sera devono stare tutte nella cuccia.»
+- L462 · DIALOGO · Rivo · «Ma se sono di Modena! Vabbè. Senti qua.»
+- L463 · DIALOGO · Rivo · «Scommetto che non ne prendi neanche una. Ne servono cinque. Entra nel recinto e prendile!»
+- L464 · TOAST · «Corri addosso alle galline!»
+- L465 · DIALOGO · Rivo · «Va bene, va bene: sei forte, napoletano. Anzi: sei forte, Amerigo.»
+- L465 · DIALOGO · Rivo · «Domani vieni a scuola con me? La maestra è severa, ma ti fa i disegni sulla lavagna.»
+- L466 · DIALOGO · Rivo · «Vai a scuola, la maestra ti aspetta!»
+- L466 · DIALOGO · Rivo · «Dai, che ne mancano »
+- L474 · TOAST · «Presa! »
+- L474 · TOAST · «/5»
+- L475 · ETICHETTA-INTERAZIONE · «Parla con la maestra»
+- L476 · DIALOGO · La maestra · «Buongiorno. Tu sei il bambino di Napoli? Ti aspetto in classe, quando hai finito di aiutare in cascina.»
+- L477 · DIALOGO · La maestra · «Bravo, Amerigo. Domani si fanno i dettati.»
+- L478 · DIALOGO · La maestra · «Benvenuto, Amerigo. Qui a scuola si impara insieme. Vediamo come vai con le tabelline.»
+- L481 · DIALOGO · La maestra · «Bravissimo! A Napoli te le hanno insegnate bene.»
+- L481 · DIALOGO · La maestra · «Niente male. Con un po' di esercizio diventi un campione.»
+- L481 · DIALOGO · La maestra · «Non importa: le tabelline si imparano. Le ripasseremo insieme.»
+- L482 · NARRAZIONE · «A Napoli a scuola ci andavo poco. Qui la maestra mi chiamava per nome, e mi guardava come si guarda uno che sa le cose.»
+- L482 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «A Napoli a scuola ci andavo poco. Lì la maestra mi chiamava per nome, e mi guardava come si guarda uno che sa le cose.»
+- L484 · ETICHETTA-INTERAZIONE · «Parla con Alcide»
+- L485 · DIALOGO · Alcide · «Buongiorno, ragazzo. Prima la scuola e le galline, poi vieni qua.»
+- L486 · DIALOGO · Alcide · «Suonalo ogni giorno, anche solo un poco. Il violino si offende se lo lasci solo.»
+- L487 · DIALOGO · Alcide · «Ah, sei tu. Senti qua.»
+- L490 · DIALOGO · Alcide · «Era di mio nonno. Vuoi provare? Non avere paura: il violino si accorge se hai paura.»
+- L493 · DIALOGO · Alcide · «Hai orecchio, ragazzo. Davvero.»
+- L493 · DIALOGO · Alcide · «Per essere la prima volta, niente male.»
+- L493 · DIALOGO · Alcide · «Stonato come una campana rotta! Ma tutti abbiamo cominciato così.»
+- L494 · DIALOGO · Alcide · «Sai cosa ti dico? Tienilo tu. A me le dita ormai non vanno più tanto.»
+- L496 · NARRAZIONE · «Il violino pesa poco, ma lo tengo con tutte e due le mani, come una cosa viva.»
+- L496 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Il violino pesava poco, ma lo tenevo con tutte e due le mani, come una cosa viva.»
+- L500 · NARRAZIONE · «La cascina profuma di legna bruciata e di pane.»
+- L500 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «La cascina profumava di legna bruciata e di pane.»
+- L503 · NARRAZIONE · «Le settimane passano. Imparo a dire «babbo», imparo le tabelline e tre canzoni al violino.»
+- L503 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Le settimane passavano. Imparai a dire «babbo», imparai le tabelline e tre canzoni al violino.»
+- L505 · NARRAZIONE · «Poi arriva dicembre, con la neve vera e le luci in piazza.»
+- L505 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Poi arrivò dicembre, con la neve vera e le luci in piazza.»
+- L507 · LO SAPEVI? · «Chi ospitava i bambini»
+- L507 · LO SAPEVI? · «Le famiglie che accoglievano i bambini spesso non erano ricche: erano contadini e operai che dividevano quel poco che avevano. Per molti bambini fu la prima volta con un letto tutto per sé e tre pasti al giorno.»
+
+### chNatale - Capitolo 3b: Il Natale al Nord + casa di Derna (09-capitoli.js:510-612)
+
+Stringhe di testo mostrate: 92 (OBIETTIVO 8, SCHEDA 4, NARRAZIONE 13, NARRAZIONE-ALT(film, mai mostrata: MODE=libro) 13, ETICHETTA-INTERAZIONE 7, DIALOGO 36, TOAST 1, SCELTA-OPZIONE 8, LO SAPEVI? 2). Prima riga di testo: L513; ultima: L611.
+
+- L513 · OBIETTIVO · «Capitolo 3 · Il Natale al Nord»
+- L514 · OBIETTIVO · «Compra le caldarroste per Derna»
+- L515 · OBIETTIVO · «Sfida Rivo a palle di neve»
+- L516 · OBIETTIVO · «Vai alla Casa del Popolo: Rosa ti aspetta»
+- L517 · OBIETTIVO · «Porta le caldarroste a Derna, sotto i portici»
+- L518 · SCHEDA · «CAPITOLO 3 · SECONDA PARTE»
+- L518 · SCHEDA · «Il Natale al Nord»
+- L518 · SCHEDA · «Modena · dicembre 1946»
+- L518 · SCHEDA · «<p>Per la prima volta Amerigo vede una piazza piena di luci, di neve e di gente che canta. E per la prima volta qualcuno gli chiede: «Cosa vuoi per Natale?»</p>»
+- L534 · NARRAZIONE · «Derna mi porta in piazza. Sopra di noi c'è una torre altissima: la chiamano Ghirlandina.»
+- L534 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Derna mi portò in piazza. Sopra di noi c'era una torre altissima: la chiamavano Ghirlandina.»
+- L536 · NARRAZIONE · «La piazza è piena di luci e di gente che canta. A Napoli, dopo la guerra, la sera c'erano solo le candele.»
+- L536 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «La piazza era piena di luci e di gente che cantava. A Napoli, dopo la guerra, la sera c'erano solo le candele.»
+- L538 · ETICHETTA-INTERAZIONE · «Parla con Derna»
+- L539 · DIALOGO · Derna · «Guarda che bella la piazza. Tieni queste monete: comprami un cartoccio di caldarroste.»
+- L539 · DIALOGO · Derna · «Poi va' pure a giocare con Rivo. Io ti aspetto qui sotto i portici, che fa meno freddo.»
+- L539 · TOAST · «Hai ricevuto qualche moneta»
+- L540 · DIALOGO · Derna · «Tienile al caldo, quelle caldarroste! Prima va' a divertirti.»
+- L540 · DIALOGO · Derna · «Le caldarroste, Amerigo! Il caldarrostaio è vicino al braciere.»
+- L542 · NARRAZIONE · «Le caldarroste sono ancora calde. Derna ne sbuccia una e la divide a metà con me.»
+- L542 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Le caldarroste erano ancora calde. Derna ne sbucciò una e la divise a metà con me.»
+- L543 · DIALOGO · Derna · «Allora, napoletano: cosa vuoi per Natale?»
+- L544 · SCELTA-OPZIONE · Amerigo · «Un'altra lezione di violino da Alcide.»
+- L544 · SCELTA-OPZIONE · Amerigo · «Che mammà stia bene, a Napoli.»
+- L544 · SCELTA-OPZIONE · Amerigo · «Non lo so. Nessuno me l'ha mai chiesto.»
+- L545 · DIALOGO · Derna · «Questo si può fare. Alcide sarà contento.»
+- L545 · DIALOGO · Derna · «Allora domani le scriviamo, e glielo diciamo.»
+- L545 · DIALOGO · Derna · «Allora hai tutto il tempo per pensarci.»
+- L546 · DIALOGO · Derna · «Io invece lo so, cosa voglio. Ce l'ho già qui davanti, con le guance rosse dal freddo.»
+- L548 · ETICHETTA-INTERAZIONE · «Parla con il caldarrostaio»
+- L549 · DIALOGO · Il caldarrostaio · «Caldarroste! Calde, calde! Hai i soldi, cocco? Senza soldi niente castagne.»
+- L550 · DIALOGO · Il caldarrostaio · «Buon Natale, napoletano!»
+- L551 · DIALOGO · Amerigo · «Un cartoccio di caldarroste, per piacere. Per Derna.»
+- L552 · DIALOGO · Il caldarrostaio · «Per la Derna? Allora te ne metto due in più. Attento che scottano!»
+- L554 · NARRAZIONE · «Il cartoccio mi scalda le mani. A Napoli le castagne le vedevo solo da lontano, sul carretto.»
+- L554 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Il cartoccio mi scaldava le mani. A Napoli le castagne le vedevo solo da lontano, sul carretto.»
+- L556 · ETICHETTA-INTERAZIONE · «Parla con Rivo»
+- L557 · DIALOGO · Rivo · «Domani rifacciamo! Stavolta vinco io.»
+- L558 · DIALOGO · Rivo · «Amerigo! Facciamo a palle di neve? Ah già, a Napoli la neve non ce l'avete!»
+- L559 · SCELTA-OPZIONE · Amerigo · «A Napoli tiriamo i sassi in mare. Sono più bravo io!»
+- L559 · SCELTA-OPZIONE · Amerigo · «Insegnami. Poi però ti batto.»
+- L560 · DIALOGO · Rivo · «Vedremo! Noi ci nascondiamo dietro i muretti di neve.»
+- L560 · DIALOGO · Rivo · «Facile: prendi, stringi, tira!»
+- L565 · DIALOGO · Rivo · « colpi! Ma tu sei un cecchino, altro che napoletano!»
+- L565 · DIALOGO · Rivo · «Non male, per uno che la neve non l'aveva mai vista!»
+- L565 · DIALOGO · Rivo · «Ahah, sei tutto bianco! Però ti sei divertito, eh?»
+- L567 · ETICHETTA-INTERAZIONE · «Parla con Rosa»
+- L568 · DIALOGO · Rosa · «Più tardi alla Casa del Popolo si balla! Prima finisci i tuoi giri, cocco.»
+- L569 · DIALOGO · Rosa · «Vai da Derna, che ti aspetta sotto i portici.»
+- L570 · DIALOGO · Rosa · «Eccolo, il mio napoletano! Dentro c'è la festa e la banda suona la mazurka. Ti insegno i passi, vieni!»
+- L571 · NARRAZIONE · «La banda della Casa del Popolo esce in piazza e attacca una mazurka. Rosa mi prende per le mani: «Guarda i piedi, cocco. Poi tocca a te».»
+- L571 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «La banda della Casa del Popolo uscì in piazza e attaccò una mazurka. Rosa mi prese per le mani: «Guarda i piedi, cocco. Poi tocca a te».»
+- L574 · DIALOGO · Rosa · «Ma guarda come balla! Sembra nato qui.»
+- L574 · DIALOGO · Rosa · «Per essere la prima volta… mi hai pestato solo un piede!»
+- L575 · DIALOGO · Alcide · «La prossima volta, invece di ballare, suoni tu con la banda.»
+- L576 · NARRAZIONE · «Tutti battono le mani a tempo. Per un momento dimentico di essere quello che viene da fuori.»
+- L576 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Tutti battevano le mani a tempo. Per un momento dimenticai di essere quello che veniva da fuori.»
+- L578 · ETICHETTA-INTERAZIONE · «Parla con Alcide»
+- L578 · DIALOGO · Alcide · «Hai visto? La musica è uguale dappertutto, a Napoli come a Modena.»
+- L578 · DIALOGO · Alcide · «Stasera alla Casa del Popolo suona la banda. Vieni a sentire!»
+- L584 · OBIETTIVO · «Capitolo 3 · La casa di Derna»
+- L584 · OBIETTIVO · «Siediti a tavola con Derna»
+- L584 · OBIETTIVO · «Vai a dormire»
+- L587 · NARRAZIONE · «A casa di Derna la stufa fa un rumore come un gatto che fa le fusa.»
+- L587 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «A casa di Derna la stufa faceva un rumore come un gatto che fa le fusa.»
+- L588 · ETICHETTA-INTERAZIONE · «Siediti a tavola con Derna»
+- L588 · DIALOGO · Derna · «Buonanotte, Amerigo. Copriti bene.»
+- L589 · DIALOGO · Amerigo · «Derna, perché tu non hai figli?»
+- L590 · DIALOGO · Derna · «Non è capitato. Ho passato gli anni a fare riunioni, a scrivere volantini, a occuparmi dei figli degli altri.»
+- L591 · DIALOGO · Derna · «Pensavo di non esserne capace. Poi sei arrivato tu, con quelle scarpe rotte e quella faccia da furbo.»
+- L592 · SCELTA-OPZIONE · Amerigo · ««Pure io non ero capace di stare qui. Mo' sì.»»
+- L592 · SCELTA-OPZIONE · Amerigo · ««A mammà le scrivo che sei brava.»»
+- L592 · SCELTA-OPZIONE · Amerigo · «(La abbracci.)»
+- L593 · NARRAZIONE · «Derna resta ferma un momento, sorpresa. Poi mi stringe forte, come se avesse paura che volassi via.»
+- L593 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Derna restò ferma un momento, sorpresa. Poi mi strinse forte, come se avesse paura che volassi via.»
+- L594 · DIALOGO · Derna · «Allora siamo in due a imparare.»
+- L594 · DIALOGO · Derna · «Scrivile anche che mangi tutto. Le mamme vogliono sapere quello.»
+- L596 · DIALOGO · Derna · «Domani ti insegno a fare i tortellini. A Napoli non li avete, eh?»
+- L597 · DIALOGO · Amerigo · «No. Però abbiamo la pizza!»
+- L598 · NARRAZIONE · «Derna ride. È la prima volta che la sento ridere così, con tutta la faccia.»
+- L598 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Derna rise. Era la prima volta che la sentivo ridere così, con tutta la faccia.»
+- L600 · ETICHETTA-INTERAZIONE · «Vai a dormire»
+- L601 · NARRAZIONE · «Nel letto caldo penso a mammà. Mi chiedo se anche lei, a Napoli, ha la stufa accesa.»
+- L601 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Nel letto caldo pensavo a mammà. Mi chiedevo se anche lei, a Napoli, aveva la stufa accesa.»
+- L602 · NARRAZIONE · «Mi addormento con due madri nella testa. Non lo so ancora, ma è così che si cresce.»
+- L602 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Mi addormentai con due madri nella testa. Non lo sapevo ancora, ma è così che si cresce.»
+- L607 · NARRAZIONE · «L'inverno passa. La neve si scioglie e nei campi spuntano le prime viole.»
+- L607 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «L'inverno passò. La neve si sciolse e nei campi spuntarono le prime viole.»
+- L609 · NARRAZIONE · «Poi arriva la primavera. E con la primavera una domanda che nessuno ha il coraggio di fare ad alta voce: e adesso?»
+- L609 · NARRAZIONE-ALT(film, mai mostrata: MODE=libro) · «Poi arrivò la primavera. E con la primavera una domanda che nessuno aveva il coraggio di fare ad alta voce: e adesso?»
+- L611 · LO SAPEVI? · «Le Case del Popolo»
+- L611 · LO SAPEVI? · «Le Case del Popolo erano luoghi di ritrovo dei lavoratori e delle loro associazioni: si facevano riunioni, feste, balli e corsi serali, e si giocava a carte. In Emilia-Romagna ce n'erano moltissime.»
+
+### finale + credits - Finale: la nostra riflessione (09-capitoli.js:614-679)
+
+Stringhe di testo mostrate: 27 (TITOLI-DI-CODA 13, POESIA 14). Prima riga di testo: L628; ultima: L675.
+
+- L628 · TITOLI-DI-CODA · «<h3>Il Treno di Amerigo</h3><div id="crmap"></div>»
+- L629 · TITOLI-DI-CODA · «<small>un gioco di</small><p>»
+- L629 · TITOLI-DI-CODA · «<br>»
+- L629 · TITOLI-DI-CODA · «</p>»
+- L630 · TITOLI-DI-CODA · «<small>liberamente ispirato a</small><p>«Il treno dei bambini» di Viola Ardone (Einaudi, 2019)<br>e al film di Cristina Comencini (2024)</p>»
+- L631 · TITOLI-DI-CODA · «<small>una nota</small><p>Il gioco si ferma a metà strada, ed è una scelta. Quello che succede dopo, ad Amerigo e alle persone che gli vogliono bene, è scritto nel libro. Andate a leggerlo.</p>»
+- L632 · TITOLI-DI-CODA · «<small>dedicato</small><p>Ai circa settantamila bambini che tra il 1945 e il 1952 salirono su quei treni,<br>e alle famiglie che li aspettavano dall'altra parte.</p>»
+- L633 · TITOLI-DI-CODA · «<small>avvertenza</small><p>Progetto scolastico non ufficiale. Disegni, musiche e testi sono nostri; alcune scene sono semplificate o inventate per il gioco.</p>»
+- L639 · TITOLI-DI-CODA · «<h3>Il Treno di Amerigo</h3><p>»
+- L639 · TITOLI-DI-CODA · «</p><small>grazie per aver viaggiato con noi</small>»
+- L639 · TITOLI-DI-CODA · «none»
+- L639 · TITOLI-DI-CODA · «translateY(-60%)»
+- L639 · TITOLI-DI-CODA · «opacity 2.2s ease»
+- L648 · POESIA · «Questa storia l'abbiamo letta in classe, una pagina alla volta.»
+- L648 · POESIA · «All'inizio ci sembrava lontana: un altro secolo, un'altra fame, un'altra Napoli.»
+- L648 · POESIA · «Poi, senza accorgercene, Amerigo ha smesso di essere un personaggio.»
+- L654 · POESIA · «È diventato un bambino che conta le scarpe degli altri per non guardare le sue.»
+- L654 · POESIA · «Che sale su un treno senza sapere dove porta, perché qualcuno ha deciso che era meglio così.»
+- L654 · POESIA · «Che scopre che si può avere fame anche di carezze.»
+- L658 · POESIA · «Ci siamo chiesti cosa vuol dire essere di un posto.»
+- L658 · POESIA · «Se casa è dove nasci, o dove qualcuno ti aspetta con la luce accesa.»
+- L658 · POESIA · «Se si può voler bene a due persone senza toglierne a nessuna.»
+- L664 · POESIA · «Una risposta non l'abbiamo trovata. Forse il libro non vuole darcela.»
+- L664 · POESIA · «Vuole che ce la portiamo dietro, come un cappotto troppo grande che un giorno andrà bene.»
+- L672 · POESIA · «Come va a finire, non ve lo diciamo.»
+- L672 · POESIA · «Il treno è partito. Il resto è nelle pagine.»
+- L675 · POESIA · «Ci sono treni che partono una volta sola, e poi non smettono mai di partire.»

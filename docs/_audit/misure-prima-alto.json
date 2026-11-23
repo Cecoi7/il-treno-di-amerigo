@@ -1,0 +1,65 @@
+{
+ "tag": "prima-alto",
+ "data": "2026-11-23T14:36:38.015Z",
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+ "schermo": [
+  1280,
+  720
+ ],
+ "punti": [
+  {
+   "punto": "napoli",
+   "capitolo": "napoli",
+   "fps_medio": 30.6,
+   "fps_minimo_500ms": 19.5,
+   "fps_1pct_low": 1.8,
+   "fotogramma_peggiore_ms": 1909.6,
+   "draw_call": 1459,
+   "triangoli": 641646,
+   "geometrie": 850,
+   "texture": 132,
+   "programmi": 41,
+   "heap_js_mb": 37.2,
+   "qualita": "alto",
+   "risoluzione_dinamica": 0.62
+  },
+  {
+   "punto": "treno",
+   "capitolo": "treno",
+   "fps_medio": 28.1,
+   "fps_minimo_500ms": 46.8,
+   "fps_1pct_low": 0.5,
+   "fotogramma_peggiore_ms": 7077.7,
+   "draw_call": 389,
+   "triangoli": 309990,
+   "geometrie": 380,
+   "texture": 151,
+   "programmi": 57,
+   "heap_js_mb": 76.1,
+   "qualita": "alto",
+   "risoluzione_dinamica": 0.87
+  },
+  {
+   "punto": "modena",
+   "capitolo": "modena",
+   "fps_medio": 56.4,
+   "fps_minimo_500ms": 30.4,
+   "fps_1pct_low": 14.1,
+   "fotogramma_peggiore_ms": 200.6,
+   "draw_call": 768,
+   "triangoli": 252213,
+   "geometrie": 681,
+   "texture": 252,
+   "programmi": 60,
+   "heap_js_mb": 62.6,
+   "qualita": "alto",
+   "risoluzione_dinamica": 1
+  }
+ ],
+ "caricamento_onload_ms": 4537,
+ "primo_fotogramma_ms": 4561,
+ "menu_pronto_ms": 8086,
+ "menu_visibile": true,
+ "errori_console": [],
+ "fine": true
+}
