@@ -1,0 +1,77 @@
+{
+  "modifiche": [
+    {
+      "id": "napoli_024",
+      "prima": "Edizione straordinaria! Partono i treni dei bambini per il Nord! Due lire il giornale!",
+      "dopo": "Edizione straordinaria! Partono i treni dei bambini per il Nord! Cinque lire il giornale!",
+      "motivo": "Prezzo poco verosimile: con l'inflazione del 1946 un quotidiano costava qualche lira in più."
+    },
+    {
+      "id": "napoli_148",
+      "prima": "Acqua e limone, fresca fresca! Mezza lira il bicchiere!",
+      "dopo": "Acqua e limone, fresca fresca! Due lire il bicchiere!",
+      "motivo": "Nel 1946 la mezza lira non valeva quasi niente: prezzo anacronistico."
+    },
+    {
+      "id": "napoli_052",
+      "prima": "Rubata? È commercio! A Napoli, dopo la guerra, o ti arrangi o non mangi.",
+      "dopo": "Rubata? È commercio! Qua, guagliò, o ti arrangi o non mangi.",
+      "motivo": "«Dopo la guerra» detto dal personaggio suona da libro di storia; meglio parlato."
+    },
+    {
+      "id": "napoli_071",
+      "prima": "La chiesa del largo non ha più il tetto. Dentro ci piove, e le rondini entrano dal rosone vuoto. Però la domenica la gente viene lo stesso.",
+      "dopo": "La chiesa del largo non ha più il tetto. Dentro ci piove, e i piccioni entrano dal rosone vuoto. Però la domenica la gente viene lo stesso.",
+      "motivo": "La scena è in autunno, quando le rondini sono già partite."
+    },
+    {
+      "id": "napoli_168",
+      "prima": "Ciao Amerigo. Hai visto che bella giornata? Salutami tua madre.",
+      "dopo": "Uè, Amerigo! Hai visto che bella giornata? Salutami tua madre.",
+      "motivo": "«Ciao» nel 1946 era ancora un saluto soprattutto del Nord; in bocca a una napoletana suona moderno."
+    },
+    {
+      "id": "napoli_175",
+      "prima": "Non è carità, Amerigo. È solidarietà: oggi aiutano loro, domani aiuterai tu qualcun altro.",
+      "dopo": "Nessuno vi fa l'elemosina, Amerigo. Ci si aiuta: oggi tocca a loro, domani darai tu una mano a qualcuno.",
+      "motivo": "Formula da slogan, didascalica e molto vicina a battute note del romanzo/film: riscritta da capo."
+    },
+    {
+      "id": "treno_005",
+      "prima": "Sul treno i bambini portano con sé le paure dei grandi: le voci sui comunisti venivano messe in giro per spaventare le famiglie.",
+      "dopo": "Sul treno i bambini portavano con sé le paure dei grandi: le voci sui comunisti venivano messe in giro per spaventare le famiglie.",
+      "motivo": "Tempi verbali incoerenti nella stessa frase (presente e imperfetto)."
+    },
+    {
+      "id": "modena_027",
+      "prima": "Uh! Poi ce lo racconti meglio. Mo' aiutaci a fare il naso al pupazzo.",
+      "dopo": "Dai! Poi ce lo racconti meglio. Adesso aiutaci a fare il naso al pupazzo.",
+      "motivo": "Parla un bambino di Modena: «Uh!» e «Mo'» sono napoletani, non suoi."
+    },
+    {
+      "id": "modena_028",
+      "prima": "E che, da voi non cade? Allora tieni, fai la prima palla!",
+      "dopo": "Perché, da voi non cade? Allora tieni, fai la prima palla!",
+      "motivo": "«E che» è un modo di dire meridionale, poco credibile per un bambino emiliano."
+    },
+    {
+      "id": "modena_100",
+      "prima": "Le galline sono del babbo. Prima di sera devono stare tutte nella cuccia.",
+      "dopo": "Le galline sono del babbo. Prima di sera devono stare tutte nel pollaio.",
+      "motivo": "Errore di lessico: la cuccia è del cane, le galline stanno nel pollaio."
+    },
+    {
+      "id": "modena_114",
+      "prima": "A Napoli a scuola ci andavo poco. Qui la maestra mi chiamava per nome, e mi guardava come si guarda uno che sa le cose.",
+      "dopo": "A Napoli a scuola ci andavo poco. Qui la maestra mi chiama per nome, e mi guarda come si guarda uno che sa le cose.",
+      "motivo": "È la versione al presente della narrazione: la seconda frase era rimasta all'imperfetto."
+    },
+    {
+      "id": "modena_115",
+      "prima": "A Napoli a scuola ci andavo poco. Lì la maestra mi chiamava per nome, e mi guardava come si guarda uno che sa le cose.",
+      "dopo": "A Napoli a scuola ci andavo poco. A Modena, invece, la maestra mi chiamava per nome, e mi guardava come si guarda uno che sa le cose.",
+      "motivo": "«Lì» si riferisce a Napoli e ribalta il senso: la maestra che lo chiama per nome è quella di Modena."
+    }
+  ],
+  "note": "Testo nel complesso buono: voci dei personaggi credibili, napoletano leggero e comprensibile, nessuno spoiler oltre l'inverno a Modena (il finale corale si ferma bene). Le schede informative sono corrette (70.000 bambini 1945-52, PCI e UDI, Quattro giornate). Gli elementi presi dal romanzo (pezze, gioco delle scarpe, voci sulle mani tagliate, cappotti lanciati dal treno, Derna, Rosa, Alcide, Rivo) sono snodi di trama o fatti storici, e la formulazione resta originale; ho riscritto solo la battuta su carità e solidarietà. Le correzioni riguardano soprattutto prezzi del 1946, battute napoletane date a bambini emiliani e due frasi con tempi o riferimenti sbagliati."
+}

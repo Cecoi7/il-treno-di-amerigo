@@ -22,7 +22,8 @@ L'ordine è quello di prima della riorganizzazione. I file sono stati divisi sol
 | Mondo, attori, interazioni, `hooks` (funzioni chiamate a ogni fotogramma) | `src/rendering/motore.js` (`world`, `clearWorld`) |
 | Flag della storia di un capitolo (`Q`, `QS`) | dentro la funzione del capitolo, `src/story/*.js` |
 | Macchina a stati della storia, salvataggi | `src/core/storia.js` (Fase 3) |
-| Impostazioni | `localStorage`: `treno-qual2`, `treno-fps`, `treno-guide`, `treno-opzioni` |
+| Salvataggi | `localStorage`: `treno-save` (automatico) e `treno-save-manuale` |
+| Impostazioni | `localStorage`: `treno-qual2` (preset), `treno-fps`, `treno-guide`, `treno-opzioni` |
 
 ## Moduli
 - **core/**
@@ -41,7 +42,16 @@ L'ordine è quello di prima della riorganizzazione. I file sono stati divisi sol
   - `comune/`: HUD e aiuti dei giochi 3D;
   - una cartella per gioco: pezze, rimbalzi, parole, tabelline, violino, slittino, neve, mazurka. Le galline restano nel capitolo di Modena.
 - **audio/suoni.js:** ambienti sonori in loop dalle registrazioni in `assets/audio/suoni`.
-- **ui/:** copertina e titolo, trailer, finale della demo, `stile.css` (con i font incorporati).
+- **ui/:**
+  - copertina e titolo, trailer, finale della demo, `stile.css` (con i font incorporati);
+  - `opzioni.js`: grafica, audio, controlli, tasti, controller, tutto salvato in `treno-opzioni`.
+- **core/storia.js:** la storia come macchina a stati (si va solo al capitolo seguente, ogni punto chiave si segna una volta) e i salvataggi automatico e manuale. È JavaScript puro, provato dai test.
+
+## Prestazioni (`src/rendering/motore.js`, `src/core/gioco.js`)
+- **Oggetti piccolissimi:** `cullPiccoli` non disegna gli oggetti che sullo schermo misurano meno di un pixel di raggio (la soglia dipende dal preset).
+- **Ombre per zona:** `mergeStatic` fonde le cose ferme per materiale. Per le ombre `ombrePerZona` ne fa copie a quadrati di 24 m, fatte solo dei vertici, che esistono solo mentre si disegna la mappa delle ombre (`soloOmbra`). Il sole quindi disegna solo le zone vicine e non tutta la città.
+- **Aggiornamento delle ombre:** la mappa delle ombre si ridisegna quando Amerigo si sposta di qualche metro o ogni pochi fotogrammi.
+- **Memoria:** `liberaScena` libera geometrie, materiali e texture quando si cambia scena, e tiene quelli in cache.
 
 ## Dati separati dal codice
 - `data/testi.js` contiene 560 frasi della storia (narrazione, dialoghi, scelte, obiettivi, schede) e i capitoli le usano come `TESTI.napoli_014`.

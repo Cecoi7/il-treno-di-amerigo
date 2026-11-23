@@ -66,7 +66,7 @@ const TESTI = Object.freeze({
   napoli_021: "Sul cartellino c'è un numero scritto con la penna. È la prima cosa al mondo che è solo mia.",  // napoli.js:29
   napoli_022: "Lo strillone",  // napoli.js:32
   napoli_023: "Parla con lo strillone",  // napoli.js:33
-  napoli_024: "Edizione straordinaria! Partono i treni dei bambini per il Nord! Due lire il giornale!",  // napoli.js:33
+  napoli_024: "Edizione straordinaria! Partono i treni dei bambini per il Nord! Cinque lire il giornale!",  // napoli.js:33
   napoli_025: "Che c'è scritto, di preciso?",  // napoli.js:34
   napoli_026: "Io non lo so leggere bene…",  // napoli.js:34
   napoli_027: "C'è scritto che al Nord le famiglie degli operai e dei contadini aspettano i bambini di Napoli. A Modena, a Bologna, a Reggio.",  // napoli.js:35
@@ -94,7 +94,7 @@ const TESTI = Object.freeze({
   napoli_049: "Quanto costa la cioccolata?",  // napoli.js:53
   napoli_050: "Mammà dice che è roba rubata.",  // napoli.js:53
   napoli_051: "Più di quanto tieni in tasca. Torna quando ti sei fatto ricco.",  // napoli.js:54
-  napoli_052: "Rubata? È commercio! A Napoli, dopo la guerra, o ti arrangi o non mangi.",  // napoli.js:54
+  napoli_052: "Rubata? È commercio! Qua, guagliò, o ti arrangi o non mangi.",  // napoli.js:54
   napoli_053: "Il mercato nero",  // napoli.js:54
   napoli_054: "La donna della mensa",  // napoli.js:56
   napoli_055: "Parla con la donna della mensa",  // napoli.js:58
@@ -113,7 +113,7 @@ const TESTI = Object.freeze({
   napoli_068: "Tu pensa a crescere. Quando torni, troverai le case nuove.",  // napoli.js:65
   napoli_069: "La ricostruzione",  // napoli.js:65
   napoli_070: "Guarda la chiesa bombardata",  // napoli.js:68
-  napoli_071: "La chiesa del largo non ha più il tetto. Dentro ci piove, e le rondini entrano dal rosone vuoto. Però la domenica la gente viene lo stesso.",  // napoli.js:68
+  napoli_071: "La chiesa del largo non ha più il tetto. Dentro ci piove, e i piccioni entrano dal rosone vuoto. Però la domenica la gente viene lo stesso.",  // napoli.js:68
   napoli_072: "La chiesa bombardata",  // napoli.js:68
   napoli_073: "Zia Pacchiana",  // napoli.js:70
   napoli_074: "Parla con Zia Pacchiana",  // napoli.js:71
@@ -190,7 +190,7 @@ const TESTI = Object.freeze({
   napoli_145: "Sono scarpe buonissime.",  // napoli.js:149
   napoli_146: "Altro che scarpe buone.",  // napoli.js:149
   napoli_147: "Parla con l'acquafrescaio",  // napoli.js:151
-  napoli_148: "Acqua e limone, fresca fresca! Mezza lira il bicchiere!",  // napoli.js:151
+  napoli_148: "Acqua e limone, fresca fresca! Due lire il bicchiere!",  // napoli.js:151
   napoli_149: "Non ho soldi, signò.",  // napoli.js:151
   napoli_150: "Posso guardare i limoni?",  // napoli.js:151
   napoli_151: "Tie', bevi. Per i guagliuni oggi è gratis. Ma non lo dire a nessuno!",  // napoli.js:151
@@ -210,14 +210,14 @@ const TESTI = Object.freeze({
   napoli_165: "Ahah, ho vinto io! Ma sei forte, eh.",  // napoli.js:164
   napoli_166: "Vai a sentire da Maddalena, in piazza. Se ci vai tu, ci vengo pure io.",  // napoli.js:165
   napoli_167: "Parla con Maddalena",  // napoli.js:166
-  napoli_168: "Ciao Amerigo. Hai visto che bella giornata? Salutami tua madre.",  // napoli.js:167
+  napoli_168: "Uè, Amerigo! Hai visto che bella giornata? Salutami tua madre.",  // napoli.js:167
   napoli_169: "Vai da tua madre. Serve il suo permesso.",  // napoli.js:168
   napoli_170: "Amerigo Speranza! Ti stavo aspettando. Tua madre ti ha detto del treno?",  // napoli.js:169
   napoli_171: "Mi ha detto solo di cercare pezze.",  // napoli.js:170
   napoli_172: "È vero che tagliate le mani ai bambini?",  // napoli.js:170
   napoli_173: "Le mani? Guarda le mie: tutte e due al loro posto. Sono chiacchiere di chi ha paura.",  // napoli.js:171
   napoli_174: "Ci sono famiglie al Nord, in Emilia, che vi ospitano per l'inverno. Vi danno da mangiare, vi mandano a scuola.",  // napoli.js:172
-  napoli_175: "Non è carità, Amerigo. È solidarietà: oggi aiutano loro, domani aiuterai tu qualcun altro.",  // napoli.js:173
+  napoli_175: "Nessuno vi fa l'elemosina, Amerigo. Ci si aiuta: oggi tocca a loro, domani darai tu una mano a qualcuno.",  // napoli.js:173
   napoli_176: "E… le scarpe? Mi danno pure le scarpe?",  // napoli.js:174
   napoli_177: "Pure le scarpe. Nuove, e della tua misura.",  // napoli.js:175
   napoli_178: "Scarpe nuove. Della mia misura. Tutti i punti del mondo.",  // napoli.js:176
@@ -264,7 +264,7 @@ const TESTI = Object.freeze({
   treno_002: "Il treno",  // treno.js:4
   treno_003: "Da Napoli verso il Nord · inverno 1946",  // treno.js:4
   treno_004: "<p>Un treno pieno di bambini, ognuno con un cartellino al collo e un nome da ricordare.</p>",  // treno.js:4
-  treno_005: "Sul treno i bambini portano con sé le paure dei grandi: le voci sui comunisti venivano messe in giro per spaventare le famiglie.",  // treno.js:5
+  treno_005: "Sul treno i bambini portavano con sé le paure dei grandi: le voci sui comunisti venivano messe in giro per spaventare le famiglie.",  // treno.js:5
   treno_006: "Nel film il viaggio è un momento corale: tanti bambini, tante paure, e le donne del Comitato che li accompagnano.",  // treno.js:5
   treno_007: "Fuori dal finestrino l'Italia scorre veloce: campi addormentati, case sparse, la nebbia che si mangia gli alberi uno alla volta.",  // treno.js:10
   treno_008: "Fuori l'Italia scorreva veloce: campi addormentati, case sparse, la nebbia che si mangiava gli alberi uno alla volta.",  // treno.js:10
@@ -353,8 +353,8 @@ const TESTI = Object.freeze({
   modena_024: "Tu vieni da Napoli? È vero che da voi c'è il vulcano che fuma?",  // modena.js:24
   modena_025: "Sì, il Vesuvio. Ma non fa niente, dorme.",  // modena.js:25
   modena_026: "E da voi c'è la neve che cade dal cielo!",  // modena.js:25
-  modena_027: "Uh! Poi ce lo racconti meglio. Mo' aiutaci a fare il naso al pupazzo.",  // modena.js:26
-  modena_028: "E che, da voi non cade? Allora tieni, fai la prima palla!",  // modena.js:26
+  modena_027: "Dai! Poi ce lo racconti meglio. Adesso aiutaci a fare il naso al pupazzo.",  // modena.js:26
+  modena_028: "Perché, da voi non cade? Allora tieni, fai la prima palla!",  // modena.js:26
   modena_029: "I bambini di Modena",  // modena.js:26
   modena_030: "I ragazzi con lo slittino",  // modena.js:28
   modena_031: "Parla con i ragazzi",  // modena.js:31
@@ -426,7 +426,7 @@ const TESTI = Object.freeze({
   modena_097: "Sei tu il napoletano? Io sono Rivo.",  // modena.js:116
   modena_098: "Io sono Amerigo. E tu sei quello delle galline?",  // modena.js:117
   modena_099: "Napoletano sarai tu.",  // modena.js:117
-  modena_100: "Le galline sono del babbo. Prima di sera devono stare tutte nella cuccia.",  // modena.js:118
+  modena_100: "Le galline sono del babbo. Prima di sera devono stare tutte nel pollaio.",  // modena.js:118
   modena_101: "Ma se sono di Modena! Vabbè. Senti qua.",  // modena.js:118
   modena_102: "Scommetto che non ne prendi neanche una. Ne servono cinque. Entra nel recinto e prendile!",  // modena.js:119
   modena_103: "Corri addosso alle galline!",  // modena.js:120
@@ -440,8 +440,8 @@ const TESTI = Object.freeze({
   modena_111: "Bravissimo! A Napoli te le hanno insegnate bene.",  // modena.js:137
   modena_112: "Niente male. Con un po' di esercizio diventi un campione.",  // modena.js:137
   modena_113: "Non importa: le tabelline si imparano. Le ripasseremo insieme.",  // modena.js:137
-  modena_114: "A Napoli a scuola ci andavo poco. Qui la maestra mi chiamava per nome, e mi guardava come si guarda uno che sa le cose.",  // modena.js:138
-  modena_115: "A Napoli a scuola ci andavo poco. Lì la maestra mi chiamava per nome, e mi guardava come si guarda uno che sa le cose.",  // modena.js:138
+  modena_114: "A Napoli a scuola ci andavo poco. Qui la maestra mi chiama per nome, e mi guarda come si guarda uno che sa le cose.",  // modena.js:138
+  modena_115: "A Napoli a scuola ci andavo poco. A Modena, invece, la maestra mi chiamava per nome, e mi guardava come si guarda uno che sa le cose.",  // modena.js:138
   modena_116: "Parla con Alcide",  // modena.js:140
   modena_117: "Buongiorno, ragazzo. Prima la scuola e le galline, poi vieni qua.",  // modena.js:141
   modena_118: "Suonalo ogni giorno, anche solo un poco. Il violino si offende se lo lasci solo.",  // modena.js:142

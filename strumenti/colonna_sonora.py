@@ -1,4 +1,4 @@
-"""Compone e suona la colonna sonora del gioco (Il-Treno-di-Amerigo/musica/*.ogg).
+"""Compone e suona la colonna sonora del gioco (Il-Treno-di-Amerigo/assets/audio/musica/*.ogg).
 
 Tutto generato qui, senza campioni scaricati: pianoforte, archi, mandolino, fisarmonica,
 celesta e violoncello sintetizzati nota per nota, poi una sala con il riverbero.
@@ -10,7 +10,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 32000
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Il-Treno-di-Amerigo', 'musica')
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Il-Treno-di-Amerigo', 'assets', 'audio', 'musica')
 rng = np.random.default_rng(7)
 
 

@@ -15,17 +15,19 @@ const shot=n=>{want=String(++shotN).padStart(2,'0')+'-'+n+'.jpg';};
 window.__shot=shot;
 // fps
 let fr=0;(function c(){fr++;requestAnimationFrame(c);})();setInterval(()=>{log('fps '+fr/10);fr=0;},10000);
+// memoria ogni 30 secondi (per la prova dei 30 minuti: prova.html#guerra,ciclo)
+setInterval(()=>{const m=performance.memory,i=renderer.info.memory;log('MEM '+(m?(m.usedJSHeapSize/1048576).toFixed(1):'?')+' MB geo '+i.geometries+' tex '+i.textures);},30000);
 const stub=v=>async()=>{await sleep(400);return v;};
 giocoRimbalzi=stub(6);giocoParole=stub(9);giocoTabelline=stub(5);giocoViolino=stub(.8);giocoMazurka=stub(4);giocoPezze=stub(8);
 giocoSlitta=async()=>({flags:5,tot:7,crash:0});giocoNeve=stub(6);
 // le scene con la regia nuova: una foto dopo un attimo
 const _pp=primoPiano;primoPiano=function(a,ms,o){const r=_pp(a,ms,o);setTimeout(()=>shot('primo-piano-'+(a.name||'x').replace(/\W+/g,'')),Math.min(2500,(ms||4000)*.6));return r;};
-let lastH='',lastMus=null,lastCh=null,idle=0;
+let lastH='',lastMus=null,lastCh=null,idle=0,giri=0,hp=[];
 async function go(){
   // salta il trailer e aspetta la copertina
   for(let i=0;i<40&&$('#menu').hidden;i++){dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',key:'Escape'}));await sleep(500);}
   log('MENU '+!$('#menu').hidden);
-  const hp=(parent.location.hash||'').slice(1).split(',');window.SLOW=hp.includes('lento');startFrom(hp[0]||'guerra');
+  hp=(parent.location.hash||'').slice(1).split(',');window.SLOW=hp.includes('lento');startFrom(hp[0]||'guerra');
   setInterval(()=>{try{
     if(curChapter!==lastCh){lastCh=curChapter;log('CHAPTER');setTimeout(()=>shot('cap-'+curChapter),6000);}
     if(MUSN!==lastMus){lastMus=MUSN;log('MUSIC '+MUSN);}
@@ -33,7 +35,7 @@ async function go(){
     if(poemSkip){poemSkip();return;}
     if(!$('#credits').hidden){log('CREDITS');$('#cend').click();return;}
     if(curChapter==='finale')window.__vistoFinale=true;
-    if(!$('#menu').hidden&&window.__vistoFinale){window.__vistoFinale=false;log('FINE: tornato al titolo');post('diario.txt',LOG.join('\n'));return;}
+    if(!$('#menu').hidden&&window.__vistoFinale){window.__vistoFinale=false;log('FINE: tornato al titolo');post('diario.txt',LOG.join('\n'));if(hp.includes('ciclo')){giri++;log('GIRO '+giri);setTimeout(()=>startFrom('guerra'),3000);}return;}
     if(D.open){if(window.SLOW&&cineMode){D.age=(D.age||0)+1;if(D.age<11)return;D.age=0;}if(D.typing){finishType();return;}if(D.choices){pickChoice(0);return;}advance();return;}
     if(!canMove()){idle++;if(idle%240===0)log('attesa (cine='+cineMode+' locked='+locked+' interacting='+interacting+')');return;}
     idle=0;

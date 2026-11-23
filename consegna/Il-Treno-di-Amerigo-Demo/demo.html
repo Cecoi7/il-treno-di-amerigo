@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Il Treno di Amerigo</title>
-<link rel="stylesheet" href="css/stile.css">
+<link rel="stylesheet" href="src/ui/stile.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -77,6 +77,7 @@
   <div class="panel" style="max-width:360px;width:100%">
     <h2>In pausa</h2>
     <button id="pResume" type="button">Riprendi</button>
+    <button id="pSave" class="ghost" type="button">Salva la partita</button>
     <button id="pRestart" class="ghost" type="button">Ricomincia il capitolo</button>
     <button id="pSet" class="ghost" type="button">Impostazioni</button>
     <button id="pTitle" class="ghost" type="button">Torna al titolo</button>
@@ -84,12 +85,13 @@
 </div>
 
 <div id="settings" hidden>
-  <div class="panel" style="max-width:420px;width:100%">
+  <div class="panel" style="max-width:480px;width:100%;max-height:92vh;overflow:auto">
     <h2>Impostazioni</h2>
-    <p class="small">Qualità grafica. Alta è quella preimpostata, con l'immagine a piena risoluzione; Media alleggerisce un poco i computer meno potenti.</p>
-    <div class="qrow"><button type="button" data-q="alto">Alta</button><button type="button" data-q="medio">Media</button></div>
+    <p class="small">Qualità grafica. Alta è quella preimpostata; Media e Bassa alleggeriscono i computer meno potenti, Ultra è per le schede video più forti.</p>
+    <div class="qrow"><button type="button" data-q="basso">Bassa</button><button type="button" data-q="medio">Media</button><button type="button" data-q="alto">Alta</button><button type="button" data-q="ultra">Ultra</button></div>
     <p class="small"><label><input type="checkbox" id="sGuide"> Luce guida verso l'obiettivo</label></p>
     <p class="small"><label><input type="checkbox" id="sFps"> Mostra i fotogrammi al secondo</label></p>
+    <div id="opzioni"></div>
     <button id="sClose" type="button">Chiudi</button>
   </div>
 </div>
@@ -112,21 +114,8 @@
 
 <div id="oops" hidden style="position:fixed;inset:0;z-index:99;background:#15111d;color:#f2ecdf;display:flex;align-items:center;justify-content:center;padding:24px;font:17px/1.5 'Courier New',monospace"><div style="max-width:520px;display:flex;flex-direction:column;gap:12px"><b style="color:#e9c46a;font-size:22px">Il gioco non è partito</b><span id="oopsMsg"></span><small id="oopsTech" style="opacity:.6"></small><button type="button" onclick="location.reload()">Ricarica</button></div></div>
 <div id="trailer" aria-live="polite"></div><div id="tskip" hidden>clicca o premi un tasto per saltare il trailer</div>
-<script src="js/errori.js"></script>
-<script src="js/three.min.js"></script>
+<script src="src/core/errori.js"></script>
 <script>window.TRENO_DEMO=true;</script>
-<script src="js/01-motore.js"></script>
-<script src="js/02-facciate-e-citta.js"></script>
-<script src="js/03-personaggi.js"></script>
-<script src="js/04-gioco.js"></script>
-<script src="js/05-napoli.js"></script>
-<script src="js/06-viaggio.js"></script>
-<script src="js/07-modena.js"></script>
-<script src="js/08-titolo-minigiochi.js"></script>
-<script src="js/09-capitoli.js"></script>
-<script src="js/09b-trailer.js"></script>
-<script src="js/09c-suoni.js"></script>
-<script src="js/09d-giochi3d.js"></script>
-<script src="js/10-avvio.js"></script>
+<script src="src/carica.js"></script>
 </body>
 </html>

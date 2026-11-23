@@ -10,4 +10,3 @@ fuoco.ogg         #0031  Fireplace #2
 galline.ogg       #0975  Hen lays #1
 campana.ogg       #0830  1 church bell
 fischio.ogg       #3015  Steam locomotive, stop
-neve-passi.ogg    #0208  Footstep in the snow #1
