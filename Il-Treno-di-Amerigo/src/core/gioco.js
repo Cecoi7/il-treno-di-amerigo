@@ -384,4 +384,3 @@ function dog(x,z){const a=actor('dog',x,z,{solid:false,watch:false});a.critter=t
   hooks.push(dt=>{if(!P)return;const dx=P.x-a.x,dz=P.z-a.z,d=Math.hypot(dx,dz);
     if(d<8&&d>1.7){const s=Math.min(3.8,d*1.3);a.x+=dx/d*s*dt;a.z+=dz/d*s*dt;collide(a,.25);a.face={x:dx,z:dz};a.moving=true;}else{a.moving=false;if(d<=1.7&&d>.01)a.face={x:dx,z:dz};}
     bark-=dt;if(bark<=0&&d<6){bark=rr(5,10);tone(380,.07,'square',.04);tone(300,.08,'square',.04,.1);emote(a,'heart');}});return a;}
-

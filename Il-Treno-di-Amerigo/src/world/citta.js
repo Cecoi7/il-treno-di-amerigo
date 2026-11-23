@@ -234,4 +234,3 @@ function updateFX(dt){for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;cons
 function emote(a,k){if(!a)return;if(a.an&&EXPR_OF[k])expr(a,EXPR_OF[k]);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:emoteTex(k),transparent:true,depthTest:false}));const s=.42;sp.scale.set(s,s,1);sp.position.set(a.x,(a.def.adult?2.4:1.85)*(a.sc||1)+a.g.position.y,a.z);world.add(sp);FX.push({sp,t:0,life:1.5,vx:0,vy:.4,vz:0,grow:.08,s0:s,op0:1});}
 function explode(x,z){boom(1);puff(x,.6,z,.6,0xffa040,.4,0,0,0,true);FX[FX.length-1].grow=7;for(let i=0;i<9;i++)puff(x+rr(-.6,.6),.3,z+rr(-.6,.6),.7,0x5a4a44,1.6,rr(.6,1.6),rr(-1.2,1.2),rr(-1.2,1.2));for(let i=0;i<5;i++)puff(x,.4,z,.18,0xffd070,.6,rr(2,4),rr(-3,3),rr(-3,3),true);
   const fl=$('#flash');fl.style.transition='none';fl.style.opacity=.55;requestAnimationFrame(()=>{fl.style.transition='opacity .35s';fl.style.opacity=0;});}
-

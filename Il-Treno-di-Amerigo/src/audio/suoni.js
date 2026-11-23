@@ -4,7 +4,7 @@
    il mare coi gabbiani, il mercato, il vento, il vagone del treno, il fuoco, le galline, la campana, il fischio del treno.
    Prendono il posto dei rumori sintetici di fondo; si sentono più forti quando Amerigo è vicino a chi li fa.
    Funzionano anche aprendo il gioco da file (doppio clic su index.html): niente fetch, solo elementi <audio>. */
-const SND_PATH='suoni/',SBED=[];
+const SND_PATH='assets/audio/suoni/',SBED=[];
 function sndEl(name,loop){const a=new Audio(SND_PATH+name+'.ogg');a.loop=!!loop;a.preload='auto';return a;}
 // un letto sonoro: vol = volume pieno; pos = [x,z] se viene da un punto preciso, ref = entro quanti metri si sente pieno
 function bedPlay(name,vol,pos,ref){const a=sndEl(name,true),b={el:a,vol,pos,ref:ref||6,cur:0,dead:false};a.volume=0;SBED.push(b);if(AC)a.play().catch(()=>{});AMBS.push(()=>{b.dead=true;});return b;}

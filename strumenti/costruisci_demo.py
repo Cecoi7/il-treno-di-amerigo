@@ -1,10 +1,10 @@
 """Costruisce la DEMO come gioco a parte (non la versione completa con un blocco).
 
-Prende il gioco da Il-Treno-di-Amerigo/ e scrive consegna/Il-Treno-di-Amerigo-Demo/:
-  - toglie il codice dei capitoli che nella demo non si giocano (treno, Modena, Natale)
-    e dei giochi che stanno solo lì (slittino, battaglia di neve, tabelline, memory, violino);
+Prende il gioco da Il-Treno-di-Amerigo/ e scrive consegna/Il-Treno-di-Amerigo-Demo/ (+ .zip):
+  - non copia i capitoli che nella demo non si giocano (treno, Modena, Natale) né le loro frasi,
+    né i giochi che stanno solo lì (slittino, battaglia di neve);
   - tiene le città che servono come sfondo al trailer finale;
-  - tiene solo i suoni che si sentono nella demo, in mono e piu' leggeri;
+  - tiene solo i suoni che si sentono nella demo, in mono e più leggeri;
   - toglie commenti e rientri dal codice.
 Uso:  python strumenti/costruisci_demo.py
 """
@@ -16,41 +16,9 @@ SRC = os.path.join(RADICE, 'Il-Treno-di-Amerigo')
 OUT = os.path.join(RADICE, 'consegna', 'Il-Treno-di-Amerigo-Demo')
 
 SUONI_DEMO = ['mare', 'mercato', 'fuoco', 'campana', 'fischio']
-
-# funzioni di primo livello da togliere, file per file
-VIA = {
-    '08-titolo-minigiochi.js': ['memoryGame', 'quizGame', 'snowGame'],
-    '09d-giochi3d.js': ['giocoSlitta', 'giocoNeve'],
-}
-
-
-def blocchi_via(testo, nomi):
-    """Toglie le funzioni di primo livello indicate: dalla riga 'function nome(' alla prossima riga che inizia in colonna 0."""
-    righe = testo.split('\n')
-    out, salta = [], False
-    for r in righe:
-        if salta:
-            if r and not r[0].isspace() and not r.startswith('}'):
-                salta = False
-            else:
-                continue
-        if any(re.match(r'^(async\s+)?function\s+' + n + r'\(', r) for n in nomi):
-            salta = True
-            continue
-        out.append(r)
-    return '\n'.join(out)
-
-
-def capitoli_via(testo):
-    """Nel file dei capitoli toglie tutto da chTreno fino a poem (treno, Modena, Natale)."""
-    a = testo.index('async function chTreno(')
-    b = testo.index('async function poem(')
-    # dopo il Natale iniziano le cose comuni (poemSkip, poemWait, poem...): si taglia solo fino lì
-    for segno in ('let poemSkip', 'function poemWait('):
-        i = testo.find(segno, a)
-        if 0 <= i < b:
-            b = i
-    return testo[:a] + testo[b:]
+FUORI = ['src/story/treno.js', 'src/story/modena.js', 'src/story/natale.js',
+         'src/minigames/slittino/slittino.js', 'src/minigames/neve/neve.js']
+CAPITOLI_FUORI = ('treno_', 'modena_', 'natale_')
 
 
 def asciuga(testo):
@@ -65,9 +33,7 @@ def asciuga(testo):
         if s.startswith('/*'):
             if '*/' not in s:
                 in_blocco = True
-            elif s.endswith('*/'):
-                pass
-            else:
+            elif not s.endswith('*/'):
                 out.append(s)
             continue
         if s.startswith('//') or not s:
@@ -77,15 +43,14 @@ def asciuga(testo):
 
 
 def suono(nome):
-    src = os.path.join(SRC, 'suoni', nome + '.ogg')
-    dst = os.path.join(OUT, 'suoni', nome + '.ogg')
+    src = os.path.join(SRC, 'assets', 'audio', 'suoni', nome + '.ogg')
+    dst = os.path.join(OUT, 'assets', 'audio', 'suoni', nome + '.ogg')
     try:
         import soundfile as sf
         dati, sr = sf.read(src, dtype='float32')
         if dati.ndim > 1:
             dati = dati.mean(axis=1)
-        # rumori di fondo: a 22 kHz si sentono uguali (media di due campioni = filtro semplice contro i fischi)
-        if sr >= 44100:
+        if sr >= 44100:  # rumori di fondo: a 22 kHz si sentono uguali
             n = len(dati) // 2 * 2
             dati = (dati[0:n:2] + dati[1:n:2]) * 0.5
             sr //= 2
@@ -97,38 +62,47 @@ def suono(nome):
         shutil.copy(src, dst)
 
 
+def scrivi(rel, testo):
+    p = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8', newline='\n').write(testo)
+
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
-    os.makedirs(os.path.join(OUT, 'js'))
-    os.makedirs(os.path.join(OUT, 'suoni'))
-    shutil.copytree(os.path.join(SRC, 'css'), os.path.join(OUT, 'css'))
-    for f in ('three.min.js',):
-        shutil.copy(os.path.join(SRC, 'js', f), os.path.join(OUT, 'js', f))
-
-    for f in sorted(os.listdir(os.path.join(SRC, 'js'))):
-        if not f.endswith('.js') or f == 'three.min.js':
+    carica = open(os.path.join(SRC, 'src', 'carica.js'), encoding='utf-8').read()
+    lista = re.findall(r"'([^']+\.js)'", carica)
+    for f in FUORI:
+        assert f in lista, 'file non più nell\'elenco: ' + f
+        carica = carica.replace("  '%s',\n" % f, '')
+    scrivi('src/carica.js', carica)
+    for rel in lista:
+        if rel in FUORI:
             continue
-        t = open(os.path.join(SRC, 'js', f), encoding='utf-8').read()
-        if f == '09-capitoli.js':
-            t = capitoli_via(t)
-        if f in VIA:
-            t = blocchi_via(t, VIA[f])
-        if f == '10-avvio.js':
+        t = open(os.path.join(SRC, rel), encoding='utf-8').read()
+        if rel == 'src/lib/three.min.js':
+            scrivi(rel, t); continue
+        if rel == 'src/core/avvio.js':
             vecchio = 'const CH={guerra:chGuerra,napoli:chNapoli,treno:chTreno,modena:chModena,natale:chNatale};'
-            assert vecchio in t, 'riga dei capitoli cambiata in 10-avvio.js'
+            assert vecchio in t, 'riga dei capitoli cambiata in avvio.js'
             t = t.replace(vecchio, 'const CH={guerra:chGuerra,napoli:chNapoli};')
-        if f == '09c-suoni.js':
+        if rel == 'src/audio/suoni.js':
             vecchio = "function sndEl(name,loop){"
             assert vecchio in t
             t = t.replace(vecchio, "const SND_DEMO=" + repr(SUONI_DEMO).replace(' ', '') + ";function sndEl(name,loop){if(!SND_DEMO.includes(name))return new Audio();")
-        open(os.path.join(OUT, 'js', f), 'w', encoding='utf-8').write(asciuga(t))
-
-    html = open(os.path.join(SRC, 'demo.html'), encoding='utf-8').read()
-    open(os.path.join(OUT, 'demo.html'), 'w', encoding='utf-8').write(html)
+        if rel == 'data/testi.js':  # niente frasi dei capitoli che non ci sono (niente spoiler nel file)
+            t = '\n'.join(r for r in t.split('\n') if not r.strip().startswith(CAPITOLI_FUORI))
+        scrivi(rel, asciuga(t))
+    shutil.copy(os.path.join(SRC, 'src', 'core', 'errori.js'), os.path.join(OUT, 'src', 'core', 'errori.js'))
+    os.makedirs(os.path.join(OUT, 'src', 'ui'), exist_ok=True)
+    shutil.copy(os.path.join(SRC, 'src', 'ui', 'stile.css'), os.path.join(OUT, 'src', 'ui', 'stile.css'))
+    shutil.copy(os.path.join(SRC, 'demo.html'), os.path.join(OUT, 'demo.html'))
+    shutil.copytree(os.path.join(SRC, 'assets', 'audio', 'musica'), os.path.join(OUT, 'assets', 'audio', 'musica'))
+    os.makedirs(os.path.join(OUT, 'assets', 'audio', 'suoni'))
     for n in SUONI_DEMO:
         suono(n)
-    shutil.copy(os.path.join(SRC, 'suoni', 'CREDITI.txt'), os.path.join(OUT, 'suoni', 'CREDITI.txt'))
+    shutil.copy(os.path.join(SRC, 'assets', 'audio', 'suoni', 'CREDITI.txt'), os.path.join(OUT, 'assets', 'audio', 'suoni', 'CREDITI.txt'))
 
     z = OUT + '.zip'
     if os.path.exists(z):

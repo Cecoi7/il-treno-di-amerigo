@@ -7,13 +7,7 @@ const DEMO=!!window.TRENO_DEMO;   // demo.html mette TRENO_DEMO=true: solo il pr
 const SEQ=DEMO?['guerra','napoli']:['guerra','napoli','treno','modena','natale'];
 async function demoEnd(){$('#hud').hidden=true;$('#topbtns').hidden=true;hudFn=null;curChapter='finale';
   const tk=TOKEN;await trailerDemoFinale();if(tk===TOKEN)toTitle();}
-const SCENES=[
-  {id:'guerra',t:'Ricordo · Le sirene',y:'Napoli, 1943 · il rifugio sotto le bombe',tags:['gioco']},
-  {id:'napoli',t:'1 · Il vicolo e il mare',y:'Napoli, 1946 · le pezze nel vento, le scarpe, la partenza',tags:['libro','film']},
-  {id:'treno',t:'2 · Il treno',y:'Verso il Nord · memory delle parole',tags:['libro','film']},
-  {id:'modena',t:'3 · La nebbia e il pane',y:'Modena · galline, slittino, violino',tags:['libro','film']},
-  {id:'natale',t:'3b · Il Natale al Nord',y:'Modena · battaglia di neve, la mazurka, la casa di Derna',tags:['gioco']},
-  {id:'finale',t:'Finale · La nostra riflessione',y:'Una stazione al tramonto · senza spoiler',tags:['gioco']}];
+/* SCENES: in data/scene.js */
 async function runFrom(id){const tk=TOKEN;let i=id==='finale'?SEQ.length:Math.max(0,SEQ.indexOf(id));
   await fade(true);if(tk!==TOKEN)return;
   for(;i<SEQ.length;i++){curChapter=SEQ[i];saveAt(SEQ[i]);await CH[SEQ[i]]();if(tk!==TOKEN)return;}

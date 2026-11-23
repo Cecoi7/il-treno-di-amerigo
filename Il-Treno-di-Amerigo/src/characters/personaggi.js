@@ -281,4 +281,3 @@ function animActor(a,dt,tt){const R=a.R,an=a.an,k=n=>1-Math.exp(-n*dt);
 function talk(a,label,fn,active){interacts.push({a,get x(){return a.x;},get z(){return a.z;},r:1.7,label,fn,active:active||(()=>true)});}
 function spot(x,z,label,fn,active,r){interacts.push({x,z,r:r||1.6,label,fn,active:active||(()=>true)});}
 function item(x,z,fn){const fr=rugFrames();const m=new THREE.SpriteMaterial({map:fr.r[0],transparent:true,alphaTest:.5});m.color.set(tint);const sp=new THREE.Sprite(m);sp.scale.set(.55,.55,1);sp.position.set(x,.5,z);world.add(sp);const glow=new THREE.Mesh(new THREE.CircleGeometry(.35,10),new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:.35,depthWrite:false}));glow.rotation.x=-Math.PI/2;const gy=heightAt(x,z);glow.position.set(x,gy+.03,z);world.add(glow);items.push({x,z,sp,glow,fn,taken:false,t:R()*6,gy});}
-

@@ -285,4 +285,3 @@ function buildKitchen(){clearWorld();world.userData.interior=true;R=mulberry(12)
   TERRAIN='stone';loopAt(2.6,.5,-2.9,'fire');soundscape([{k:'tick',at:[-3.3,2,-3.3],r:1.6}]);
   for(let i=0;i<5;i++)box(-1.6+i*.35,1.6,-3.35,.22,.3,.22,mat(pick(['#c8a060','#a85a3a','#e8dcc0'])),{collide:false});box(-.9,1.55,-3.35,2,.06,.3,mat('#6a4a30'),{collide:false});
 }
-

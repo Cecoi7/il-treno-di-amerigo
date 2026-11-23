@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Il Treno di Amerigo</title>
-<link rel="stylesheet" href="css/stile.css">
+<link rel="stylesheet" href="src/ui/stile.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -112,23 +112,7 @@
 
 <div id="oops" hidden style="position:fixed;inset:0;z-index:99;background:#15111d;color:#f2ecdf;display:flex;align-items:center;justify-content:center;padding:24px;font:17px/1.5 'Courier New',monospace"><div style="max-width:520px;display:flex;flex-direction:column;gap:12px"><b style="color:#e9c46a;font-size:22px">Il gioco non è partito</b><span id="oopsMsg"></span><small id="oopsTech" style="opacity:.6"></small><button type="button" onclick="location.reload()">Ricarica</button></div></div>
 <div id="trailer" aria-live="polite"></div><div id="tskip" hidden>clicca o premi un tasto per saltare il trailer</div>
-<script src="js/errori.js"></script>
-<script src="js/three.min.js"></script>
-
-<script src="js/01-motore.js"></script>
-<script src="js/02-facciate-e-citta.js"></script>
-<script src="js/03-personaggi.js"></script>
-<script src="js/04-gioco.js"></script>
-<script src="js/05-napoli.js"></script>
-<script src="js/06-viaggio.js"></script>
-<script src="js/07-modena.js"></script>
-<script src="js/08-titolo-minigiochi.js"></script>
-<script src="js/09-capitoli.js"></script>
-<script src="js/09b-trailer.js"></script>
-<script src="js/09c-suoni.js"></script>
-<script src="js/09d-giochi3d.js"></script>
-<script src="js/09e-giochi3d-2.js"></script>
-<script src="js/09f-regia.js"></script>
-<script src="js/10-avvio.js"></script>
+<script src="src/core/errori.js"></script>
+<script src="src/carica.js"></script>
 </body>
 </html>
