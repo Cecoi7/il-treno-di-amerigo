@@ -13,3 +13,4 @@ consegna/*.exe
 __pycache__/
 
 strumenti/shots/
+_confronto/

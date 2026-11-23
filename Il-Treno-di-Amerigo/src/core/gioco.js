@@ -210,6 +210,17 @@ function cineGuard(){if(onTitle||!world||world.userData.interior)return;if(_cbW!
 let MERGEQ=false;
 function matKey(m){if(m.map||m.isShaderMaterial||!m.isMeshStandardMaterial||String(m.onBeforeCompile).length>40)return m.uuid;
   return [m.color.getHexString(),m.emissive.getHexString(),m.emissiveIntensity,m.roughness,m.metalness,m.side,m.flatShading?1:0,m.envMapIntensity,m.fog?1:0,m.vertexColors?1:0,m.bumpMap?m.bumpMap.uuid:'',m.alphaTest].join('|');}
+/* ombre per zona: per ogni quadrato di 24 m una sola forma (solo i vertici) che c'è solo per il sole (soloOmbra).
+   La mappa delle ombre disegna così pochi pezzi vicini invece di tutta la città. */
+const SHCELL=new Map(),MAT_OMBRA=new THREE.MeshBasicMaterial();
+function ombrePerZona(){const v=new THREE.Vector3();
+  for(const items of SHCELL.values()){let nv=0,ni=0;for(const [o,gr] of items){nv+=o.geometry.attributes.position.count;ni+=gr.count;}
+    const P=new Float32Array(nv*3),I=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let vo=0,io=0;
+    for(const [o,gr,M] of items){const g=o.geometry,pa=g.attributes.position;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(M);P[(vo+i)*3]=v.x;P[(vo+i)*3+1]=v.y;P[(vo+i)*3+2]=v.z;}
+      for(let k=gr.start;k<gr.start+gr.count;k++)I[io++]=(g.index?g.index.getX(k):k)+vo;vo+=pa.count;}
+    const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(P,3));sg.setIndex(new THREE.BufferAttribute(I,1));sg.computeBoundingSphere();
+    const sm=new THREE.Mesh(sg,MAT_OMBRA);sm.layers.test=soloOmbra;sm.castShadow=true;sm.receiveShadow=false;sm.userData.noMerge=true;sm.userData.sh=1;sm.userData.merged=true;world.add(sm);}
+  SHCELL.clear();}
 function mergeStatic(){buildCamBoxes();const buckets=new Map(),gone=[];
   // si può fondere? niente instanced, niente veri trasparenti; i piani doppi che sventolano (bandiere, panni) solo se dichiarati fermi
   const ok=(o,stat)=>{if(o.isInstancedMesh||o.isSkinnedMesh||!o.visible||!o.geometry)return false;const g=o.geometry;if(!g.attributes.position||!g.attributes.normal||(g.morphAttributes&&g.morphAttributes.position))return false;
@@ -227,12 +238,17 @@ function mergeStatic(){buildCamBoxes();const buckets=new Map(),gone=[];
       for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(M);P[(vo+i)*3]=v.x;P[(vo+i)*3+1]=v.y;P[(vo+i)*3+2]=v.z;v.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();N[(vo+i)*3]=v.x;N[(vo+i)*3+1]=v.y;N[(vo+i)*3+2]=v.z;if(U){U[(vo+i)*2]=ua?ua.getX(i):0;U[(vo+i)*2+1]=ua?ua.getY(i):0;}}
       for(let k=gr.start;k<gr.start+gr.count;k++)I[io++]=(g.index?g.index.getX(k):k)+vo;vo+=pa.count;}
     const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(P,3));mg.setAttribute('normal',new THREE.BufferAttribute(N,3));if(U)mg.setAttribute('uv',new THREE.BufferAttribute(U,2));mg.setIndex(new THREE.BufferAttribute(I,1));mg.computeBoundingSphere();mg.computeBoundingBox();
-    const me=new THREE.Mesh(mg,b.m);me.castShadow=b.cast;me.receiveShadow=true;me.userData.noMerge=true;me.userData.sh=1;me.userData.merged=true;world.add(me);}
+    const me=new THREE.Mesh(mg,b.m);me.castShadow=b.cast;me.receiveShadow=true;me.userData.noMerge=true;me.userData.sh=1;me.userData.merged=true;world.add(me);
+    /* le ombre le fanno le copie per zona qui sotto (non per i materiali con trasparenze, che le ombre devono ritagliare) */
+    if(b.cast&&!(b.m.alphaTest>0)&&!b.m.transparent){me.castShadow=false;me.userData.ombraZona=true;for(const it of b.items){const M=it[2],k=Math.floor(M.elements[12]/24)+','+Math.floor(M.elements[14]/24);let c=SHCELL.get(k);if(!c)SHCELL.set(k,c=[]);c.push(it);}}}
+  ombrePerZona();
   for(const o of gone){world.remove(o);if(o.isMesh&&!occluders.includes(o))o.geometry.dispose();}}
-let last=performance.now();
+let last=performance.now();let shC=null;const shD=new THREE.Vector3();
 /* il ciclo non si deve mai fermare: un errore in un fotogramma si scrive nella console e si va avanti */
 let loopErr=0;
-function loop(t){requestAnimationFrame(loop);try{loopBody(t);}catch(e){if(loopErr++<5)console.warn('Errore in un fotogramma (il gioco continua):',e);}}
+/* limite dei fotogrammi al secondo dalle opzioni (0 = segue lo schermo) */
+let FPSMAX=0,lastDraw=0;
+function loop(t){requestAnimationFrame(loop);if(FPSMAX&&t-lastDraw<1000/FPSMAX-2)return;lastDraw=t;try{loopBody(t);}catch(e){if(loopErr++<5)console.warn('Errore in un fotogramma (il gioco continua):',e);}}
 function loopBody(t){const raw=t-last,dt=Math.min(.05,raw/1000);last=t;lockTick();const fermo=inPausa();if(fermo&&CT)CT.t0+=raw;if(WINQ.length)winFlush();if(CURBQ.length)curbFlush();if(ICEQ.length)iceFlush();if(MERGEQ&&!onTitle){MERGEQ=false;mergeStatic();}
   if(onTitle)titleUpdate(dt);
   else{if(!fermo){updatePlayer(dt);updateActors(dt);updateItems(dt);for(const h of hooks)h(dt);}updatePrompt();
@@ -244,8 +260,14 @@ function loopBody(t){const raw=t-last,dt=Math.min(.05,raw/1000);last=t;lockTick(
   if(!fermo)for(let i=waiters.length-1;i>=0;i--){const w=waiters[i];if(w.tk!==TOKEN){waiters.splice(i,1);continue;}if(w.c()){waiters.splice(i,1);w.r();}}
   stepEnv();WIND.value=t/1000;updateGuide(dt);updateListener();
   // le ombre si ridisegnano un fotogramma sì e uno no (su Alto sempre): a occhio non si nota, e si risparmia quasi metà del lavoro della scena
-  {const c=P&&!onTitle?P.g.position:camera.position;++shTick;renderer.shadowMap.needsUpdate=(shTick&1)===0;if(renderer.shadowMap.needsUpdate){_sp.set(c.x,0,c.z);placeSun(_sp.clone());}if((shTick&31)===1)shadowize();}
+  /* ombre: la scatola delle ombre si sposta solo quando Amerigo si allontana di qualche metro dal centro,
+     e la mappa si ridisegna quando si sposta o ogni shOgni fotogrammi (per le cose che si muovono: treni, carretti) */
+  {const c=P&&!onTitle?P.g.position:camera.position;++shTick;const q=QUAL[QK],isteresi=q.shOgni>1?3:0;
+    const sposta=!shC||Math.abs(c.x-shC.x)+Math.abs(c.z-shC.z)>isteresi||sunDir.distanceToSquared(shD)>1e-8;
+    if(sposta){shC=shC||new THREE.Vector3();shC.set(c.x,0,c.z);shD.copy(sunDir);placeSun(shC.clone());}
+    renderer.shadowMap.needsUpdate=sposta||shTick%(q.shOgni*2)===0;if((shTick&31)===1)shadowize();}
   if(P)P.sp.visible=!(fp&&!cineMode&&!onTitle);
+  cullPiccoli();
   SKY.position.copy(camera.position);SKY.material.uniforms.uTime.value=t/1000;SUNSP.position.copy(camera.position).addScaledVector(sunDir,150);
   // profondità di campo solo nelle scene di racconto, a fuoco su quello che la camera guarda
   {const u=POST.fin.uniforms,want=0;u.uDof.value+=(want-u.uDof.value)*Math.min(1,dt*3);u.uFocus.value=camera.position.distanceTo(lookT);}
@@ -260,7 +282,7 @@ function fpsTick(t){fpsN++;if(t-fpsT>=500){const f=fpsN*1000/(t-fpsT);
     if(t-fpsT<1500&&!onTitle){if(f<48){dynHigh=0;if(++dynLow>=2&&DYN>.62){DYN=Math.max(.62,DYN-.08);dynLow=0;resize();}}
       else if(f>53){dynLow=0;if(++dynHigh>=5&&DYN<1){DYN=Math.min(1,DYN+.05);dynHigh=0;resize();}}else{dynLow=0;dynHigh=0;}}
     // se anche con la risoluzione al minimo resta lento, si passa da solo alla grafica leggera (una volta)
-    if(t-fpsT<1500&&!onTitle&&DYN<=.63&&f<34&&QK==='alto'){if(++autoLow>=6){autoLow=0;QK='medio';/* solo per questa volta: la scelta salvata del giocatore non si tocca */applyQuality();resize();toast('Grafica alleggerita automaticamente per andare più fluido');}}else if(f>=34)autoLow=0;
+    if(t-fpsT<1500&&!onTitle&&DYN<=.63&&f<34&&(QK==='alto'||QK==='ultra')){if(++autoLow>=6){autoLow=0;QK=QK==='ultra'?'alto':'medio';/* solo per questa volta: la scelta salvata del giocatore non si tocca */applyQuality();resize();toast('Grafica alleggerita automaticamente per andare più fluido');}}else if(f>=34)autoLow=0;
     if(fpsOn){const el=$('#fps');el.hidden=false;el.textContent=Math.round(f)+' FPS · '+QK+(DYN<1?' · '+Math.round(DYN*100)+'%':'');}fpsN=0;fpsT=t;}}
 
 /* ================= oggetti animati ================= */

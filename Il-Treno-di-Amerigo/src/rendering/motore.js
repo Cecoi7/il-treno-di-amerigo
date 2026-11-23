@@ -26,10 +26,11 @@ function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return;}try{AC
     // un'eco morbida sulla musica, come in una stanza grande
     const dl=AC.createDelay(1),fb=AC.createGain(),lp=AC.createBiquadFilter(),wet=AC.createGain();dl.delayTime.value=.34;fb.gain.value=.34;lp.type='lowpass';lp.frequency.value=1600;wet.gain.value=.3;
     MUSG.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(MASTER);}catch(e){AC=null;}}
-function tone(f,dur,type,vol,when,dest){if(!AC||muted)return;const t=AC.currentTime+(when||0);const o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest||MASTER);o.start(t);o.stop(t+dur+.05);}
+function tone(f,dur,type,vol,when,dest){if(!AC||muted||!isFinite(f)||!isFinite(dur||0)||!isFinite(vol||0))return;   /* un valore non valido non deve mai arrivare all'audio */
+  const t=AC.currentTime+(when||0);const o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest||MASTER);o.start(t);o.stop(t+dur+.05);}
 function noiseBuf(){if(NOISE)return NOISE;const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NOISE=b;}
-function noise(dur,freq,vol,type){if(!AC||muted)return;const t=AC.currentTime;const s=AC.createBufferSource();s.buffer=noiseBuf();const f=AC.createBiquadFilter();f.type=type||'lowpass';f.frequency.value=freq;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(MASTER);s.start(t);s.stop(t+dur+.05);}
-function violin(f,dur,vol){if(!AC||muted)return;dur=dur||.5;vol=vol||.16;const t=AC.currentTime;const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;const l=AC.createOscillator();l.frequency.value=5.5;const lg=AC.createGain();lg.gain.value=f*.012;l.connect(lg);lg.connect(o.frequency);const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=2300;const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.25);o.connect(fl);fl.connect(g);g.connect(MASTER);o.start(t);l.start(t);o.stop(t+dur+.3);l.stop(t+dur+.3);}
+function noise(dur,freq,vol,type){if(!AC||muted||!isFinite(freq)||!isFinite(dur||0)||!isFinite(vol||0))return;const t=AC.currentTime;const s=AC.createBufferSource();s.buffer=noiseBuf();const f=AC.createBiquadFilter();f.type=type||'lowpass';f.frequency.value=freq;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(MASTER);s.start(t);s.stop(t+dur+.05);}
+function violin(f,dur,vol){if(!AC||muted||!isFinite(f))return;dur=dur||.5;vol=vol||.16;const t=AC.currentTime;const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;const l=AC.createOscillator();l.frequency.value=5.5;const lg=AC.createGain();lg.gain.value=f*.012;l.connect(lg);lg.connect(o.frequency);const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=2300;const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.25);o.connect(fl);fl.connect(g);g.connect(MASTER);o.start(t);l.start(t);o.stop(t+dur+.3);l.stop(t+dur+.3);}
 const blip=()=>tone(520+Math.random()*80,.03,'square',.022);
 // cornice del minigioco: luce calda se va bene, piccolo scossone se si sbaglia
 function flashMini(k){if(!miniOn)return;const c=$('#mc');c.classList.remove('ok','ko');void c.offsetWidth;c.classList.add(k);}
@@ -38,7 +39,7 @@ const sfxBad=()=>{tone(220,.12,'triangle',.05);tone(165,.18,'triangle',.05,.1);f
 const sfxPick=()=>{tone(880,.06,'triangle',.08);tone(1320,.1,'triangle',.08,.06);};
 function boom(v){v=v||1;noise(1.4,320,.55*v);tone(58,.9,'sine',.35*v);}
 function whistleFall(){if(!AC||muted)return;const t=AC.currentTime;const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(380,t+1.3);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.1);g.gain.exponentialRampToValueAtTime(.0001,t+1.35);o.connect(g);g.connect(MASTER);o.start(t);o.stop(t+1.4);}
-function steamWhistle(){tone(523,1.1,'sine',.07);tone(659,1.1,'sine',.06);tone(784,1.1,'sine',.04);}
+/* steamWhistle: la versione usata è in src/ui/titolo.js (questa era doppia e veniva sovrascritta) */
 function ambient(kind){if(!AC)return;try{const t=AC.currentTime;const s=AC.createBufferSource();s.buffer=noiseBuf();s.loop=true;const f=AC.createBiquadFilter();const g=AC.createGain();const l=AC.createOscillator();const lg=AC.createGain();const nodes=[s,l];
   if(kind==='mare'){f.type='lowpass';f.frequency.value=520;g.gain.value=.05;l.frequency.value=.11;lg.gain.value=.04;}
   else if(kind==='treno'){f.type='lowpass';f.frequency.value=220;g.gain.value=.06;l.frequency.value=1.6;lg.gain.value=.04;}
@@ -109,11 +110,18 @@ const SUN=new THREE.DirectionalLight(0xffffff,1);scene.add(SUN);scene.add(SUN.ta
 const FILL=new THREE.DirectionalLight(0xbfd0ff,.2);scene.add(FILL);
 // qualità grafica: risoluzione, ombre, ambient occlusion, bloom e antialiasing (scelta salvata nel browser)
 let DYN=1;   // fattore della risoluzione dinamica (vedi fpsTick)
-const QUAL={basso:{scale:.6,shadow:1024,soft:false,ao:false,bloom:false,aa:false},medio:{scale:.85,shadow:2048,soft:true,ao:true,bloom:true,aa:true},alto:{scale:1,shadow:2048,soft:true,ao:true,bloom:true,aa:true}};
-// solo due livelli: alto (preimpostato) e medio
-let QK='alto';try{QK=localStorage.getItem('treno-qual2')||'alto';}catch(e){}if(QK!=='alto'&&QK!=='medio')QK='alto';
+/* quattro preset. cull = sotto quanti pixel di raggio sullo schermo un oggetto non si disegna (vedi cullPiccoli);
+   shOgni = ogni quanti fotogrammi si ridisegnano le ombre */
+const QUAL={basso:{scale:.6,shadow:1024,soft:false,ao:false,bloom:false,aa:false,cull:1.8,shOgni:3},
+  medio:{scale:.85,shadow:2048,soft:true,ao:true,bloom:true,aa:true,cull:1,shOgni:2},
+  alto:{scale:1,shadow:2048,soft:true,ao:true,bloom:true,aa:true,cull:.7,shOgni:2},
+  ultra:{scale:1,shadow:4096,soft:true,ao:true,bloom:true,aa:true,cull:.4,shOgni:1}};
+let QK='alto';try{QK=localStorage.getItem('treno-qual2')||'alto';}catch(e){}if(!QUAL[QK])QK='alto';
 // ombre vere: il sole proietta palazzi, alberi e treno; la shadow map segue il giocatore a passi di un texel, così non trema
 renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;
+/* forme che servono solo alle ombre (ombrePerZona): esistono solo mentre si disegna la mappa delle ombre */
+let IN_OMBRA=false;{const sr=renderer.shadowMap.render;renderer.shadowMap.render=function(){IN_OMBRA=true;try{return sr.apply(this,arguments);}finally{IN_OMBRA=false;}};}
+const soloOmbra=()=>IN_OMBRA;
 Object.assign(SUN.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:120});SUN.shadow.camera.updateProjectionMatrix();SUN.shadow.bias=-.0006;SUN.shadow.normalBias=.035;SUN.shadow.radius=3;
 const SHADOW_ENV=new Set(['day','dusk','sunset','dawn','title','y1994','train','trainDusk','trainOut','nebbia','night','snowNight','war']);   // di notte fa ombra la luna
 let shTick=0;
@@ -146,6 +154,7 @@ const POST=(()=>{const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(
       for(int i=0;i<10;i++){float a=float(i)*2.39996+j,k=(float(i)+.5)/10.;vec2 o=vec2(cos(a),sin(a))*r*sqrt(k);o.x*=uRes.y/uRes.x;
         float df=d-lin(texture2D(tDepth,uv+o).r);occ+=smoothstep(.03,.35,df)*(1.-smoothstep(.6,2.2,df));}
       return 1.-occ/10.*.7;}
+    uniform float uFoto;
     void main(){vec2 uv=vUv;float d=lin(texture2D(tDepth,uv).r);vec3 c=uAA>0.?aa(uv):tex(uv);
       if(uDof>0.){float coc=clamp(abs(d-uFocus)/max(uFocus,1.)*uDof,0.,1.);if(coc>.02){vec3 b=vec3(0.);float j=h(uv*uRes)*6.283;for(int i=0;i<12;i++){float a=float(i)*2.39996+j,k=sqrt((float(i)+.5)/12.);b+=tex(uv+vec2(cos(a),sin(a))*k*coc*vec2(9./uRes.x,9./uRes.y));}c=mix(c,b/12.,smoothstep(.0,.35,coc));}}
       if(uAO>0.)c*=ao(uv,d);
@@ -159,14 +168,16 @@ const POST=(()=>{const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(
         float x=lb*uPost,qq=(floor(x)+smoothstep(.3,.7,fract(x)))/uPost;c*=mix(1.,(qq+.04)/(lb+.04),.42);}   // gradini morbidi, misurati su una media: niente puntini sulla grana dei muri
       c+=texture2D(tBloom,uv).rgb*uBloom*.4;
       c=mix(c,c*c*(3.-2.*c),.22);
-      float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,uSat);
-      vec3 sep=vec3(l*1.08+.035,l*.94+.022,l*.74+.01);c=mix(c,sep,uSepia)*uTint;
-      c=uLift*vec3(1.,.82,.62)+c*(1.-uLift);
-      vec2 q=(uv-.5)*vec2(uRes.x/uRes.y,1.);c*=mix(1.-uVig,1.,smoothstep(.98,.28,length(q)));
-      // niente grana: lo schermo resta pulito, senza puntini
+      /* effetto fotografia d'epoca: uFoto lo regola dalle opzioni (0 = colori puri, 1 = com'è sempre stato) */
+      float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,mix(1.,uSat,uFoto));
+      vec3 sep=vec3(l*1.08+.035,l*.94+.022,l*.74+.01);c=mix(c,mix(c,sep,uSepia)*uTint,uFoto);
+      c=uLift*uFoto*vec3(1.,.82,.62)+c*(1.-uLift*uFoto);
+      vec2 q=(uv-.5)*vec2(uRes.x/uRes.y,1.);c*=mix(1.-uVig*uFoto,1.,smoothstep(.98,.28,length(q)));
+      /* grana: spenta di base (scelta del gruppo), si accende solo dalle opzioni */
+      if(uGrain>0.)c+=(h(uv*uRes+fract(uTime*7.))-.5)*uGrain*.09;
       gl_FragColor=vec4(clamp(c,0.,1.),1.);}`,
     {tDiffuse:{value:null},tDepth:{value:null},tBloom:{value:null},uRes:{value:new THREE.Vector2()},uTime:{value:0},uNear:{value:camera.near},uFar:{value:camera.far},uAO:{value:1},uBloom:{value:1},uAA:{value:1},
-     uDof:{value:0},uFocus:{value:8},uSepia:{value:.3},uSat:{value:.9},uGrain:{value:0},uVig:{value:.42},uLift:{value:.06},uTint:{value:new THREE.Color(1,1,1)},uInk:{value:1},uPost:{value:6}});
+     uDof:{value:0},uFocus:{value:8},uSepia:{value:.3},uSat:{value:.9},uGrain:{value:0},uVig:{value:.42},uLift:{value:.06},uTint:{value:new THREE.Color(1,1,1)},uInk:{value:1},uPost:{value:6},uFoto:{value:1}});
   const qs=new THREE.Scene(),qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),fin);quad.frustumCulled=false;qs.add(quad);
   let main=null,ra=null,rb=null;
   const pass=(m,src,dst)=>{quad.material=m;if(m.uniforms.tDiffuse)m.uniforms.tDiffuse.value=src;renderer.setRenderTarget(dst);renderer.render(qs,qc);};
@@ -177,6 +188,14 @@ const POST=(()=>{const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(
       if(q.bloom){pass(bright,main.texture,ra);const {bw,bh}=blur.userData;for(let i=0;i<2;i++){blur.uniforms.uDir.value.set((1+i)/bw,0);pass(blur,ra.texture,rb);blur.uniforms.uDir.value.set(0,(1+i)/bh);pass(blur,rb.texture,ra);}}
       const u=fin.uniforms;u.tDepth.value=main.depthTexture;u.tBloom.value=ra.texture;u.uTime.value=t;u.uAO.value=q.ao?1:0;u.uBloom.value=q.bloom?1:0;u.uAA.value=q.aa?1:0;
       pass(fin,main.texture,null);}};})();
+/* ===== gli oggetti troppo piccoli per vedersi (meno di un pixel di raggio sullo schermo) non si disegnano, né le loro ombre.
+   Non cambia niente a occhio e toglie centinaia di draw call. Si usa il layer 1, che la camera non guarda. */
+let PICC=[],piccT=0,piccN=-1;const _cpv=new THREE.Vector3();
+function cullPiccoli(){const soglia=QUAL[QK].cull||0;piccT++;
+  if(piccN!==world.children.length||piccT%120===1){PICC=[];world.traverse(o=>{if(o.isMesh&&!o.userData.merged&&!o.isInstancedMesh&&o.geometry&&o.geometry.attributes.position){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();PICC.push(o);}});piccN=world.children.length;}
+  if(piccT%4)return;const c=camera.position;const px=renderer.domElement.height/2/Math.tan(camera.fov*Math.PI/360),sog=soglia/px;
+  for(const o of PICC){const g=o.geometry;if(!g.boundingSphere)continue;const r=g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis();if(r>3){o.layers.mask=1;continue;}
+    _cpv.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);o.layers.mask=(soglia<=0||r>sog*_cpv.distanceTo(c))?1:2;}}
 function applyQuality(){const q=QUAL[QK];renderer.shadowMap.type=q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;SUN.shadow.mapSize.set(q.shadow,q.shadow);if(SUN.shadow.map){SUN.shadow.map.dispose();SUN.shadow.map=null;}
   scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);}});resize();}
 function resize(){const W=innerWidth,H=innerHeight,s=QUAL[QK].scale*DYN;renderer.setPixelRatio(1);const w=Math.max(2,Math.round(W*s)),h=Math.max(2,Math.round(H*s));renderer.setSize(w,h,false);POST.size(w,h);camera.aspect=W/H;camera.updateProjectionMatrix();}
