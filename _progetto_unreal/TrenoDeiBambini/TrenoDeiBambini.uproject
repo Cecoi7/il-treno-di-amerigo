@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "",
+	"Category": "",
+	"Description": "Il treno dei bambini: gioco 3D open world ispirato al romanzo di Viola Ardone",
+	"Modules": [
+		{
+			"Name": "TrenoDeiBambini",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [ "Engine", "EnhancedInput", "UMG" ]
+		}
+	],
+	"Plugins": [
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true },
+		{ "Name": "ModelingToolsEditorMode", "Enabled": false },
+		{ "Name": "Bridge", "Enabled": false },
+		{ "Name": "Fab", "Enabled": false }
+	],
+	"TargetPlatforms": [ "Windows" ]
+}

@@ -1,0 +1,14 @@
+# Backup d'emergenza della versione vecchia
+_backup_versione_vecchia/
+
+# Dipendenze e build
+node_modules/
+dist/
+src-tauri/target/
+*.log
+
+# Copie di sicurezza e build
+_modifiche_grafica_2026-11-23/
+consegna/*.exe
+__pycache__/
+

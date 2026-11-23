@@ -1,0 +1,2 @@
+﻿23 novembre 2026
+Il rifacimento in TypeScript + Three.js (M1: Napoli, Amerigo in terza persona), messo da parte su richiesta: si torna a migliorare la versione vecchia.

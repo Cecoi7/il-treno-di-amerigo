@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il treno dei bambini</title>
+  <link rel="stylesheet" href="/src/ui/stile.css">
+</head>
+<body>
+  <!-- il mondo 3D viene disegnato qui -->
+  <canvas id="gioco"></canvas>
+
+  <!-- schermata di caricamento: sparisce appena la prima zona è pronta -->
+  <div id="caricamento"><p>Napoli, 1946</p><div class="barra"><i></i></div></div>
+
+  <!-- menu principale e pausa (stessa finestra, cambia solo il titolo del pulsante) -->
+  <div id="menu" class="pannello" hidden>
+    <h1>Il treno dei bambini</h1>
+    <p class="sotto">Napoli, autunno 1946</p>
+    <button id="mGioca" type="button">Gioca</button>
+    <button id="mImpostazioni" type="button">Impostazioni</button>
+    <p class="nota">Ispirato al romanzo di Viola Ardone · progetto scolastico</p>
+  </div>
+
+  <div id="impostazioni" class="pannello" hidden>
+    <h2>Impostazioni</h2>
+    <p class="etichetta">Qualità grafica</p>
+    <div class="scelte" id="sQualita">
+      <button type="button" data-q="bassa">Bassa</button>
+      <button type="button" data-q="media">Media</button>
+      <button type="button" data-q="alta">Alta</button>
+    </div>
+    <label class="riga">Sensibilità del mouse <input id="sMouse" type="range" min="0.3" max="2" step="0.1"></label>
+    <label class="riga"><input id="sInverti" type="checkbox"> Inverti l'asse verticale</label>
+    <label class="riga"><input id="sMisure" type="checkbox"> Mostra FPS e misure (F3)</label>
+    <button id="sChiudi" type="button">Indietro</button>
+  </div>
+
+  <!-- in gioco -->
+  <div id="luogo"></div>
+  <div id="aiuto" hidden>Clicca per guardarti intorno · WASD per camminare · Shift per andare piano · Esc per il menu</div>
+  <pre id="misure" hidden></pre>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "il-treno-dei-bambini",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Il treno dei bambini: gioco 3D open world ispirato al romanzo di Viola Ardone",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "anteprima": "vite preview",
+    "controlla": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

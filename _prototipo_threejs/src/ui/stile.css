@@ -1,0 +1,50 @@
+/* L'interfaccia: carta vecchia e inchiostro, come un quaderno di scuola del 1946.
+   Colori caldi e spenti, nessun effetto vistoso. */
+:root {
+  --carta: #ece2cc;
+  --carta-scura: #d9ccb0;
+  --inchiostro: #34281f;
+  --inchiostro-chiaro: #6b5a48;
+  --rosso: #8e3b2e;
+  --ombra: rgba(20, 14, 8, 0.55);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1712; color: var(--inchiostro);
+  font-family: Georgia, 'Times New Roman', serif; }
+#gioco { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* caricamento */
+#caricamento { position: fixed; inset: 0; display: grid; place-content: center; gap: 18px; background: #1c1712;
+  color: var(--carta); text-align: center; font-size: 22px; letter-spacing: .12em; transition: opacity .8s; z-index: 30; }
+#caricamento.via { opacity: 0; pointer-events: none; }
+#caricamento .barra { width: 220px; height: 3px; background: #3a3128; overflow: hidden; }
+#caricamento .barra i { display: block; height: 100%; width: 40%; background: var(--carta-scura); animation: scorre 1.2s ease-in-out infinite; }
+@keyframes scorre { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* pannelli: menu e impostazioni */
+.pannello { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100% - 32px));
+  background: var(--carta); padding: 34px 40px 28px; box-shadow: 0 18px 60px var(--ombra); z-index: 20;
+  border: 1px solid var(--carta-scura); }
+.pannello h1 { margin: 0 0 4px; font-size: 34px; font-weight: normal; letter-spacing: .02em; }
+.pannello h2 { margin: 0 0 16px; font-weight: normal; }
+.pannello .sotto { margin: 0 0 24px; color: var(--inchiostro-chiaro); font-style: italic; }
+.pannello .nota { margin: 22px 0 0; font-size: 13px; color: var(--inchiostro-chiaro); }
+.pannello button { display: block; width: 100%; margin: 8px 0; padding: 11px 14px; font: inherit; font-size: 18px;
+  color: var(--inchiostro); background: #f6efdf; border: 1px solid var(--carta-scura); cursor: pointer; }
+.pannello button:hover, .pannello button:focus-visible { background: #fffaf0; border-color: var(--inchiostro-chiaro); outline: none; }
+.etichetta { margin: 4px 0 6px; }
+.scelte { display: flex; gap: 8px; margin-bottom: 14px; }
+.scelte button { margin: 0; }
+.scelte button[aria-pressed="true"] { background: var(--inchiostro); color: var(--carta); }
+.riga { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 15px; }
+.riga input[type=range] { flex: 1; accent-color: var(--inchiostro); }
+
+/* in gioco */
+#luogo { position: fixed; left: 32px; top: 26px; color: var(--carta); font-size: 24px; font-style: italic;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6); opacity: 0; pointer-events: none; z-index: 10; }
+#luogo.mostra { animation: luogo 5s ease forwards; }
+@keyframes luogo { 0% { opacity: 0; transform: translateY(6px); } 12% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
+#aiuto { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: rgba(236, 226, 204, .9);
+  padding: 9px 16px; font-size: 15px; z-index: 10; }
+#misure { position: fixed; right: 12px; top: 12px; margin: 0; padding: 8px 10px; background: rgba(20, 16, 12, .72);
+  color: #e8dfc9; font: 12px/1.45 Consolas, monospace; z-index: 10; white-space: pre; }

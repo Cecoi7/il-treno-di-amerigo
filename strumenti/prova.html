@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Prova completa</title>
+<style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:1280px;height:720px}</style>
+<!-- Solo per le prove: apre il gioco e lo fa giocare da solo dall'inizio alla fine (strumenti/autopilota.js). -->
+<iframe id="g" src="/Il-Treno-di-Amerigo/index.html"></iframe>
+<script>
+const f=document.getElementById('g');
+f.onload=()=>{const s=f.contentDocument.createElement('script');s.src='/strumenti/autopilota.js?'+Date.now();f.contentDocument.body.appendChild(s);};
+</script>
