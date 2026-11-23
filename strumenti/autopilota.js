@@ -32,7 +32,8 @@ async function go(){
     if(!$('#card').hidden){log('CARD '+$('#ctitle').textContent);$('#cgo').click();return;}
     if(poemSkip){poemSkip();return;}
     if(!$('#credits').hidden){log('CREDITS');$('#cend').click();return;}
-    if(!$('#menu').hidden&&lastCh==='finale'){log('FINE: tornato al titolo');post('diario.txt',LOG.join('\n'));return;}
+    if(curChapter==='finale')window.__vistoFinale=true;
+    if(!$('#menu').hidden&&window.__vistoFinale){window.__vistoFinale=false;log('FINE: tornato al titolo');post('diario.txt',LOG.join('\n'));return;}
     if(D.open){if(window.SLOW&&cineMode){D.age=(D.age||0)+1;if(D.age<11)return;D.age=0;}if(D.typing){finishType();return;}if(D.choices){pickChoice(0);return;}advance();return;}
     if(!canMove()){idle++;if(idle%240===0)log('attesa (cine='+cineMode+' locked='+locked+' interacting='+interacting+')');return;}
     idle=0;

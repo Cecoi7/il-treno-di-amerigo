@@ -14,7 +14,9 @@ const now=()=>performance.now()/1000;
 function shade(hex,amt){const c=parseInt(hex.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(amt<0?v*(1+amt):v+(255-v)*amt)));return '#'+((1<<24)|(f(c>>16)<<16)|(f(c>>8&255)<<8)|f(c&255)).toString(16).slice(1);}
 const MODE='libro';   // si racconta sempre come nel libro: Amerigo bambino, in prima persona, al presente
 let TOKEN=0;
-const sleep=ms=>{const tk=TOKEN;return new Promise(r=>setTimeout(()=>{if(tk===TOKEN)r();},ms));};
+/* in pausa il racconto si ferma: un'attesa che scade col menu di pausa aperto riparte solo quando si riprende */
+function inPausa(){const p=document.getElementById('pause');return !!p&&!p.hidden&&typeof playing!=='undefined'&&playing;}
+const sleep=ms=>{const tk=TOKEN;return new Promise(r=>{const vai=()=>{if(tk!==TOKEN)return;if(inPausa()){setTimeout(vai,100);return;}r();};setTimeout(vai,ms);});};
 
 /* ================= audio ================= */
 let AC=null,MASTER=null,MUSG=null,muted=false,musicTimer=null,NOISE=null;
@@ -494,7 +496,16 @@ let world=new THREE.Group();scene.add(world);
 let obstacles=[],occluders=[],actors=[],items=[],interacts=[],hooks=[];
 const FX=[];const waiters=[];
 const SHGEO=new THREE.CircleGeometry(.34,10),SHMAT=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.28,depthWrite:false});
-function clearWorld(){scene.remove(world);world.traverse(o=>{if(o.geometry&&o.geometry!==SHGEO)o.geometry.dispose();});world=new THREE.Group();scene.add(world);obstacles=[];occluders=[];actors=[];items=[];interacts=[];hooks=[];FX.length=0;P=null;ramps=[];guideFn=null;TZ=[];TERRAIN='stone';WINQ=[];NOWIN=[];CURBQ=[];ICEQ=[];CITYSTYLE='napoli';MERGEQ=true;stopAmb();}
+/* quando si cambia scena si libera la memoria: geometrie, materiali e texture della scena vecchia.
+   Restano quelli in cache (mc, cm, T), che servono anche alle scene dopo. */
+const TEXP=['map','bumpMap','normalMap','alphaMap','emissiveMap','roughnessMap','aoMap'];
+function liberaScena(root,extra){const keepM=new Set(),keepT=new Set();
+  const tieni=v=>{if(!v)return;if(v.isTexture)keepT.add(v);else if(v.isMaterial){keepM.add(v);for(const k of TEXP)if(v[k])keepT.add(v[k]);}else if(typeof v==='object')for(const k in v)if(v[k]&&(v[k].isTexture||v[k].isMaterial))tieni(v[k]);};
+  for(const k in TEX)tieni(TEX[k]);if(typeof MC!=='undefined')for(const k in MC)tieni(MC[k]);if(typeof CMAT!=='undefined')for(const k in CMAT)tieni(CMAT[k]);
+  const via=m=>{if(!m||keepM.has(m))return;for(const k of TEXP){const x=m[k];if(x&&!keepT.has(x))x.dispose();}m.dispose();};
+  root.traverse(o=>{if(o.geometry&&o.geometry!==SHGEO)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(via);else via(o.material);}if(o.isInstancedMesh&&o.dispose)o.dispose();});
+  for(const f of extra||[])if(f&&f.material)via(f.material);}
+function clearWorld(){scene.remove(world);liberaScena(world,FX.map(f=>f.s||f.sp||f.o||f));world=new THREE.Group();scene.add(world);obstacles=[];occluders=[];actors=[];items=[];interacts=[];hooks=[];FX.length=0;P=null;ramps=[];guideFn=null;TZ=[];TERRAIN='stone';WINQ=[];NOWIN=[];CURBQ=[];ICEQ=[];CITYSTYLE='napoli';MERGEQ=true;stopAmb();}
 // materiali PBR: ruvidezza e metallo (o.rough, o.metal); di base pietra, intonaco e legno opachi
 function mat(map,o){o=o||{};const M=o.basic?THREE.MeshBasicMaterial:THREE.MeshStandardMaterial;const p={};if(map&&map.isTexture)p.map=map;else p.color=new THREE.Color(map||'#888');if(o.alpha){p.transparent=true;p.alphaTest=.5;}if(o.double)p.side=THREE.DoubleSide;if(o.fog===false)p.fog=false;
   if(!o.basic){p.roughness=o.rough!==undefined?o.rough:.9;p.metalness=o.metal||0;p.envMapIntensity=o.env!==undefined?o.env:.25;const bm=o.bump||bumpFor(p.map);if(bm){p.bumpMap=bm;p.bumpScale=o.bumpScale||(p.map&&p.map.image.__bs)||.02;}}return new M(p);}

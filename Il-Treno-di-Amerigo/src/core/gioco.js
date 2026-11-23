@@ -2,7 +2,7 @@
 /* ================= stato di gioco ================= */
 let P=null,yaw=0,camCfg={dist:7,pitch:.6,lock:false,sway:false},camSnap=true,playing=false,interacting=false,locked=0,curChapter=null,onTitle=true,miniOn=false,shake=0;
 const STATS={};
-function resetStats(){Object.assign(STATS,{uovo:0,pezze:0,scarpe:0,rimbalzi:0,colpi:0,calmati:0,mosse:0,galline:0,tabelline:0,violino:0,neve:0,ballo:0,scoperto:0,cappotto:null,lascia:2,lettera:0});}
+function resetStats(){Object.assign(STATS,{uovo:0,pezze:0,scarpe:0,rimbalzi:0,colpi:0,calmati:0,mosse:0,galline:0,tabelline:0,violino:0,neve:0,ballo:0,scoperto:0,cappotto:null,lascia:2,lettera:0,vento:0,slitta:null});}
 resetStats();
 function setPlayer(def,x,z,y,sc){P=actor(def,x,z,{solid:false,watch:false,sc});P.isPlayer=true;yaw=y||0;camSnap=true;}
 function setCam(dist,pitch,lock,sway){camCfg={dist,pitch,lock:!!lock,sway:!!sway};camSnap=true;}
@@ -84,7 +84,7 @@ addEventListener('keydown',e=>{audioInit();
   if(!$('#card').hidden){if(e.code==='Enter'||e.code==='Space'){e.preventDefault();$('#cgo').click();}return;}
   if(D.open){if(D.choices&&!D.typing){const n=parseInt(e.key,10);if(n>=1&&n<=D.choices.length){e.preventDefault();pickChoice(n-1);return;}if(e.code==='ArrowDown'||e.code==='ArrowUp'){e.preventDefault();const bs=[...dch.querySelectorAll('button')];let i=bs.indexOf(document.activeElement);i=(i+(e.code==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[i].focus();return;}if(e.code==='Enter'&&document.activeElement&&document.activeElement.parentNode===dch)return;}
     if(['Space','Enter','KeyE'].includes(e.code)){e.preventDefault();if(D.choices&&!D.typing){const a=document.activeElement;if(a&&a.parentNode===dch)a.click();}else advance();}return;}
-  if(G3&&G3.key&&playing){if(G3.key(e.code,e.repeat?null:true)){e.preventDefault();return;}}   // i giochi 3D prendono i loro tasti
+  if(G3&&G3.key&&playing&&$('#pause').hidden){if(G3.key(e.code,e.repeat?null:true)){e.preventDefault();return;}}   // i giochi 3D prendono i loro tasti
   if(KEYMAP[e.code]){K[KEYMAP[e.code]]=true;if(e.code.startsWith('Arrow'))e.preventDefault();}
   if(G3&&G3.act&&e.code==='Space'&&playing){e.preventDefault();G3.act();return;}
   if(['Space','Enter','KeyE'].includes(e.code)&&playing){e.preventDefault();tryInteract();}
@@ -93,7 +93,7 @@ addEventListener('keydown',e=>{audioInit();
   if(e.code==='KeyV'&&playing&&!e.repeat)toggleFP();
 });
 addEventListener('keyup',e=>{if(KEYMAP[e.code])K[KEYMAP[e.code]]=false;if(G3&&G3.key&&playing)G3.key(e.code,false);});
-addEventListener('blur',()=>{for(const k in K)K[k]=false;});
+addEventListener('blur',()=>{for(const k in K)K[k]=false;if(G3&&G3.key)for(const c of ['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'])G3.key(c,false);});
 let drag=null;
 cvs.addEventListener('pointerdown',e=>{audioInit();drag={x:e.clientX,y:e.clientY,id:e.pointerId};if(G3&&G3.tap&&playing&&isTouch)G3.tap(e.clientX/innerWidth,e.clientY/innerHeight);});
 // prima persona come nei giochi veri: un clic sullo schermo e il mouse muove lo sguardo (ESC lo libera); dialoghi, schede e menu lo liberano da soli
@@ -230,15 +230,18 @@ function mergeStatic(){buildCamBoxes();const buckets=new Map(),gone=[];
     const me=new THREE.Mesh(mg,b.m);me.castShadow=b.cast;me.receiveShadow=true;me.userData.noMerge=true;me.userData.sh=1;me.userData.merged=true;world.add(me);}
   for(const o of gone){world.remove(o);if(o.isMesh&&!occluders.includes(o))o.geometry.dispose();}}
 let last=performance.now();
-function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;lockTick();if(WINQ.length)winFlush();if(CURBQ.length)curbFlush();if(ICEQ.length)iceFlush();if(MERGEQ&&!onTitle){MERGEQ=false;mergeStatic();}
+/* il ciclo non si deve mai fermare: un errore in un fotogramma si scrive nella console e si va avanti */
+let loopErr=0;
+function loop(t){requestAnimationFrame(loop);try{loopBody(t);}catch(e){if(loopErr++<5)console.warn('Errore in un fotogramma (il gioco continua):',e);}}
+function loopBody(t){const raw=t-last,dt=Math.min(.05,raw/1000);last=t;lockTick();const fermo=inPausa();if(fermo&&CT)CT.t0+=raw;if(WINQ.length)winFlush();if(CURBQ.length)curbFlush();if(ICEQ.length)iceFlush();if(MERGEQ&&!onTitle){MERGEQ=false;mergeStatic();}
   if(onTitle)titleUpdate(dt);
-  else{updatePlayer(dt);updateActors(dt);updateItems(dt);for(const h of hooks)h(dt);updatePrompt();
+  else{if(!fermo){updatePlayer(dt);updateActors(dt);updateItems(dt);for(const h of hooks)h(dt);}updatePrompt();
     if(cineMode){if(CT){const k=Math.min(1,(t-CT.t0)/CT.dur);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;camera.position.lerpVectors(CT.p0,CT.p1,e);lookT.lerpVectors(CT.l0,CT.l1,e);if(k>=1){const r=CT.res,tk=CT.tk;CT=null;if(tk===TOKEN)r();}}cineGuard();camera.lookAt(lookT);
       // camera a mano nelle scene di racconto: un respiro appena percettibile, come un operatore vero
       const ts=t/1000;camera.rotateX(Math.sin(ts*.71)*.0035);camera.rotateY(Math.sin(ts*.53+1)*.0045);camera.rotateZ(Math.sin(ts*.37+2)*.003);}
     else updateCamera(dt);}
-  updateFX(dt);
-  for(let i=waiters.length-1;i>=0;i--){const w=waiters[i];if(w.tk!==TOKEN){waiters.splice(i,1);continue;}if(w.c()){waiters.splice(i,1);w.r();}}
+  if(!fermo)updateFX(dt);
+  if(!fermo)for(let i=waiters.length-1;i>=0;i--){const w=waiters[i];if(w.tk!==TOKEN){waiters.splice(i,1);continue;}if(w.c()){waiters.splice(i,1);w.r();}}
   stepEnv();WIND.value=t/1000;updateGuide(dt);updateListener();
   // le ombre si ridisegnano un fotogramma sì e uno no (su Alto sempre): a occhio non si nota, e si risparmia quasi metà del lavoro della scena
   {const c=P&&!onTitle?P.g.position:camera.position;++shTick;renderer.shadowMap.needsUpdate=(shTick&1)===0;if(renderer.shadowMap.needsUpdate){_sp.set(c.x,0,c.z);placeSun(_sp.clone());}if((shTick&31)===1)shadowize();}
@@ -248,8 +251,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;lockTick();if(WINQ.
   {const u=POST.fin.uniforms,want=0;u.uDof.value+=(want-u.uDof.value)*Math.min(1,dt*3);u.uFocus.value=camera.position.distanceTo(lookT);}
   if(shake>.002){shk.set((Math.random()-.5)*shake,(Math.random()-.5)*shake,(Math.random()-.5)*shake);camera.position.add(shk);POST.render(t/1000);camera.position.sub(shk);shake*=Math.pow(.015,dt);}
   else POST.render(t/1000);
-  fpsTick(t);
-  requestAnimationFrame(loop);}
+  fpsTick(t);}
 // contatore FPS (si accende dalle impostazioni)
 let fpsOn=false,fpsN=0,fpsT=0;try{fpsOn=localStorage.getItem('treno-fps')==='1';}catch(e){}
 // risoluzione dinamica: se gli FPS calano, il gioco abbassa un po' la risoluzione interna (e la rialza quando c'è margine)
@@ -258,7 +260,7 @@ function fpsTick(t){fpsN++;if(t-fpsT>=500){const f=fpsN*1000/(t-fpsT);
     if(t-fpsT<1500&&!onTitle){if(f<48){dynHigh=0;if(++dynLow>=2&&DYN>.62){DYN=Math.max(.62,DYN-.08);dynLow=0;resize();}}
       else if(f>53){dynLow=0;if(++dynHigh>=5&&DYN<1){DYN=Math.min(1,DYN+.05);dynHigh=0;resize();}}else{dynLow=0;dynHigh=0;}}
     // se anche con la risoluzione al minimo resta lento, si passa da solo alla grafica leggera (una volta)
-    if(t-fpsT<1500&&!onTitle&&DYN<=.63&&f<34&&QK==='alto'){if(++autoLow>=6){autoLow=0;QK='medio';try{localStorage.setItem('treno-qual2','medio');}catch(e){}applyQuality();resize();toast('Grafica alleggerita automaticamente per andare più fluido');}}else if(f>=34)autoLow=0;
+    if(t-fpsT<1500&&!onTitle&&DYN<=.63&&f<34&&QK==='alto'){if(++autoLow>=6){autoLow=0;QK='medio';/* solo per questa volta: la scelta salvata del giocatore non si tocca */applyQuality();resize();toast('Grafica alleggerita automaticamente per andare più fluido');}}else if(f>=34)autoLow=0;
     if(fpsOn){const el=$('#fps');el.hidden=false;el.textContent=Math.round(f)+' FPS · '+QK+(DYN<1?' · '+Math.round(DYN*100)+'%':'');}fpsN=0;fpsT=t;}}
 
 /* ================= oggetti animati ================= */
