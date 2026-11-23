@@ -8,7 +8,7 @@ const MUSVOL=.36;let MUSB=null,MUSN=null;
 music=function(name){if(name&&name===MUSN&&MUSB&&!MUSB.dead){MUSB.vol=MUSVOL;return;}
   if(MUSB){MUSB.dead=true;MUSB=null;}MUSN=name||null;MUSOPEN=0;const f=MUSF[name];if(!f)return;
   const a=new Audio('assets/audio/musica/'+f+'.ogg');a.loop=true;a.preload='auto';a.volume=0;
-  MUSB={el:a,vol:MUSVOL,cur:0,dead:false,k:.07};SBED.push(MUSB);if(AC)a.play().catch(()=>{});};
+  MUSB={el:a,vol:MUSVOL,cur:0,dead:false,k:.07,mus:true};SBED.push(MUSB);if(AC)a.play().catch(()=>{});};
 stopMusic=function(){if(MUSB){MUSB.dead=true;MUSB=null;}MUSN=null;};
 musicFade=function(sec){if(!MUSB){return sleep(sec*1000);}const b=MUSB,v0=b.vol,t0=performance.now();
   return new Promise(res=>{const it=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/(sec*1000));b.vol=v0*(1-k);if(k>=1){clearInterval(it);if(MUSB===b)stopMusic();res();}},100);});};

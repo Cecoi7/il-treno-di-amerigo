@@ -38,6 +38,7 @@ var TRENO_SCRIPT = [
   'src/minigames/mazurka/mazurka.js',
   'src/story/regia.js',
   'src/core/storia.js',
+  'src/ui/opzioni.js',
   'src/core/avvio.js'
 ];
 for (var i = 0; i < TRENO_SCRIPT.length; i++) document.write('<script src="' + TRENO_SCRIPT[i] + '"><\/script>');

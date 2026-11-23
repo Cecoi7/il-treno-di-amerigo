@@ -8,10 +8,11 @@ const SND_PATH='assets/audio/suoni/',SBED=[];
 function sndEl(name,loop){const a=new Audio(SND_PATH+name+'.ogg');a.loop=!!loop;a.preload='auto';return a;}
 // un letto sonoro: vol = volume pieno; pos = [x,z] se viene da un punto preciso, ref = entro quanti metri si sente pieno
 function bedPlay(name,vol,pos,ref){const a=sndEl(name,true),b={el:a,vol,pos,ref:ref||6,cur:0,dead:false};a.volume=0;SBED.push(b);if(AC)a.play().catch(()=>{});AMBS.push(()=>{b.dead=true;});return b;}
-function sndOnce(name,vol){if(muted||!AC)return;const a=sndEl(name,false);a.volume=Math.min(1,vol);a.play().catch(()=>{});}
+function sndOnce(name,vol){if(muted||!AC)return;const a=sndEl(name,false);a.volume=Math.min(1,vol*volDi('effetti'));a.play().catch(()=>{});}
 // ogni decimo di secondo: volume secondo la distanza, dissolvenze morbide, muto, e si riprova a far partire quello che il browser aveva bloccato prima del primo clic
 setInterval(()=>{const lx=P?P.x:camera.position.x,lz=P?P.z:camera.position.z;
   for(let i=SBED.length-1;i>=0;i--){const b=SBED[i];let tv=b.dead?0:b.vol;if(b.pos){const d=Math.hypot(b.pos[0]-lx,b.pos[1]-lz);tv*=Math.pow(Math.min(1,b.ref/Math.max(b.ref,d)),1.5);}
+    tv*=volDi(b.mus?'musica':'ambiente');   /* volumi separati dalle opzioni */
     if(muted||!AC)tv=0;b.cur+=(tv-b.cur)*(b.k||.22);b.el.volume=Math.max(0,Math.min(1,b.cur));
     if(b.dead&&b.cur<.01){b.el.pause();b.el.removeAttribute('src');b.el.load();SBED.splice(i,1);}else if(!b.dead&&AC&&b.el.paused)b.el.play().catch(()=>{});}},100);
 // i rumori di fondo dei luoghi: registrazioni vere al posto del fruscio sintetico (la sirena della guerra resta quella di prima)

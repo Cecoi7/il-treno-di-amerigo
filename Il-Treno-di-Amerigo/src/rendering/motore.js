@@ -198,7 +198,7 @@ function cullPiccoli(){const soglia=QUAL[QK].cull||0;piccT++;
     _cpv.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);o.layers.mask=(soglia<=0||r>sog*_cpv.distanceTo(c))?1:2;}}
 function applyQuality(){const q=QUAL[QK];renderer.shadowMap.type=q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;SUN.shadow.mapSize.set(q.shadow,q.shadow);if(SUN.shadow.map){SUN.shadow.map.dispose();SUN.shadow.map=null;}
   scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);}});resize();}
-function resize(){const W=innerWidth,H=innerHeight,s=QUAL[QK].scale*DYN;renderer.setPixelRatio(1);const w=Math.max(2,Math.round(W*s)),h=Math.max(2,Math.round(H*s));renderer.setSize(w,h,false);POST.size(w,h);camera.aspect=W/H;camera.updateProjectionMatrix();}
+function resize(){const W=innerWidth,H=innerHeight,s=(typeof OPZ!=='undefined'&&OPZ.scala!=='auto')?+OPZ.scala:QUAL[QK].scale*DYN;renderer.setPixelRatio(1);const w=Math.max(2,Math.round(W*s)),h=Math.max(2,Math.round(H*s));renderer.setSize(w,h,false);POST.size(w,h);camera.aspect=W/H;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);applyQuality();
 
 // cielo in GLSL: sfumatura, alone del sole, nuvole che camminano (rumore frattale) e stelle che tremano di notte

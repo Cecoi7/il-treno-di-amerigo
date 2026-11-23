@@ -334,3 +334,11 @@ button{box-shadow:2px 2px 0 rgba(0,0,0,.45);letter-spacing:.06em;transition:filt
 #g3count{position:fixed;inset:0;z-index:31;display:flex;align-items:center;justify-content:center;pointer-events:none;font:700 min(26vw,170px) Georgia,serif;color:#fff3d8;text-shadow:0 6px 30px rgba(0,0,0,.55)}
 #g3count.on{animation:g3c .65s ease-out}
 @keyframes g3c{0%{transform:scale(1.8);opacity:0}25%{opacity:1}100%{transform:scale(.85);opacity:.15}}
+/* opzioni (src/ui/opzioni.js) */
+#opzioni h3{margin:14px 0 4px;font-size:.95em;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+#opzioni .orow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0;font-size:.88em}
+#opzioni .orow span{flex:0 0 46%}
+#opzioni .orow input[type=range]{flex:1;min-width:0}
+#opzioni .orow b{flex:0 0 3.2em;text-align:right;font-weight:normal}
+#opzioni .orow select{flex:1;min-width:0}
+#opzioni .otasto{min-width:9em;padding:4px 10px;margin:0}

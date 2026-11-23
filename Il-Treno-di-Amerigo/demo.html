@@ -85,12 +85,13 @@
 </div>
 
 <div id="settings" hidden>
-  <div class="panel" style="max-width:420px;width:100%">
+  <div class="panel" style="max-width:480px;width:100%;max-height:92vh;overflow:auto">
     <h2>Impostazioni</h2>
-    <p class="small">Qualità grafica. Alta è quella preimpostata, con l'immagine a piena risoluzione; Media alleggerisce un poco i computer meno potenti.</p>
+    <p class="small">Qualità grafica. Alta è quella preimpostata; Media e Bassa alleggeriscono i computer meno potenti, Ultra è per le schede video più forti.</p>
     <div class="qrow"><button type="button" data-q="basso">Bassa</button><button type="button" data-q="medio">Media</button><button type="button" data-q="alto">Alta</button><button type="button" data-q="ultra">Ultra</button></div>
     <p class="small"><label><input type="checkbox" id="sGuide"> Luce guida verso l'obiettivo</label></p>
     <p class="small"><label><input type="checkbox" id="sFps"> Mostra i fotogrammi al secondo</label></p>
+    <div id="opzioni"></div>
     <button id="sClose" type="button">Chiudi</button>
   </div>
 </div>

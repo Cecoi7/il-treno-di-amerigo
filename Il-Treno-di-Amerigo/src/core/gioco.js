@@ -79,18 +79,18 @@ async function fade(on){fading=true;$('#fade').classList.toggle('on',on);await s
 const K={};let joy={x:0,y:0};
 const KEYMAP={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',KeyZ:'rotL',KeyX:'rotR'};
 addEventListener('keydown',e=>{audioInit();
-  if(curChapter==='finale'&&playing){if(e.code==='KeyM')toggleMute();else if(poemSkip&&['Space','Enter','Escape'].includes(e.code)){e.preventDefault();poemSkip();}return;}
+  if(curChapter==='finale'&&playing){if(e.code===OPZ.tasti.muto)toggleMute();else if(poemSkip&&['Space','Enter','Escape'].includes(e.code)){e.preventDefault();poemSkip();}return;}
   if(miniOn){if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Enter'].includes(e.code))e.preventDefault();if(!e.repeat&&MG&&MG.key)MG.key(e.code);return;}
   if(!$('#card').hidden){if(e.code==='Enter'||e.code==='Space'){e.preventDefault();$('#cgo').click();}return;}
   if(D.open){if(D.choices&&!D.typing){const n=parseInt(e.key,10);if(n>=1&&n<=D.choices.length){e.preventDefault();pickChoice(n-1);return;}if(e.code==='ArrowDown'||e.code==='ArrowUp'){e.preventDefault();const bs=[...dch.querySelectorAll('button')];let i=bs.indexOf(document.activeElement);i=(i+(e.code==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[i].focus();return;}if(e.code==='Enter'&&document.activeElement&&document.activeElement.parentNode===dch)return;}
-    if(['Space','Enter','KeyE'].includes(e.code)){e.preventDefault();if(D.choices&&!D.typing){const a=document.activeElement;if(a&&a.parentNode===dch)a.click();}else advance();}return;}
+    if(isInter(e.code)){e.preventDefault();if(D.choices&&!D.typing){const a=document.activeElement;if(a&&a.parentNode===dch)a.click();}else advance();}return;}
   if(G3&&G3.key&&playing&&$('#pause').hidden){if(G3.key(e.code,e.repeat?null:true)){e.preventDefault();return;}}   // i giochi 3D prendono i loro tasti
   if(KEYMAP[e.code]){K[KEYMAP[e.code]]=true;if(e.code.startsWith('Arrow'))e.preventDefault();}
   if(G3&&G3.act&&e.code==='Space'&&playing){e.preventDefault();G3.act();return;}
-  if(['Space','Enter','KeyE'].includes(e.code)&&playing){e.preventDefault();tryInteract();}
+  if(isInter(e.code)&&playing){e.preventDefault();tryInteract();}
   if(e.code==='Escape'&&playing)togglePause();
-  if(e.code==='KeyM')toggleMute();
-  if(e.code==='KeyV'&&playing&&!e.repeat)toggleFP();
+  if(e.code===OPZ.tasti.muto)toggleMute();
+  if(e.code===OPZ.tasti.vista&&playing&&!e.repeat)toggleFP();
 });
 addEventListener('keyup',e=>{if(KEYMAP[e.code])K[KEYMAP[e.code]]=false;if(G3&&G3.key&&playing)G3.key(e.code,false);});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;if(G3&&G3.key)for(const c of ['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'])G3.key(c,false);});
@@ -99,10 +99,10 @@ cvs.addEventListener('pointerdown',e=>{audioInit();drag={x:e.clientX,y:e.clientY
 // prima persona come nei giochi veri: un clic sullo schermo e il mouse muove lo sguardo (ESC lo libera); dialoghi, schede e menu lo liberano da soli
 const canLock=()=>!isTouch&&fp&&playing&&!cineMode&&!D.open&&$('#card').hidden&&!miniOn&&$('#pause').hidden&&$('#menu').hidden&&$('#settings').hidden;
 cvs.addEventListener('click',()=>{if(canLock()&&document.pointerLockElement!==cvs&&cvs.requestPointerLock){try{const p=cvs.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}});
-addEventListener('mousemove',e=>{if(document.pointerLockElement===cvs&&!cineMode){yaw-=e.movementX*.0024;fpPitch=clamp(fpPitch-e.movementY*.002,-.9,.75);}});
+addEventListener('mousemove',e=>{if(document.pointerLockElement===cvs&&!cineMode){const s=OPZ.sens/100;yaw-=e.movementX*.0024*s;fpPitch=clamp(fpPitch-e.movementY*.002*s*(OPZ.invY?-1:1),-.9,.75);}});
 let lockHint=false;
 function lockTick(){if(document.pointerLockElement===cvs){if(!canLock())document.exitPointerLock();}else if(!lockHint&&canLock()&&!G3){lockHint=true;toast('Clicca sullo schermo: il mouse muove lo sguardo (ESC per liberarlo)');}}
-addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id&&(!camCfg.lock||fp)&&!cineMode){yaw-=(e.clientX-drag.x)*.008;drag.x=e.clientX;if(fp)fpPitch=clamp(fpPitch-(e.clientY-drag.y)*.006,-.9,.75);drag.y=e.clientY;}});
+addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id&&(!camCfg.lock||fp)&&!cineMode){const s=OPZ.sens/100;yaw-=(e.clientX-drag.x)*.008*s;drag.x=e.clientX;if(fp)fpPitch=clamp(fpPitch-(e.clientY-drag.y)*.006*s*(OPZ.invY?-1:1),-.9,.75);drag.y=e.clientY;}});
 addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)drag=null;});
 const joyEl=$('#joy'),knob=$('#knob');let joyId=null;
 joyEl.addEventListener('pointerdown',e=>{audioInit();joyId=e.pointerId;joyEl.setPointerCapture(e.pointerId);moveJoy(e);});
@@ -249,7 +249,7 @@ let loopErr=0;
 /* limite dei fotogrammi al secondo dalle opzioni (0 = segue lo schermo) */
 let FPSMAX=0,lastDraw=0;
 function loop(t){requestAnimationFrame(loop);if(FPSMAX&&t-lastDraw<1000/FPSMAX-2)return;lastDraw=t;try{loopBody(t);}catch(e){if(loopErr++<5)console.warn('Errore in un fotogramma (il gioco continua):',e);}}
-function loopBody(t){const raw=t-last,dt=Math.min(.05,raw/1000);last=t;lockTick();const fermo=inPausa();if(fermo&&CT)CT.t0+=raw;if(WINQ.length)winFlush();if(CURBQ.length)curbFlush();if(ICEQ.length)iceFlush();if(MERGEQ&&!onTitle){MERGEQ=false;mergeStatic();}
+function loopBody(t){const raw=t-last,dt=Math.min(.05,raw/1000);last=t;lockTick();pollPad(dt);const fermo=inPausa();if(fermo&&CT)CT.t0+=raw;if(WINQ.length)winFlush();if(CURBQ.length)curbFlush();if(ICEQ.length)iceFlush();if(MERGEQ&&!onTitle){MERGEQ=false;mergeStatic();}
   if(onTitle)titleUpdate(dt);
   else{if(!fermo){updatePlayer(dt);updateActors(dt);updateItems(dt);for(const h of hooks)h(dt);}updatePrompt();
     if(cineMode){if(CT){const k=Math.min(1,(t-CT.t0)/CT.dur);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;camera.position.lerpVectors(CT.p0,CT.p1,e);lookT.lerpVectors(CT.l0,CT.l1,e);if(k>=1){const r=CT.res,tk=CT.tk;CT=null;if(tk===TOKEN)r();}}cineGuard();camera.lookAt(lookT);
@@ -279,7 +279,7 @@ let fpsOn=false,fpsN=0,fpsT=0;try{fpsOn=localStorage.getItem('treno-fps')==='1';
 // risoluzione dinamica: se gli FPS calano, il gioco abbassa un po' la risoluzione interna (e la rialza quando c'è margine)
 let dynLow=0,dynHigh=0,autoLow=0;
 function fpsTick(t){fpsN++;if(t-fpsT>=500){const f=fpsN*1000/(t-fpsT);
-    if(t-fpsT<1500&&!onTitle){if(f<48){dynHigh=0;if(++dynLow>=2&&DYN>.62){DYN=Math.max(.62,DYN-.08);dynLow=0;resize();}}
+    if(t-fpsT<1500&&!onTitle&&OPZ.scala==='auto'){if(f<48){dynHigh=0;if(++dynLow>=2&&DYN>.62){DYN=Math.max(.62,DYN-.08);dynLow=0;resize();}}
       else if(f>53){dynLow=0;if(++dynHigh>=5&&DYN<1){DYN=Math.min(1,DYN+.05);dynHigh=0;resize();}}else{dynLow=0;dynHigh=0;}}
     // se anche con la risoluzione al minimo resta lento, si passa da solo alla grafica leggera (una volta)
     if(t-fpsT<1500&&!onTitle&&DYN<=.63&&f<34&&(QK==='alto'||QK==='ultra')){if(++autoLow>=6){autoLow=0;QK=QK==='ultra'?'alto':'medio';/* solo per questa volta: la scelta salvata del giocatore non si tocca */applyQuality();resize();toast('Grafica alleggerita automaticamente per andare più fluido');}}else if(f>=34)autoLow=0;

@@ -34,7 +34,7 @@ function resetRun(){dq=Promise.resolve();fading=false;clearInterval(D.timer);D.t
   for(const k in K)K[k]=false;}
 function toTitle(){hideSplash();TOKEN++;resetRun();playing=false;hudFn=null;$('#hud').hidden=true;$('#topbtns').hidden=true;$('#prompt').hidden=true;$('#touch').hidden=true;buildTitle();$('#menu').hidden=false;showPanel('mMain');refreshCont();$('#fade').classList.remove('on');}
 function togglePause(){const p=$('#pause');p.hidden=!p.hidden;$('#pSave').hidden=DEMO;if(!p.hidden&&!isTouch)$('#pResume').focus();}
-function toggleMute(){muted=!muted;$('#bMusic').textContent='Audio: '+(muted?'no':'sì');if(MASTER)MASTER.gain.value=muted?0:.6;}
+function toggleMute(){muted=!muted;$('#bMusic').textContent='Audio: '+(muted?'no':'sì');applicaAudio();}
 $('#bMusic').onclick=toggleMute;$('#bView').onclick=e=>{toggleFP();e.currentTarget.blur();};$('#bMenu').onclick=togglePause;
 $('#pSave').onclick=salvaManuale;
 /* ricomincia il capitolo in corso, con le statistiche di quando era iniziato */
@@ -42,7 +42,7 @@ $('#pResume').onclick=togglePause;$('#pRestart').onclick=()=>{const c=curChapter
 $('#pTitle').onclick=toTitle;
 // impostazioni grafiche, dal titolo o dalla pausa
 function setQual(k){QK=k;DYN=1;try{localStorage.setItem('treno-qual2',k);}catch(e){}document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===k)));applyQuality();}
-function openSettings(){$('#settings').hidden=false;$('#sFps').checked=fpsOn;$('#sGuide').checked=guideOn;setQual(QK);$('#sClose').focus();}
+function openSettings(){$('#settings').hidden=false;disegnaOpzioni();$('#sFps').checked=fpsOn;$('#sGuide').checked=guideOn;setQual(QK);$('#sClose').focus();}
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>setQual(b.dataset.q));
 $('#sFps').onchange=e=>{fpsOn=e.target.checked;$('#fps').hidden=!fpsOn;try{localStorage.setItem('treno-fps',fpsOn?'1':'0');}catch(x){}};
 $('#sGuide').onchange=e=>{guideOn=e.target.checked;try{localStorage.setItem('treno-guide',guideOn?'1':'0');}catch(x){}};
