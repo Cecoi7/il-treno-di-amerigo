@@ -54,10 +54,10 @@ module.exports = [
     S.salvaPartita(m, 'manuale', ORD, { capitolo: 'modena', quando: 200 });
     assert.strictEqual(S.ultimaPartita(m, ORD).capitolo, 'modena');
   }],
-  ['si legge ancora il salvataggio della versione di prima (solo il capitolo)', () => {
+  ['il salvataggio della versione di prima (solo il capitolo) non si usa e si cancella', () => {
     const m = memoria(); m.setItem('treno-save', 'natale');
-    const p = S.leggiPartita(m, 'auto', ORD);
-    assert.strictEqual(p.capitolo, 'natale'); assert.strictEqual(p.stats, null);
+    assert.strictEqual(S.leggiPartita(m, 'auto', ORD), null);
+    assert.strictEqual(m.getItem('treno-save'), null);
   }],
   ['un salvataggio rovinato o sconosciuto non blocca niente', () => {
     const m = memoria();

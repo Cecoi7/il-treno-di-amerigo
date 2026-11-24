@@ -12,7 +12,8 @@
    Salvataggi in localStorage (si riprende dall'inizio del capitolo, con le statistiche di allora):
    - 'treno-save'          automatico, all'inizio di ogni capitolo;
    - 'treno-save-manuale'  dal menu di pausa.
-   Formato: {v:2, capitolo, stats, fatti, quando}. Il formato vecchio (solo l'id del capitolo) si legge ancora. */
+   Formato: {v:2, capitolo, stats, fatti, quando}. I salvataggi delle versioni di prima (solo l'id del capitolo)
+   si cancellano: erano rimasti dalle prove, e facevano trovare «Continua» a chi non aveva ancora giocato. */
 const SALVA_CHIAVI={auto:'treno-save',manuale:'treno-save-manuale'};
 
 function nuovaStoria(ordine){return {ordine:ordine.slice(),capitolo:null,fatti:[]};}
@@ -36,7 +37,7 @@ function leggiPartita(store,tipo,ordine){
   if(!s)return null;
   let d=null;
   if(s.charAt(0)==='{'){try{d=JSON.parse(s);}catch(e){return null;}}
-  else d={v:1,capitolo:s,stats:null,fatti:[],quando:0};   // salvataggio della versione di prima
+  else{try{store.removeItem(SALVA_CHIAVI[tipo]);}catch(e){}return null;}   /* salvataggio della versione di prima: via */
   if(!d||ordine.indexOf(d.capitolo)<0)return null;
   if(d.stats!==null&&typeof d.stats!=='object')d.stats=null;
   if(!Array.isArray(d.fatti))d.fatti=[];

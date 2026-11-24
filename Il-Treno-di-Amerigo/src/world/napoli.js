@@ -376,6 +376,6 @@ function buildNapoli(time){clearWorld();R=mulberry(1946);const night=time==='nig
     saltaCorda(-12.5,-46,0);tappeto(-29.75,5.2+heightAt(-29.75,-18),-18,Math.PI/2);tappeto(-2.3,4.9+heightAt(-2.3,-12),-12,Math.PI/2);
     piccioni(0,-17,9);piccioni(-48,-24,8);piccioni(-16,-40,7);}
   if(WREC){warDamage(WREC,1946,war?1.3:1.25);WREC=null;}
-  TERRAIN='stone';if(!war){loopAt(0,1,-17,'water');soundscape([{k:'gull',r:night?0:.1},{k:'bell',at:[36.5,8,-20],r:.02},{k:'bird',r:night?0:.05}]);}
-  ambient('mare');
+  TERRAIN='stone';if(!war){loopAt(0,1,-17,'water');soundscape([{k:'gull',at:[0,7,30],r:night?0:.12,ref:10},{k:'bell',at:[36.5,8,-20],r:.02},{k:'bird',r:night?0:.03}]);}
+  ambient(war?'mare-guerra':night?'mare-notte':'mare');   /* i gabbiani stanno sul mare; di notte e in guerra niente mercato */
 }

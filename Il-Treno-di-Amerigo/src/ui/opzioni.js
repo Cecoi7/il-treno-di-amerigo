@@ -20,7 +20,7 @@ const volDi=k=>Math.max(0,Math.min(1,OPZ.vol.generale/100*OPZ.vol[k]/100));
 function applicaGrafica(){const u=POST.fin.uniforms;u.uFoto.value=OPZ.foto/100;u.uGrain.value=OPZ.grana/100;FPSMAX=+OPZ.fpsMax||0;
   if(OPZ.scala!=='auto')DYN=1;resize();}
 /* --- audio: i suoni sintetizzati passano da MASTER, le registrazioni e la musica dai loro elementi <audio> --- */
-function applicaAudio(){if(MASTER)MASTER.gain.value=muted?0:.6*volDi('effetti');}
+function applicaAudio(){if(MASTER)MASTER.gain.value=muted?0:.45*volDi('effetti');}
 {const _ai=audioInit;audioInit=function(){const prima=AC;_ai();if(!prima&&AC)applicaAudio();};}
 /* --- tasti: movimento come prima (frecce sempre attive), più i tasti scelti --- */
 function applicaTasti(){for(const k in KEYMAP)delete KEYMAP[k];Object.assign(KEYMAP,{ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyZ:'rotL',KeyX:'rotR'});
