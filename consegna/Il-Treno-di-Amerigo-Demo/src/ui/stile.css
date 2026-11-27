@@ -342,3 +342,38 @@ button{box-shadow:2px 2px 0 rgba(0,0,0,.45);letter-spacing:.06em;transition:filt
 #opzioni .orow b{flex:0 0 3.2em;text-align:right;font-weight:normal}
 #opzioni .orow select{flex:1;min-width:0}
 #opzioni .otasto{min-width:9em;padding:4px 10px;margin:0}
+
+/* ================= menu principale: il tabellone delle partenze =================
+   Una colonna a sinistra sopra il treno fermo al tramonto. Le voci sono righe d'orario con la nota
+   a destra (da dove si parte, quante scene...). La riga da cui si riparte è evidenziata in rosso
+   mattone, come il treno in partenza; le altre si accendono passandoci sopra o con le frecce. */
+#menu{background:linear-gradient(90deg,rgba(18,13,10,.9) 0%,rgba(18,13,10,.72) 30%,rgba(18,13,10,.18) 55%,rgba(18,13,10,0) 70%),linear-gradient(0deg,rgba(18,13,10,.55),rgba(18,13,10,0) 30%)}
+#menu .mwrap#mMain{max-width:500px;gap:12px;padding-block:22px 30px;padding-left:clamp(0px,3vw,48px)}
+#menu .tk{margin-bottom:4px}
+#menu h1{font-size:clamp(58px,7.4vw,108px);line-height:.88;letter-spacing:-.01em}
+#menu .tag{font-size:19px;line-height:1.4;color:#e8d6b0;max-width:34ch}
+#mMain #mmap{display:none}   /* sopra il treno vero la cartina sembrava uno scarabocchio */
+#mMain .orario{display:flex;flex-direction:column;max-width:470px;margin-top:4px}
+#mMain .orario-tit{display:flex;justify-content:space-between;gap:12px;margin:0 0 2px;padding:0 4px 6px;border-bottom:2px solid rgba(217,169,90,.55);
+  font-family:var(--etichetta);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tufo)}
+#menu .voce{display:flex;align-items:baseline;gap:14px;width:100%;margin:0;padding:10px 6px 9px 30px;position:relative;overflow:visible;
+  background:none;border:0;border-bottom:1px dotted rgba(217,169,90,.35);border-radius:0;box-shadow:none;
+  font-family:var(--display);font-size:25px;letter-spacing:0;color:#efe0bf;text-align:left;cursor:pointer;
+  transition:color .2s ease,padding-left .25s ease,background-color .25s ease}
+#menu .voce::after{content:attr(data-nota);margin-left:auto;font-family:var(--etichetta);font-size:12px;letter-spacing:.06em;color:var(--tufo);opacity:.75;white-space:nowrap}
+/* la locomotiva che arriva sulla riga scelta */
+#menu .voce::before{content:"";position:absolute;inset:auto;left:2px;top:50%;width:20px;height:12px;margin-top:-6px;transform:translateX(-8px);opacity:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cg fill='%23d9a95a'%3E%3Crect x='1' y='3' width='11' height='6' rx='1'/%3E%3Crect x='12' y='1' width='6' height='8'/%3E%3Crect x='3' y='0' width='2.4' height='3'/%3E%3Ccircle cx='4' cy='10.3' r='1.7'/%3E%3Ccircle cx='9' cy='10.3' r='1.7'/%3E%3Ccircle cx='15' cy='10.3' r='1.7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+#menu .voce:hover,#menu .voce:focus-visible{color:var(--tufo);padding-left:36px;background-color:rgba(217,169,90,.08)}
+#menu .voce:hover::before,#menu .voce:focus-visible::before{opacity:1;transform:none}
+#menu .voce:focus-visible{outline:2px solid var(--tufo);outline-offset:2px}
+#menu .voce.big{font-size:31px;color:#fbf0d8;background-color:rgba(168,67,47,.9);border-bottom-color:transparent;padding-block:13px 12px;margin-block:4px}
+#menu .voce.big::after{color:#f3d9a8;opacity:.95}
+#menu .voce.big::before{opacity:1;transform:none;filter:brightness(1.35)}
+#menu .voce.big:hover,#menu .voce.big:focus-visible{color:#fff;background-color:rgba(186,78,55,.95)}
+#menu .voce[hidden]{display:none}
+#mMain .credit{font-size:12px;opacity:.65;max-width:60ch;margin-top:6px}
+@media (max-height:820px){#menu .mwrap#mMain{gap:9px;padding-block:14px 18px}#menu h1{font-size:clamp(50px,6.6vw,88px)}#menu .tag{font-size:17px}#menu .voce{font-size:22px;padding-block:7px 6px}#menu .voce.big{font-size:27px;padding-block:9px 8px}#mMain .credit{margin-top:2px}}
+@media (max-height:620px){#menu h1{font-size:clamp(40px,5.6vw,64px)}#menu .tag{display:none}#menu .voce{font-size:19px;padding-block:5px 4px}#menu .voce.big{font-size:22px}}
+@media (prefers-reduced-motion:reduce){#menu .voce,#menu .voce::before{transition:none}}

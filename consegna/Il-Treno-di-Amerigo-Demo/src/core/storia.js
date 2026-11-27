@@ -20,7 +20,7 @@ let s=null;try{s=store.getItem(SALVA_CHIAVI[tipo]);}catch(e){return null;}
 if(!s)return null;
 let d=null;
 if(s.charAt(0)==='{'){try{d=JSON.parse(s);}catch(e){return null;}}
-else d={v:1,capitolo:s,stats:null,fatti:[],quando:0};   // salvataggio della versione di prima
+else{try{store.removeItem(SALVA_CHIAVI[tipo]);}catch(e){}return null;}   /* salvataggio della versione di prima: via */
 if(!d||ordine.indexOf(d.capitolo)<0)return null;
 if(d.stats!==null&&typeof d.stats!=='object')d.stats=null;
 if(!Array.isArray(d.fatti))d.fatti=[];

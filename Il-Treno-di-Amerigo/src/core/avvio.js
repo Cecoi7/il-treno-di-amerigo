@@ -26,7 +26,8 @@ function salvaManuale(){if(DEMO||!curChapter)return;
   toast(ok?'Partita salvata · riprenderai da «'+sc.t.replace(/^[^·]*·\s*/,'')+'»':'Non riesco a salvare su questo computer');refreshCont();}
 function savedGame(){if(DEMO)return null;return ultimaPartita(localStorage,ORDINE);}
 function savedAt(){const s=savedGame();return s?s.capitolo:null;}
-function refreshCont(){const s=savedAt(),b=$('#mCont');b.hidden=!s;if(s){const sc=SCENES.find(x=>x.id===s);b.textContent='Continua · '+sc.t.replace(/^[^·]*·\s*/,'')+' ▸';$('#mStart').className='ghost';}else $('#mStart').className='big';}
+/* sul tabellone delle partenze la riga in evidenza è quella da cui si riparte: Continua se c'è un salvataggio, se no Inizia */
+function refreshCont(){const s=savedAt(),b=$('#mCont');b.hidden=!s;if(s){const sc=SCENES.find(x=>x.id===s);b.textContent='Continua';b.dataset.nota=sc.t.replace(/^[^·]*·\s*/,'');b.classList.add('big');$('#mStart').classList.remove('big');}else{b.classList.remove('big');$('#mStart').classList.add('big');}}
 function startFrom(id,stats){audioInit();hideSplash();TOKEN++;resetRun();resetStats();if(stats)Object.assign(STATS,stats);$('#menu').hidden=true;playing=true;$('#touch').hidden=!isTouch;runFrom(id);}
 function resetRun(){dq=Promise.resolve();fading=false;clearInterval(D.timer);D.typing=false;D.resolve=null;D.choices=null;D.open=false;dlg.hidden=true;cardRes=null;$('#card').hidden=true;$('#pause').hidden=true;$('#mini').hidden=true;miniOn=false;MG=null;interacting=false;locked=0;clearInterval(ringTimer);waiters.length=0;cineOff();stopAmb();shake=0;lastHud='';curChapter=null;poemSkip=null;$('#poem').hidden=true;$('#credits').hidden=true;
   /* un minigioco 3D interrotto (titolo, ricomincia) non deve restare acceso nella partita dopo */
@@ -48,6 +49,13 @@ $('#sFps').onchange=e=>{fpsOn=e.target.checked;$('#fps').hidden=!fpsOn;try{local
 $('#sGuide').onchange=e=>{guideOn=e.target.checked;try{localStorage.setItem('treno-guide',guideOn?'1':'0');}catch(x){}};
 $('#sClose').onclick=()=>{$('#settings').hidden=true;};$('#mSet').onclick=openSettings;$('#pSet').onclick=openSettings;
 $('#mCont').onclick=()=>{const s=savedGame();if(s)startFrom(s.capitolo,s.stats);};
+/* nel menu le frecce (e la croce del controller) passano da una voce all'altra */
+addEventListener('keydown',e=>{if($('#menu').hidden||$('#mMain').hidden||!$('#settings').hidden)return;
+  /* il tasto A del controller arriva come Spazio "finto": preme la voce scelta */
+  if(!e.isTrusted&&(e.code==='Space'||e.code==='Enter')&&document.activeElement&&document.activeElement.classList.contains('voce')){document.activeElement.click();return;}
+  if(e.code!=='ArrowDown'&&e.code!=='ArrowUp')return;
+  const vs=[...document.querySelectorAll('#mMain .voce')].filter(b=>!b.hidden&&b.offsetParent);if(!vs.length)return;e.preventDefault();
+  let i=vs.indexOf(document.activeElement);i=i<0?(e.code==='ArrowDown'?0:vs.length-1):(i+(e.code==='ArrowDown'?1:-1)+vs.length)%vs.length;vs[i].focus();});
 function showPanel(id){for(const p of ['mMain','mScenesP','mHelpP'])$('#'+p).hidden=p!==id;}
 function setMode(m){
 }

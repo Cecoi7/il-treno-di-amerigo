@@ -58,7 +58,7 @@ napoli_020: "Hai ricevuto il cartellino col numero",  // napoli.js:28
 napoli_021: "Sul cartellino c'è un numero scritto con la penna. È la prima cosa al mondo che è solo mia.",  // napoli.js:29
 napoli_022: "Lo strillone",  // napoli.js:32
 napoli_023: "Parla con lo strillone",  // napoli.js:33
-napoli_024: "Edizione straordinaria! Partono i treni dei bambini per il Nord! Due lire il giornale!",  // napoli.js:33
+napoli_024: "Edizione straordinaria! Partono i treni dei bambini per il Nord! Cinque lire il giornale!",  // napoli.js:33
 napoli_025: "Che c'è scritto, di preciso?",  // napoli.js:34
 napoli_026: "Io non lo so leggere bene…",  // napoli.js:34
 napoli_027: "C'è scritto che al Nord le famiglie degli operai e dei contadini aspettano i bambini di Napoli. A Modena, a Bologna, a Reggio.",  // napoli.js:35
@@ -86,7 +86,7 @@ napoli_048: "Sigarette americane, cioccolata, scatolette! Roba buona, guagliò, 
 napoli_049: "Quanto costa la cioccolata?",  // napoli.js:53
 napoli_050: "Mammà dice che è roba rubata.",  // napoli.js:53
 napoli_051: "Più di quanto tieni in tasca. Torna quando ti sei fatto ricco.",  // napoli.js:54
-napoli_052: "Rubata? È commercio! A Napoli, dopo la guerra, o ti arrangi o non mangi.",  // napoli.js:54
+napoli_052: "Rubata? È commercio! Qua, guagliò, o ti arrangi o non mangi.",  // napoli.js:54
 napoli_053: "Il mercato nero",  // napoli.js:54
 napoli_054: "La donna della mensa",  // napoli.js:56
 napoli_055: "Parla con la donna della mensa",  // napoli.js:58
@@ -105,7 +105,7 @@ napoli_067: "Quando avete finito?",  // napoli.js:65
 napoli_068: "Tu pensa a crescere. Quando torni, troverai le case nuove.",  // napoli.js:65
 napoli_069: "La ricostruzione",  // napoli.js:65
 napoli_070: "Guarda la chiesa bombardata",  // napoli.js:68
-napoli_071: "La chiesa del largo non ha più il tetto. Dentro ci piove, e le rondini entrano dal rosone vuoto. Però la domenica la gente viene lo stesso.",  // napoli.js:68
+napoli_071: "La chiesa del largo non ha più il tetto. Dentro ci piove, e i piccioni entrano dal rosone vuoto. Però la domenica la gente viene lo stesso.",  // napoli.js:68
 napoli_072: "La chiesa bombardata",  // napoli.js:68
 napoli_073: "Zia Pacchiana",  // napoli.js:70
 napoli_074: "Parla con Zia Pacchiana",  // napoli.js:71
@@ -182,7 +182,7 @@ napoli_144: "Hai indovinato!",  // napoli.js:149
 napoli_145: "Sono scarpe buonissime.",  // napoli.js:149
 napoli_146: "Altro che scarpe buone.",  // napoli.js:149
 napoli_147: "Parla con l'acquafrescaio",  // napoli.js:151
-napoli_148: "Acqua e limone, fresca fresca! Mezza lira il bicchiere!",  // napoli.js:151
+napoli_148: "Acqua e limone, fresca fresca! Due lire il bicchiere!",  // napoli.js:151
 napoli_149: "Non ho soldi, signò.",  // napoli.js:151
 napoli_150: "Posso guardare i limoni?",  // napoli.js:151
 napoli_151: "Tie', bevi. Per i guagliuni oggi è gratis. Ma non lo dire a nessuno!",  // napoli.js:151
@@ -202,14 +202,14 @@ napoli_164: "Mo' però facciamo a chi fa più rimbalzi coi sassi. Io ne ho fatti
 napoli_165: "Ahah, ho vinto io! Ma sei forte, eh.",  // napoli.js:164
 napoli_166: "Vai a sentire da Maddalena, in piazza. Se ci vai tu, ci vengo pure io.",  // napoli.js:165
 napoli_167: "Parla con Maddalena",  // napoli.js:166
-napoli_168: "Ciao Amerigo. Hai visto che bella giornata? Salutami tua madre.",  // napoli.js:167
+napoli_168: "Uè, Amerigo! Hai visto che bella giornata? Salutami tua madre.",  // napoli.js:167
 napoli_169: "Vai da tua madre. Serve il suo permesso.",  // napoli.js:168
 napoli_170: "Amerigo Speranza! Ti stavo aspettando. Tua madre ti ha detto del treno?",  // napoli.js:169
 napoli_171: "Mi ha detto solo di cercare pezze.",  // napoli.js:170
 napoli_172: "È vero che tagliate le mani ai bambini?",  // napoli.js:170
 napoli_173: "Le mani? Guarda le mie: tutte e due al loro posto. Sono chiacchiere di chi ha paura.",  // napoli.js:171
 napoli_174: "Ci sono famiglie al Nord, in Emilia, che vi ospitano per l'inverno. Vi danno da mangiare, vi mandano a scuola.",  // napoli.js:172
-napoli_175: "Non è carità, Amerigo. È solidarietà: oggi aiutano loro, domani aiuterai tu qualcun altro.",  // napoli.js:173
+napoli_175: "Nessuno vi fa l'elemosina, Amerigo. Ci si aiuta: oggi tocca a loro, domani darai tu una mano a qualcuno.",  // napoli.js:173
 napoli_176: "E… le scarpe? Mi danno pure le scarpe?",  // napoli.js:174
 napoli_177: "Pure le scarpe. Nuove, e della tua misura.",  // napoli.js:175
 napoli_178: "Scarpe nuove. Della mia misura. Tutti i punti del mondo.",  // napoli.js:176

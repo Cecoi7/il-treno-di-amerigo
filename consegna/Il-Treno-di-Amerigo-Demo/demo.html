@@ -48,8 +48,14 @@
     <h1>Il Treno<br>di Amerigo</h1>
     <p class="tag">Un gioco liberamente ispirato a «Il treno dei bambini». Napoli, 1946: un bambino, un treno, due madri.</p>
     <div id="mmap"></div>
-    <div class="mrow"><button id="mCont" class="big" type="button" hidden>Continua ▸</button><button id="mStart" class="big" type="button">Inizia il viaggio ▸</button></div>
-    <div class="mrow"><button id="mScenes" class="ghost" type="button">Scegli una scena</button><button id="mHelp" class="ghost" type="button">Come si gioca</button><button id="mSet" class="ghost" type="button">Impostazioni</button></div>
+    <nav class="orario" aria-label="Menu principale">
+      <p class="orario-tit" aria-hidden="true"><span>Partenze</span><span>Napoli Centrale · binario 1</span></p>
+      <button id="mCont" class="voce" type="button" data-nota="" hidden>Continua</button>
+      <button id="mStart" class="voce big" type="button" data-nota="Napoli, 1943">Inizia il viaggio</button>
+      <button id="mScenes" class="voce" type="button" data-nota="6 scene">Scegli una scena</button>
+      <button id="mHelp" class="voce" type="button" data-nota="tasti e controller">Come si gioca</button>
+      <button id="mSet" class="voce" type="button" data-nota="grafica, audio, comandi">Impostazioni</button>
+    </nav>
     <p class="credit">Un gioco di Edoardo Masciantonio, Dieng Penda, Andrea Fallucchi e Manuel Aliberti. Progetto scolastico non ufficiale, liberamente ispirato a «Il treno dei bambini» di Viola Ardone (Einaudi, 2019) e al film di Cristina Comencini (2024). Senza spoiler. Durata: circa 40 minuti.</p>
   </div>
   <div class="mwrap panel" id="mScenesP" hidden>

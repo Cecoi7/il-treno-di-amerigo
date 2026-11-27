@@ -1,13 +1,11 @@
 "use strict";
 let titleTrain=null;
-function buildTitle(){clearWorld();R=mulberry(3);setEnv('title');onTitle=true;
-const gt=ctex(32,32,g=>{g.fillStyle='#9a9a52';g.fillRect(0,0,32,32);speck(g,32,32,['#aaa45a','#86864a','#c0b068','#d8c070'],170);});ground(260,140,gt,0,-30,60,32);
-for(let i=0;i<10;i++){const h=new THREE.Mesh(new THREE.ConeGeometry(rr(10,20),rr(5,11),6),mat(pick(['#7e7a50','#8a7650','#6e7050'])));h.position.set(rr(-80,80),2,rr(-80,-35));world.add(h);}
-box(0,-.1,0,260,.12,2.4,mat('#5a4a3a'),{collide:false});box(0,.02,-.6,260,.08,.12,mat('#9a9aa2'),{collide:false});box(0,.02,.6,260,.08,.12,mat('#9a9aa2'),{collide:false});
-for(let x=-70;x<70;x+=9)tree(x+rr(-2,2),rr(-14,-6),rr(5,8),pick(['#5e6c40','#6a7048','#4e5a38']));
-titleTrain=makeTrain(3,true);titleTrain.g.position.set(-45,0,0);titleTrain.idle=false;titleTrain.speed=4;
-gulls(0,-10,3,12);
-camera.position.set(3,3.2,13);camera.lookAt(0,2.2,0);music(null);}
+function buildTitle(){const tr=buildCampagna();tr.g.position.x=6;setEnv('sunset');onTitle=true;titleTrain=null;R=mulberry(3);
+actor(C.amerigoN,-4.15,6.2,{fx:.75,fz:-1,watch:false});actor(C.mariuccia,-3.3,6.5,{fx:.5,fz:-1,watch:false});
+const c0=new THREE.Vector3(-9.6,1.45,12.6),l0=new THREE.Vector3(-4.4,2.05,0);
+hooks.push(dt=>{updateActors(dt);const t=now();
+camera.position.set(c0.x+Math.sin(t*.045)*.9,c0.y+Math.sin(t*.07)*.1,c0.z+Math.cos(t*.035)*.5);camera.lookAt(l0.x+Math.sin(t*.045)*.6,l0.y+Math.sin(t*.06)*.05,l0.z);});
+music('treno');}
 function titleUpdate(dt){for(const h of hooks)h(dt);if(!titleTrain)return;titleTrain.g.position.x+=dt*4;titleTrain.speed=4;if(titleTrain.g.position.x>55)titleTrain.g.position.x=-55;
 const t=now();camera.position.set(3+Math.sin(t*.1)*2,3.2,13);camera.lookAt(0,2.2,0);}
 let splashOn=false;
