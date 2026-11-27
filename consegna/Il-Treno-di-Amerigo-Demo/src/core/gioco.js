@@ -115,7 +115,14 @@ P.x+=mx*sp*dt;P.z+=mz*sp*dt;collide(P,.3);P.moving=l>.12;if(P.moving)P.face={x:m
 if(P.moving&&l>.6){dustT-=dt;if(dustT<=0){dustT=.16;puff(P.x-mx*.25,.08,P.z-mz*.25,.22,curEnv==='nebbia'?0xffffff:0xd8cbb4,.5,.35,0,0);}}
 if(P.moving){stepT-=dt*(l>.6?1:.6);if(stepT<=0){stepT=.34;footstep(terrainAt(P.x,P.z));}}else stepT=.05;}
 const _cf=new THREE.Vector3();let actFrame=0;
+function percorsoFuoriDaiMuri(a){const p=a.path,M=.4,grande=o=>(o.x1-o.x0)*(o.z1-o.z0)>=8;let px=a.x,pz=a.z;
+for(const q of p){if(!Array.isArray(q))return p;const tx=q[0],tz=q[1],L=Math.hypot(tx-px,tz-pz);
+if(L>.05)for(let k=1;k<=48;k++){const s=k/48,x=px+(tx-px)*s,z=pz+(tz-pz)*s;
+if(obstacles.some(o=>grande(o)&&x>o.x0-M&&x<o.x1+M&&z>o.z0-M&&z<o.z1+M)){const s2=Math.max(0,s-Math.max(1/48,.6/L));q[0]=px+(tx-px)*s2;q[1]=pz+(tz-pz)*s2;break;}}
+px=q[0];pz=q[1];}
+return p;}
 function updateActors(dt){const rx=Math.cos(yaw),rz=-Math.sin(yaw),tt=now();camera.getWorldDirection(_cf);actFrame++;
+for(const a of actors)if(a.path&&a.path!==a._percorsoOk&&a!==P){percorsoFuoriDaiMuri(a);a._percorsoOk=a.path;}
 const cx=camera.position.x,cz=camera.position.z;
 for(const a of actors){
 if(a.path){if(a.paused)a.moving=false;else{const t=a.path[a.pi],dx=t[0]-a.x,dz=t[1]-a.z,d=Math.hypot(dx,dz);
@@ -209,7 +216,7 @@ let last=performance.now();let shC=null;const shD=new THREE.Vector3();
 let loopErr=0;
 let FPSMAX=0,lastDraw=0;
 function loop(t){requestAnimationFrame(loop);if(FPSMAX&&t-lastDraw<1000/FPSMAX-2)return;lastDraw=t;try{loopBody(t);}catch(e){if(loopErr++<5)console.warn('Errore in un fotogramma (il gioco continua):',e);}}
-function loopBody(t){const raw=t-last,dt=Math.min(.05,raw/1000);last=t;lockTick();pollPad(dt);const fermo=inPausa();if(fermo&&CT)CT.t0+=raw;if(WINQ.length)winFlush();if(CURBQ.length)curbFlush();if(ICEQ.length)iceFlush();if(MERGEQ&&!onTitle){MERGEQ=false;mergeStatic();}
+function loopBody(t){const raw=t-last,dt=Math.min(.05,raw/1000);last=t;lockTick();pollPad(dt);const fermo=inPausa();if(fermo&&CT)CT.t0+=raw;if(WINQ.length)winFlush();if(CURBQ.length)curbFlush();if(ICEQ.length)iceFlush();if(MERGEQ&&!onTitle){MERGEQ=false;mergeStatic();try{renderer.compile(scene,camera);}catch(e){}}   /* gli shader si preparano subito, non mentre si gioca */
 if(onTitle)titleUpdate(dt);
 else{if(!fermo){updatePlayer(dt);updateActors(dt);updateItems(dt);for(const h of hooks)h(dt);}updatePrompt();
 if(cineMode){if(CT){const k=Math.min(1,(t-CT.t0)/CT.dur);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;camera.position.lerpVectors(CT.p0,CT.p1,e);lookT.lerpVectors(CT.l0,CT.l1,e);if(k>=1){const r=CT.res,tk=CT.tk;CT=null;if(tk===TOKEN)r();}}cineGuard();camera.lookAt(lookT);

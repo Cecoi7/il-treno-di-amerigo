@@ -20,7 +20,7 @@ const sc=SCENES.find(x=>x.id===curChapter);
 toast(ok?'Partita salvata · riprenderai da «'+sc.t.replace(/^[^·]*·\s*/,'')+'»':'Non riesco a salvare su questo computer');refreshCont();}
 function savedGame(){if(DEMO)return null;return ultimaPartita(localStorage,ORDINE);}
 function savedAt(){const s=savedGame();return s?s.capitolo:null;}
-function refreshCont(){const s=savedAt(),b=$('#mCont');b.hidden=!s;if(s){const sc=SCENES.find(x=>x.id===s);b.textContent='Continua';b.dataset.nota=sc.t.replace(/^[^·]*·\s*/,'');b.classList.add('big');$('#mStart').classList.remove('big');}else{b.classList.remove('big');$('#mStart').classList.add('big');}}
+function refreshCont(){const s=savedAt(),b=$('#mCont');b.hidden=!s;if(s){const sc=SCENES.find(x=>x.id===s);b.textContent='Continua';b.dataset.nota=sc.t.replace(/^[^·]*·\s*/,'');}}
 function startFrom(id,stats){audioInit();hideSplash();TOKEN++;resetRun();resetStats();if(stats)Object.assign(STATS,stats);$('#menu').hidden=true;playing=true;$('#touch').hidden=!isTouch;runFrom(id);}
 function resetRun(){dq=Promise.resolve();fading=false;clearInterval(D.timer);D.typing=false;D.resolve=null;D.choices=null;D.open=false;dlg.hidden=true;cardRes=null;$('#card').hidden=true;$('#pause').hidden=true;$('#mini').hidden=true;miniOn=false;MG=null;interacting=false;locked=0;clearInterval(ringTimer);waiters.length=0;cineOff();stopAmb();shake=0;lastHud='';curChapter=null;poemSkip=null;$('#poem').hidden=true;$('#credits').hidden=true;
 G3=null;{const gh=$('#g3hud');if(gh)gh.hidden=true;}if(G3FP!==null){fp=G3FP;G3FP=null;fpPitch=0;camSnap=true;}

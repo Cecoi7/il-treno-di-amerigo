@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Misura prestazioni</title>
-<style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:1280px;height:720px}</style>
+<style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100vw;height:100vh;display:block}html,body{overflow:hidden}</style>
 <!-- Solo per le prove: apre il gioco, misura caricamento, FPS, draw call e memoria in alcuni punti
      della storia e manda il risultato a strumenti/shotsrv.py (misure.json).
      Uso: misura.html#napoli,treno,modena[,q=medio][,sec=12][,tag=prima] -->
@@ -12,7 +12,7 @@ const opt=Object.fromEntries(location.hash.slice(1).split(',').filter(Boolean).m
 const punti=Object.keys(opt).filter(k=>opt[k]===true);
 const SEC=+(opt.sec||12),TAG=opt.tag||'misura';
 const f=document.getElementById('g');const t0=performance.now();
-const R={tag:TAG,data:new Date().toISOString(),ua:navigator.userAgent,schermo:[1280,720],punti:[]};
+const R={tag:TAG,data:new Date().toISOString(),ua:navigator.userAgent,schermo:[innerWidth,innerHeight],punti:[]};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const post=(n,b)=>fetch(SRV+n,{method:'POST',body:b}).catch(()=>{});
 f.src=(opt.base?'/'+opt.base:'')+'/Il-Treno-di-Amerigo/index.html?'+Date.now();

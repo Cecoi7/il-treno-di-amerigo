@@ -116,7 +116,11 @@ const QUAL={basso:{scale:.6,shadow:1024,soft:false,ao:false,bloom:false,aa:false
   medio:{scale:.85,shadow:2048,soft:true,ao:true,bloom:true,aa:true,cull:1,shOgni:2},
   alto:{scale:1,shadow:2048,soft:true,ao:true,bloom:true,aa:true,cull:.7,shOgni:2},
   ultra:{scale:1,shadow:4096,soft:true,ao:true,bloom:true,aa:true,cull:.4,shOgni:1}};
-let QK='alto';try{QK=localStorage.getItem('treno-qual2')||'alto';}catch(e){}if(!QUAL[QK])QK='alto';
+/* qualità di partenza: Alta, ma sulle schede video integrate (Intel, AMD dei portatili) Media, che a schermo intero resta fluida.
+   Se il giocatore ha scelto lui nelle impostazioni, vale la sua scelta. */
+function qualitaIniziale(){try{const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),n=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):'';
+  if(/Intel|UHD|Iris|Radeon\(TM\) Graphics|Radeon Graphics|Vega \d|Microsoft Basic|SwiftShader|llvmpipe/i.test(n))return 'medio';}catch(e){}return 'alto';}
+let QK=qualitaIniziale();try{const s=localStorage.getItem('treno-qual2');if(s&&QUAL[s])QK=s;}catch(e){}
 // ombre vere: il sole proietta palazzi, alberi e treno; la shadow map segue il giocatore a passi di un texel, così non trema
 renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;
 /* forme che servono solo alle ombre (ombrePerZona): esistono solo mentre si disegna la mappa delle ombre */

@@ -98,7 +98,9 @@ const QUAL={basso:{scale:.6,shadow:1024,soft:false,ao:false,bloom:false,aa:false
 medio:{scale:.85,shadow:2048,soft:true,ao:true,bloom:true,aa:true,cull:1,shOgni:2},
 alto:{scale:1,shadow:2048,soft:true,ao:true,bloom:true,aa:true,cull:.7,shOgni:2},
 ultra:{scale:1,shadow:4096,soft:true,ao:true,bloom:true,aa:true,cull:.4,shOgni:1}};
-let QK='alto';try{QK=localStorage.getItem('treno-qual2')||'alto';}catch(e){}if(!QUAL[QK])QK='alto';
+function qualitaIniziale(){try{const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),n=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):'';
+if(/Intel|UHD|Iris|Radeon\(TM\) Graphics|Radeon Graphics|Vega \d|Microsoft Basic|SwiftShader|llvmpipe/i.test(n))return 'medio';}catch(e){}return 'alto';}
+let QK=qualitaIniziale();try{const s=localStorage.getItem('treno-qual2');if(s&&QUAL[s])QK=s;}catch(e){}
 renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;
 let IN_OMBRA=false;{const sr=renderer.shadowMap.render;renderer.shadowMap.render=function(){IN_OMBRA=true;try{return sr.apply(this,arguments);}finally{IN_OMBRA=false;}};}
 const soloOmbra=()=>IN_OMBRA;
