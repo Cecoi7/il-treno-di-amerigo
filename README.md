@@ -8,6 +8,9 @@ Gioco 3D in prima persona per PC, in italiano.
 - **Chi l'ha fatto:** è un progetto scolastico di **Edoardo Masciantonio, Dieng Penda, Andrea Fallucchi e Manuel Aliberti**, liberamente ispirato al romanzo *Il treno dei bambini* di Viola Ardone (Einaudi, 2019). Testi, dialoghi, personaggi, luoghi e musiche sono originali.
 
 ## Giocare
+**Subito nel browser, senza scaricare niente:** [cecoi7.github.io/il-treno-di-amerigo](https://cecoi7.github.io/il-treno-di-amerigo/). Serve un PC con Chrome o Edge.
+
+Oppure scarica il programma per Windows:
 1. Apri la pagina **[Releases](../../releases)** e scarica `Il Treno di Amerigo.exe`, circa 4 MB.
 2. Fai doppio clic sul file. Non serve installare niente: il gioco si apre in una finestra di Microsoft Edge, che c'è già in Windows.
 
